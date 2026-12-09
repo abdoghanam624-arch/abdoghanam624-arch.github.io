@@ -1,0 +1,47 @@
+/* ليلي ذهبي + لمسة زجاجي — معاينة على نسخة v31 (لا يغيّر النسخة الأصلية ولا الموقع الحي)
+   ملاحظة: v31 فيها بلوك body.editor بيغلّب متغيرات :root، فكل القواعد هنا بنفس البادئة عشان تكسب. */
+body.editor{
+  --e-bg:#0B0A08; --e-panel:rgba(26,23,18,.86); --e-panel2:rgba(26,23,18,.92);
+  --e-line:rgba(232,176,75,.14); --e-line2:rgba(232,176,75,.25);
+  --e-ink:#F6EFE2; --e-ink2:#E8DCC2; --e-mut:#A39883; --e-dim:#7A6F5E;
+  --e-acc:#E8B04B; --e-acc2:#C99327; --e-accd:#8A6A1F;
+  background:#0B0A08;
+}
+/* ---------- الشريط العلوي ---------- */
+body.editor .ebar{background:rgba(11,10,8,.9);border-bottom-color:rgba(232,176,75,.14)}
+body.editor .ebar .logo{display:grid;background:linear-gradient(135deg,#F2C877,#C99327);color:#1A1206;box-shadow:0 4px 14px rgba(232,176,75,.3)}
+body.editor .ebtn.solid{background:#E8B04B;color:#1A1206;box-shadow:0 6px 18px rgba(232,176,75,.26)}
+body.editor .ebtn.solid:hover{filter:brightness(1.06)}
+body.editor .btn.primary{background:#E8B04B;border-color:#E8B04B;color:#1A1206}
+body.editor .btn.primary:hover{background:#C99327;border-color:#C99327}
+/* ---------- المسرح ---------- */
+body.editor .stage{background:radial-gradient(70% 50% at 50% 0%,rgba(232,176,75,.08) 0%,transparent 60%),#0B0A08}
+body.editor .stage.over::after{border-color:var(--e-acc);color:var(--e-acc);background:rgba(11,10,8,.7)}
+body.editor .empty .eico{color:var(--e-acc);background:rgba(232,176,75,.1);border-color:rgba(232,176,75,.22)}
+/* ---------- اللوحة السفلية ---------- */
+body.editor .dock{background:rgba(26,23,18,.82)}
+body.editor .dpanes{height:clamp(180px,30vh,280px)}
+body.editor .thumb[aria-current="true"]{box-shadow:0 0 0 2px #E8B04B}
+body.editor .preset.on .pth canvas{box-shadow:0 0 0 2px #E8B04B}
+body.editor .preset .pth .ck{background:#E8B04B;color:#1A1206}
+body.editor .toast.ok{border-color:rgba(232,176,75,.5)}
+body.editor .pbadge.on{border-color:rgba(232,176,75,.45)}
+body.editor .chip.on{background:rgba(232,176,75,.16);border-color:rgba(232,176,75,.5);color:#F2C877}
+/* ---------- صف تابات واحد بيتسحب — والأدوات النادرة تحت «المزيد» ---------- */
+body.editor .dtabs{
+  display:flex;flex-wrap:nowrap;overflow-x:auto;gap:2px;
+  padding:6px 6px calc(6px + env(safe-area-inset-bottom));scrollbar-width:none;
+  border-top:1px solid rgba(255,255,255,.07);background:rgba(12,14,19,.6);
+}
+body.editor .dtabs::-webkit-scrollbar{display:none}
+body.editor .dtabs.more-open{flex-wrap:wrap;overflow-x:visible}
+body.editor .dtab{flex:0 0 auto;min-width:58px;min-height:48px}
+body.editor .dtab.on{background:rgba(232,176,75,.14);color:#F2C877}
+/* ---------- الهيدر على الشاشات الضيقة ----------
+   العنوان + زرار «فيديو» + التراجع/الإعادة + «حفظ» مش بيتسعوا كلهم في 390px،
+   فالعنوان بيختفي ويبقى اللوجو بس، وزرار «فيديو» يبطل يركب على الكلمة. */
+@media (max-width:480px){
+  body.editor .ebar{gap:6px;padding:0 10px;padding-top:env(safe-area-inset-top)}
+  body.editor .ebar h1{font-size:0;flex:0 0 auto;gap:0;min-width:0}
+  body.editor .ebtn{padding:0 10px}
+}

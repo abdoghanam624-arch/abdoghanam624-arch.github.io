@@ -1,0 +1,2588 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0A0B0F">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="محرر الصور">
+<meta name="description" content="محرر صور عربي يشتغل على الموبايل: فلاتر، تعديل، قص، علامة مائية وتصدير. كل التعديلات على جهازك.">
+<link rel="icon" href="data:image/png;base64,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" sizes="192x192">
+<link rel="apple-touch-icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAC0CAYAAAA9zQYyAAAni0lEQVR4nO2de5xUxZn3f09VndPdcx9gBhEQQQG5KiCoqEESDZq4cdfsgEYT95LExGST3Y2bjcm6M7NuNprdvLvJx0STjbvxjWyUMSYmxg1EBeMlKgJymUERUUBAGGAuzPT05VQ9+8c5p2cG59I9MzB9Zs7XTwF2n9Onus7vPF311FNPEU41zISaGomaGg0i9l8e/5WvFMaL2ucR0RRiLDCOsxBClhPrCRByIoxhAHTK6xcyEBhCEIw+wCQPwegmodRmJmxh5r0FbYXbD3/nO+2dR/esgVPBqRNMdbUAIFBb6/gvFf3T52eR4SWC6aPGmEUETCUlCUIAxoAZgDFuCcl/hACEAJH3b2PAjmYG3hZCbDLEv2FBr7T94307M+dUVysABrW1p+QmD72gq6sF5jQQVtZpACi84y/Hq4LoR4w2N5LhD1HEFgCD0w6gNcAwALpaYwIRdX8pJL/w7g0ze//T+SJBQEqQpQAQOJkyLOhpIcXPnHjiyfZvPXAYALCmSqJ+Ng+1sIdSMYTqZRK1zzoAUFj9ubmSxC1g80mKRMZDa3AqDTC0ezgTiMQQXj8kX2A2gNe1IEiyLUBKcDJ5GCR+qtk82F57/w4AQPUyhdpnNTofjEExNIKuqpKocy1y8T98biZZ4u/BfBNFbJuTKUBrDRBAEEN2zZCgwO6vMANSSorY4GQqBaLVnDb3nPjn+98A0E1Dg2Hw4nKfMAdVVXbJ3IqvAnQ72VYpdyQAZgeAdLsQIaMet4uiQaQoFgWn0i0A/1vrjsZvo64uldHSIBi40NxBH1Bba0ru/NwKUvI7ZKs5rkU2DgTJQX1+yEiGYVhDCkURG5xy6tnRX2m96/61XXU1kA8emOC6/DyU1dxWDSVqAAKn0l0scjioC+mNboNKTbalAAYcU9Nc84NaAAPuguSuuDVVEivrdMHXPzvBiqn/JjuygjsSBoYBEQ7yQgaAYQNBoFhUcCq5Nt3h/Hn8X350yNdaLh+VmwCrqxVW1umSOz+z2Cq0N5Flr+D2DgeACMUcMmBc7Qhu73DIsldYhfamkjs/sxgr67Tnt86a7C10dbVCba1TcudnFlMkupYElXMq7YAopwuGhPQJs0O2pdhwEycTK1rv+s+NvvayOT07QXcRs4hG1wIo57SjQSQHU/eQkB5h1mQpCaDJJHITdf+C9voxJXd+frGIWmsJKOd02kAIEY77QoYcX1PGGLIswUCTSaRXtN5138Zs+tR993urqwVW1umSr9+6RESttUQoZ8dxxQyEYg4ZenxNCSHYcQwRykXUWlvy9VuXeH3qPjXbuySrIVALLvzmlyot8DYSopJTjoaADC1zyCknY6mhyVaSjTmSBs1v/8b3jqAahFr06KfuXe1zqggAW1o/RLZdyWnHmywhuOFVYQnLKSy+xgRJTjsO2XalpfVDANjTZo/0LGjPPVda+4UaKopdyYmEA+F5M/Lgu4ZlFBUAEKQ4kXCoKHZlae0Xavpy59H7XvE63qV3ffFKYVvrkHYMgNCbEZIPaFhKmFT6wy133vtUT4PE7oJmEFZWCcyeLcut49vJVjM4lTYgCj0aIcOHrz1mQ7YlOOXsakqPmYeGBo01dQbUGXravctRVyVQV6fL1LHbqSA6g9OOAwo9GiHDjK89EoLTjkMF0Rll6tjtqKvTqKsSPR3quuhqarjkW184R8rIJrApgmYChVIOySMYDEkMEm1aJxe13vH9t1BTQ350Xqe65zQQiFiyvJMiVgm0MaGYQ/IOAkEbQxGrRLK8E0SMOQ3U+TbgWufaWh5z95fPY5JbwNqC6TbODAnJJxgCDJJpYr3g+Ne++zqqqwm1tcZ3fQgADjR/WhRZEY47YdBRSD5DYNYUsyLc5nwawFfgeuIMgZlAhPH/+rmKtI5uB4kKuEsAKTTQIfkJe31pCbBptGRi3uG/u78RzFCoqZEAnHQ6eg0VRSu5vUN7y6dCQvIUcg2u0ZoKY5XpNlwD4EHU1ChCVZXE7NlcHm1+SkQjV3AiZUDhREpIAGBoitrCJJIbmhJlV6KhwV2NPe6eL0030toJbcI0AyFBgyGFETo96+jff+9NAQCG1KUUsSXAYQ6ukIDBhiK2NKQuBQAFAMS41jXLBIQpNEKCBHtdCsa1AH5CFffeVqTbIzvIUlOQ1hxOpoQECgbDksRpZ68sTM5Vui0ymyw5CVozRCjmkIBBIGjNpOQk3RaZrUjIc0lJySljwv5GSDBhJiUlNM5VLHkeSQnA4dA+hwQSJoaUYOnMU2SwCMaEM4MhwYWYYAzIYJEiQjkBoZZDAo2n4XIB0AS425mEkg4JKESehicoKDmR3fFgKOiQoEJsDKDkROHtNhUSEnyMYRVa5pARxOgI4ncHDKP8uWUeml158hw18gy0u+ZdkFuYGYYZaTPo/WgCjSQBJQSICMZrk5G4y8KIs9CSJBiMeDqFhONACEKBsjE2VjTcVRtWTqQSaE4moI2BJSUKLRtKSDgjbJNTNVIeUOH90jQnO6CEwLzKM3HFWdNx8ZlTMbmkDFPLxgEYafaof5jd3tbh9hPY19qELYf345m9u/DqoX04mmhHaSQGRQJ6hEQOU8V3vxb4rpUSAidSSTAzrpp6Hr60aBkun3wulAh3yeiN+qOHcN+W57Fm52a0phIYEy2ANibw/Wyq+F5wBU1wt+do7GjDpROnoeayj2D5WdMz72t3Sh8EGr1jwsyGU26kJTMgRWf+oNePHcY9Lz+Fh+pfQXm0AMLrYwcVqvzeHYGrPcPNu8AAWpIJfOaCpfjWsj9CkRWB8UbzctQqODvcdmJIb6+n+7Y8j3/4/RNgMCJSQXMwY9UC2Yd2w7YZ7ekU7l+xCn827yIAgGaTuUEhfSO8/Mu+sD+/4DIsOmMyVj3+32hOdiCmrED2qwN59wURmpMJ/ODDK/Fn8y6CY0w3axOSPYIIkgQco7FkwhT84vrPIKospI0O5OIlAfLWEQakKCHR2NGOzy+4DJ+aswRpoyGFCGTj5xNKSKSNxgWVE/EfH7oeramku5VOHtzznPQx3A2ZC4IIJ9JJLJ00Fd/8wLXQxriTBf2cx3B34R0dc2Xvxx0U9//IW55fetV5C/HSob24/7XnUR4pCFTXQwVq+E8EA+CeZR9DgbKhuf8EqX6/mjL7woxeNBsI6jtDshRuv7r20mvwm7fqcSwRhyVkYIyBCsItZgCKBJqSHbhm6ixcPOHsfgeA/g2QJMDM2NXUiMPtrZCjzDetmVFkRTBr7HjElAXA9XCIXgwZgaDZoMSO4tbzl+KO555AZUER0iYYXo9AeDkI7rIxSwr87YVX9Hs8ozMbw+qdm3Dfa8/jzaZGxNMpz1IHw9oMHgKDYQuJicVl+MR5i/DFBZejyI70KWop3PP+fN7F+M/tL+FoR1tgrLQKws+wgEB7Oon5FRNx0YSzwdy7R8Nv9KZEHJ9d9wh+9dYOxJSNqFIojkRPZ7XzBgZwoK0F//ji/6Ju12t4YMWNuKByYq+i9nKKY0y0ANdMm437Xnse42KFgYj7EMO+bVcWRUggodNYftZ0KCGg+5jJYnbLrU+twc93b8P4whIU2BZAgAGPysJg2FLhjMISvN50BDf85kE0xttAcNukR8h9EFZMmQkphGso8kAL/Wpl2GuQRWF23UoXTzjbbeteflT8Qc+ju7bil7t3YFJxGVJGu8vN8uB7DGsbAkgZjbGxQrzdchz//PLvQF54bU8IzytyfsVEjIsVen1okdM1h6MEwkJrMAosG5OLygDv5R5vAgiOMbh363OIKQuOCYZVOZ0lpTXKogVYs2sL3mk9DkmiVyvNAMqiMYwrKELamEBsIKzyfUKCQEgZBxUFhZhSOsZ9rQcTbWAgSGBP81HsampEgWV3GxyGeBBDCYHjHXG8cPBtnF0yBsYwhOjeTgTXfRdTFqaVjsUbx4+gkGxwnvukg+HlIPL6xn33nUHAe/FWxNNpFEcigY4aO3W4kywGjAMnWrI6w42pJv/0vCY4TtksG1KRGJK5Isr8N3JRIsuNGuikv/OYAMwUEpDDLJ87/vPPyQFGZh2iZoO056KSXvwIwK53ZSQsw/PahynLX7Cu8RJ5/uWDE8txittRSoH2VBId2kGxFcHYWAEA4EQqiWOJdighUWJHwNR312fEkt86zhAsC51tVbO10Nx52LGOOBaPn4xVMy7A0jPPxtQSdwB6JN6GjYf34xdvbce6fbsQkQoRKb3VMPnedr2Qs7X12z8AFjq/q9fdK5P1OZTdOf6S/qRO458uWYG/XrAM1kmxHmWRGGaUV+Cm8xbiF2/twN899ys0JTsywVFBZEDtmWWbDjeB8HLk1JJZD2DcAxI6jXuXX4+bZi4Eg+EYLyLNO99fiwcAf3LOXEwrGYOPP/kTtKaSsIV0PSlBaMOuEDoVmtM5p6g+Q0ggZgpzVnQWMwBKuNF7/7DkKtw0cyFSWmde90MsCZRZ0SFJIG00zq84Ez+56kY4bMBZXisvS87dpTyocxYlOG67IUQQoS2dxIXjJ+PL518OzQaW7H+hgCUk0sbgsjOn4pZZi9GccnOAZP2sBZUAfb/gDAr7rWeX9/s5XgiBDu3gppkLoYSAY0yPs489nktuaOWfzboQ///1TdC+Hy/fm7ErAxkUZroo+f1FR52FJrj5OkrsKJZ6wU69xQX3hPBu6oyyCpxTOhZJR+d0fsipReX7vSBkaaC7ntPVoLzv8whpozEuWoizissyx2dfn84Yh6klY/BG8xEUkApA6HsnlO2PXg/H57lcghDg37XTn+s5vb9H3qzgoGpGA6lbPjDQ9sz/7zny3Hb9HM9wlxi1phNo7GhHsRXJeTabAKSNxpGONighkAm3DgojV8+j0UIDllQ4mmjHpiPvYmov4ZO9YcAgAt490YLXmxsRVTZM5ppBIdc2DY6iAxHgP+C276UwGEpIPLpnR863yBg3xvqXb9ejJZWAkgFz5Q+kTZEH9cyyBCLAP5dATsriDMNAqR3F2n1v4Dd7X8dHp5yHtNGw+gmndNhNbLO/rQX3bv8DSuwotAneIoKBBMYGJZx2hPahqd/jGUDMsvDl53+NSUWlOH/sBKSNgaTuWYb8rEuaGZYQaEkl8JfrH0VTqgPFViSY8RyDsc55zqjzQ/v4+SpaUh1YuW41NhzcAysz7Y3MPiQE109tCYE9rcexct1qvHR4L0rsgIp5hDOCZgq7npLd8RpAgWWjJZVE1brVuHnGAnxi+gWYUz4eBV6WIc0Gu1uO4Vfv7MQPd76M44k4xvg5KvK+7XphMI7oPCc4Af6nCM0MW0owCzywcyMe2rUFU0vG4OzicgBAY0cbdrUcQ2sqgSIrgmIrEoiEK6OVUW2hfYwX6V8eLYBhxjsnmrCr5SgAd/+WqFQY472nu64KCCoDnnrN/+89MgP8cz7HPdLfhiGqLMTgdjm6Dgrdz8z3FuufXNvH/95BGBeOPC/HIEbknZ6Nk9IS9u80CRaDsRJ5zqicKQwZmI0OQpuOPAs9kONHGyPYDz0CLXSAWn/YGEj7BKNNQws9GhnBNiL0cgwKgiTyBpBuTAcDMHk+gziY9sx3vQTDDy1OrR96IEgScNigKZXIpBBz2ECA3AxLXdIf5B25rikMkh96uCsQNPzFtMdTcZRZUXxq+gJcPWk6SuwIDrS34rF36vHUwT2ISImIkH3uNhAy9ATDQiMH60A4ZdZEkkDSOHCMwWfPW4Jbzl2AueWV3Y5ZNW0eHt+7E1/duA7NqdOTYYkACHJ3P++6+qb3h8m3uF0+oL8rhBZ6ZGEJgdZUEkWWjX+/6BqsmjoPADyxdk7JAMB1U2ZhanE5/vSZh9GSSqBQ2XBOkaj9rk9LqgMCAev6nAICYKGBzqm6bOo6lNbEHehJEjiabMesskr8cOnHcP6YMzKx091343KvmTYG88ecgUc/eCOq1j+Mo8k4Sq0oHNZZfof+6wW4Ym5OJVBs2fjUuQtw9aRzUWJFcCB+Ao/trcdTB/YgIhVs4W874V075z40gmOh872KA4khGKoRuSABZqAx0Y5PnDMf375wBUrtCBw270vq2BVLCGg2mD9mPNatuAWfe/FXeKnxXYyNxDJ5pweH611pSSXxoQnT8I3zl2HB2Andjlg1dS4e3/c6vvbqOpxIJ6Goc5/BjD6zvlqgvBzDXYUsOc1+aEkCSe3AYYPahR/E385ZCsAN/Fd97GDb9XzNBlOKyvDIFatww7Nr8Icj+11RD7L7oUjgSKIdt523BPdc+GEA7+/6MIDrzjoPlhC46fePotyW0H7PYwT7oQOwwhMn/Rsn/bsnBndNS0i0ppMotaOou2IV/nbOUhh2Q5ZyyeXhippRYkfw8BUrcUnlZBxLJby1iwOrmyKJI4l4RszaiwR0E0pSphukvOSSH5k0A5+YNh9NqaTXPRqIOodbA9mX4Kz6Rpe/T1H7E7k5Ow4n2rGkYiKevOqT+MAZZ7uDLBrYElHp5aAusTpFfTjR3pnkMYeihMCRZDtum9UpZuGJuOdruzlDbp97GUrtiBfLje5tmg3Dfe9zKAGw0KfjDrj9ZQOgOZXEZ2dciLorVuHsojJoNll1MfpCdBX1sipcO3kmjqcSPVjM3ku3bsaiqzJi7qtV3OsaTC0qw3VnzUJzKuF9l1zbdLjve/YlOBb6FLa9EtL1L7PB9y76CL6zeAUKlQ3Tx57iudJV1D/7wJ/iszMWoTEZz8pSu5Y5npOYuzYIA7hh6jzElOUmxcm1TU8+J49LALwcg9NzfygSaEp1YHJhKR5Yeh0WjT0zI5hs+8tdx1p94YuaAdyz6CoQAT94YyMqI4W9+qkVud2ML5y3GHcvzFXMnV2eSyom4aJxk/Di0f0YY0WRc14Oyv0ZGA4C5IfOoZ5Z+Ez99OZHUx346MTp+I/FV6MiWugNsLK/VtfdarPZuVZ4wUyaGXcvvAoAuaKOFkJz902KM92MmUtw98IrcxZzZx1dbj7nfDzXuA8gMbD2DIBWRmVeDkUCKdZodZL4m9mXYPXlHx+QmN11hoSk1og7afipdvuDAG8/RMbdC6/EbTMX471EW7cEN75lvm3m4kGJGd61mBnXTZ6JuWWVaNepEXvjRffkv3lesqKv812XXEs6iSIrgp8s/RNUz1+WccnlKmZJhMZEO/742Yfxx88+gtZ0MtOtyKKWmWPvXngl/uPCq9HmpMFeHY8k47htxuDF7F/LeIl1Pj5lNpJaQ4gcrDRh+O99lmWkPqg9oqRr9c4fcwYeW7YS106anrNLzo13dsX8+8N78eGnH8Lm4+9h07GDuPG5n2dEnU2UnasT99hPT1+I7y6+GnGTxnuJobHMXRHe4PamqfNQEStEkk3e94cHwsifKeTOLSeOJuO48ex5+PbCK1FiuVPYubjkjC8uIvx49xZ847VnoIRAkbIhCPjD0Xdx4/M/x/9c9nGUWpGsujAEd+CWNgY3nj0XCcfBjpYjuHvBhzqvl8NX7+s6mhnjIgX42KQZ+Hb9izn9IgViRIhAZB8FqMuf2Z3TmSlTCYGEcZAyGv+28MP49LkLALg3Nxcx++KPO2ncuXU9frx7C8ZF3e2T3Tx4wNhIATYeO4RrnlmNH150LeaVVWb90FhCwDDjz8+9AIC3pXgOYs724QGAz89YjB/s2pR1rDZRrjlgh4+R6Yf2/lZCoDmdQKkVQd3lVfj0uQsybrNcrJMvyoaWRlz3+0fwX3teQ2WsEAzu3HiT3ONK7QjeamvCyucexfbmI1BeeGc2+H1qP0lkLuLJ5vv4nz+lsBSXVU7GCSeV/QWG+95nWUbkTCEJN57hWKoDl1aehSeW34gPVJ7Vpb+cHb5gFQn85sCb+Phzj2Jr02FURAvhML9/400iOMwosaJocZJY+fzPByTqXPzffgTdj3dvQUI7WZ0DAF+cuSTTr+6f4b7v2ZcRZ6H9AdnxVAK3nrsIP7+8CmcXluXcxfBdcoII//76y/iLl3+NNieFUjvqhoD2UU+HDQqUhZb0wESdDf7glEC4Y+szuO3V/8XW5sOZuveGb8kvrZiMC8e4Iaf9PkDDfd9zKCPOy5HQDpSQ+P7ia/CtCz4IQZ1eiWzx+6Mt6SRuevGXqN3xexRZNmwpXVH2KwDXUhcoCy1OEje88BieO7IPyou+GyxdPS1fe+0Z/HD3ZoyJxPC9NzZmvQFSqRXBVROmAeicZBoJqGx3UB0u3AeP0F89/XfL7Sge/8BKLOk2hZ3dtboKZdPxQ/jy5nXY2XoUlVF3apoZXerRX33cX4oCaeGEk8L1zz+Key+8GqvOmp2zd6W3Ot6x9Rnct3sTxnv1e/7ofuxpa8I5ReUZD0nfdcwOv/1zGaQOFyPGQvs3b37ZeCwZe2bmpmd7A9zJEPec1Xt34I+fq8PbbU0Ya8cyXYVcn30ib0JDShRbNv5q02/xyL6GAXc/+hKzIoF2J4X7d2/OHDtk5LuKuzDiBoXGC3jPJRDfP94wcMe29fjS5nWwhESBsuGwnw964MWwO7FRZEXwV5vXZkSdy8qVbmLeth737d6MymiRWz8QNBhFVgRPHHwTR5MdXRLgDBXDfe+zKyNyUJirS04SYW97C/70hUfxo7e2YIwdBRE6A+Ix+LobMAQIRcrGX21ei4f3NcDy+tT9Ce/9Yt6U6Qb5n88AbG/K/H/27gAwxBmchvveZ1lGjIX2RbE/3oqjyXi313o73nfJPde4H9c+twYvHHUXsmr2zx3a+htvCVeRsvHXW36Hu+qfdy0pM0wvtfX90t0tc6FnmfG+z49KhcfefQNpoyEwVFZ6uO979mXEWGg/IGhHSyO+8trTAPyFo+/Hz8YviPDA21tR9YfH0OIkUWrHvC4G0C0AeMgKwQAgIhRZNv71jZdwx7b17sAVbj4NP9m6Yc74zSURvrZtPe57q4uYe6ijAVCgbOxobcTjB98E9REo5T8oWTHc9z2HIvKgDkOh5wzjIgX42f56fH/3ph4HX34XozWdxOc3/RZf3fo0ipTtpe0yp+17MDMmxIrwwz1bcPvWp9HmpKBIwJ9eFuQuu9ofb8XtW5/Gj/ZswXgvZrrvz2YoIbDa63ac3G6+kHOZwBnu+55LGXEB/g4bVEQK8a2dL2JB2XgsHTcp41fOTGG3HsXfvPYUNh4/lFkt4lvO04nDjIpIIR58ZztebXoPt05bgA9UTEaBtHA0FcevD+7Gf729FUeScYyLFHQZoPaOAVBsRfBK0yG8dOwALho7EY73iyS7iHhb8xF0aAcXjT0z07/vla4hmnnOyEwFRoBFErdu/i3+9/JVmBQrRpoNLBKoe/d1fH37BrQ5KVRGC4Yo8cvAcdig3I5hd1sTvvTaOlRGCmELiTYnheOpBIqVjTIrmlN+PAFCUjtY8+7ruHjsREgC/MUHzx/bj4feqcdjB97A7TMvcgWdo1conxlxFprgWqmIUmhMxfG5zWvx2CV/AltI/FPDC/jBns2IColiK4J0FhbvdKDBiCkLBbAQ1w7adBqSCOMiMTfvRo5byTlglNoxPH7wTXx5+mJMiBbisQO78MA7W9HQctSNUSGg2LKz+8DQQp8ashnCaG9QpZlRakXx4rF38fUdz6JDO1i9rx4VkRiA7ALwTyf+AE0KggQBjC6ejNwRROjQDr702u/Qmk5ie0sjbCFRqCxYJPBesj3rX6f8aqm+CUyAvxAElYWFKFJuzAWT+3M+LhLD6v0NYObMQlR09S/nGRnxDLJ+BoyYUni16T0IAsZEYpnoQe25D0usSFafpYjAuYzMh5G8D/AHAEUSJ9IpHE7GMU3ZPQbg+H3AGUVjMDFajIOJE7BJwjBQrNyfVj86bbTADBQqK+MGBNy+NAOISQtLxpwJoPfgJCJC0mi8l4zD9tKX5XvrBcIPrQSh1Uni3Y4TAFyX18kQXL9zTCrcMHkWTjgpWFIC5Forc3IarFFSMp7tTFsKtDpJXF4xGbOLx/Y6IPSNRtxJ4WCyDZYQ3T4nX0sgZgoJAg4ztrc2eo3dc69OkLuM6S/Ono+5pZU4nkpkLEtYXL920mhYQuEbMy/p07PhW/Q325rRlErAEgo8zPXP6jui9++UNzAxLCHx7NH9uG3awt5/IuFalmJl4wcXXIVbNj2JvfFWlFkRSBpJUb+5Y5jR7CRhCYn/N3855pSM69Nd529useHYPiSMgyJl9zo9n08EwsuhmVGoLGxqPow97c2YVljW683w183NLanAb5dW4Z43X8YvD+3G8VQiY9nz/7YMDf4DLkCISonlFVPwtRkX4fzSyj4X1TIACULKaKw9/A6i0gqEmAGAzln3o0DUVHlrBP9iyjzcM2cZNJs+Eyl2Ffye9mZsbH4PBzvaoISblX80QOQagxJlY1HZeJxf6m5w1N9EisMMRYRfHHoTt25ZizFdYsLznbxP1uhj2KDMiuDnB3fhtqkXYEpBaZ83xs0h56YXmFZYhmmFZae3wnkIg8Hc9xpCfzCo2eC+Pa8hIqWXsy8YBGSmEJnUA83pJP5190bcO//KfmMQ3A1/kEn1NUoMc4/4O2T1d7v9fNgP7q/HthONKPMS5gRFJ4HoQ/toZpRZUTx84A0sLj8Dt0yem4nR6AuRWXES0hf+yvhtrY2o2fmiOxAMWP8sMBbax4BRbkdQ8/ofcEHpeJxfUpGVqEP6xh8ktjopfHHb03CIERF+iEBwNBI4FTC8xIME3Lz5SWxrPZr1UqaQnnH8tA1OCp/c/CR2x5tRKC1v16zgiBkIyEzhycWAEZESJ5wUVm76NR45+EZmhbfDQXEwDT++EVBE2NxyBB975Rd4teU9lFr2+zcYCkgJRCxHTxgGolLBMQZf3rEeW1qO4O/OuRBj7RiAzuxBbk6OoH7LocN/yLlLbj9JhDQb/HR/A7755stIs0aJimSyRgURmv7MA4E2aG4SFKAlncTEaBFunjQbN0+chXGesH2CNrgZak521aWMxuOH38KP923HttZGFCk7sx9LkKHpz/xXsL+Bh/Qiw9qcNKYUlGD52Mn44NjJmFcyDmOsKGIyUA6dIccwoymdxK72Jjx7bD+eOroPO04cgy0ECqWVycoadGj6+pEhaMDtRkly80HHtQMBwhgrirF2FFNiJcNdvWHB38ioMdWBQ8k2HE8lkTQOolKhQCowIzDT2tkwoswWwx0UWiRRbikAjIRxsLfjBN6MNw9z7YYXRQIWCRQohUJYYHDerdoZCvI+WeNA8a2OFAIKhBiNqGc3Z5jRmfPDDwQdgfd+VNxlP4YhxGXkybgT93d5JD6qIaMPZhak5FCnqQwJOf0wQEqSYq0PkKUmsqOD600PGd0wmCxJ7DgHFIMOkVIToU2wolBCQnwIDKWIHX1IEaGJBIVSDgk0JAhEaFIEtYmkvIrzOftKSEifMJOUIKhNCqS3s9YAArAjTEhITzARaw2Q3q6k5N3acTQyG9mHqg4JEgwQiB1HS8m7FZJtDaxK3hURewonU/0kCg4JyTMMmCI2mWTqXThtDaJh+RfbhKBXKWoDAsFYqx4S4iNgKGpDCHq1YfkX2xQAMNMTkujjw5HFPiRkMLCXysJhegLwYjmETL1gOoQmEoFbYxgyuiESwnR0aCFTLwAAYc0aifp6Pu/D5z4ligquMO0dBiAZ9qRD8hoGANaiMCZMW3zD6+t2X4k5c0gsq6og1NYaEB4kSxGH7uiQIEDe4gVLEQgPorbWLKuqIAIzAcC0F39aYSu1nYSoYMdB6JcOyVtc68ykFNiYxpTjzNuz9JONACBAxMs2bJB7Lv3UEdbmIVFUSEykB7u/dVjCcsoKEZhIi6JCYm0e2nPpp44s27BBgsi1zmAWAHjOSw+fx7bYwo6xPMvtvh8Skl8wiJiUSFPKLKi/+IbXARCIjOvVIDKoqxP1l9y4k1P6EVlaLJigu23nFZaw5ElhgpalxYJT+pH6S27cibo6ASIDdE0FVl/PYCZidZeJd7QKqQTChUsheQezkEqYeEcrsboLzIT6+p43D6tilnVEetZLq78uy0u/6bS0OoRRvro0JK9gsKNKS5RuavnGzotv+hdfs/771P1oJtTVidmzITlutotoZIbpSBhQmNozJA9gNiIWFSaR3EUFYl5DAzSqqgyIMha6u1C9NxrmrkwB+AIIDElB2PwoLKOhuFpkAF/wNIquYoZ32PtYtn69enb5cmfWyz+rUWNKq53msOsRMrww2FFlJco53lK786Iba3yNnnxcj4J2P4EliPTsVx/5nSgquFKfaHOIRCjqkNMOs3FkcZEybfGnGi5cdZWvzZ6O7b1vXFPDYCaR1jebZPKIjMUUM3sTLsDw//6EZWQXAERgZi1jMWWSySMirW8GM6GmplfvG/X2BgBUM4taIjP7xdVLUFLwW2KUm0TSkAij8kJOPWyMEdGIYEITWuNXNyy96RVfk72d06cwa4lMFa+RDUtveoXibSuY0CSiEcHGmL4fhZCQQUDdxUzxthUNS296pYrXyL7E7J3aP34HfM4rDy9GYXQtMcpNMqWJSIbJPEKGCl9LzKxFxJZMaEJ7YkX9khs29jYIPJmsug7PLl/uLFu/XtUvuWEj2hMriNAkYxHJbJxQzCFDhStm48hYRNIAxOx/RtZ0tdRUGHtc2GqCc6LddekRofMZCwnJFk8z7uaojiouVCblHOL2jutyFTOQ47Zuzy5f7lStWSPrl9yw0Tnausgk02tVeakCkQGzCcUckjsEMBsQGVVeqkwyvdY52rqofskNG6vWrJG5iNn7tAGwZo3EypUaAOZue6yabKsGAHRHwiF3+Vao7JD+YTCDtYxF3cXaqXTNjvnX1wLoprFcGJj7beVKjepqAWaxY/71tSaRvJoN16uyEgUpiRkOQMHc6C4sp6MwMxxISaqsRLHhepNIXr1j/vW1YBaorhYDETO8Tx8Ufh9n9po1tpxjf5VJ3C4LIqW6pQ3M7BAgEeZGCAEAZmZAE5GSpUXQ8WQLsfk3XZ/6dsPKlalc+8s9MTRC6/LzMG/rmpmIxP4e2twkigps0xaHSTva1TQLIBT36IIZIMPMEJaSoqgApi2eghSrkey4Z/v5K98AMOAuxskMpbho2fr10n/C5jf8ei4L3AKtPymKCsZzWsPEO8DMGiCQ288OZxxHJt62hwwikqIgBrIkTFv8MKT8KRk8uG32H+0AMr/wGhiafSSG3lpWV4uqmjlUR96g8a3Hx0Orj5DWN7LhD8nCmAAYJpECp9IAwzDABLgSd/cRCK14EHA3QfSkm7mHgmwLImoDIOj2DkOCnmYpfwbpPLnjnOsOA0AVr5F1NfWM2tohTT936oTD1WLZhitE1z7RnDeemCWkWAJtPgqtF7HhqSJiE5QEtAYMg7UGp/WprFnIUMAAWRIkpbuhupSAo2GSKSZBb0PKTZDiN0abV+pnXrvTP23Z+vXq2Ss2GNDQCtnn1MuGmZZt2CCfveIK3TUYe/6htYV8Qs8zhqcI1guMoxcKKcqNNhOElBPZccLdufIVZialyGh9QEhxyGjTJJTcbEhuEYL2UrHcvm3CivYux/eogVPB/wFj7YbPqmmYqQAAAABJRU5ErkJggg==">
+<title>محرر الصور</title>
+<link rel="stylesheet" href="fonts/fonts.css">
+<link rel="stylesheet" href="../assets/app.css">
+<link rel="stylesheet" href="editor.css?v=5">
+<link rel="stylesheet" href="v2.css?v=1">
+<script>try{var t=localStorage.getItem("abdoTheme");if(t==="light")document.documentElement.setAttribute("data-theme","light");}catch(e){}</script>
+</head>
+<body class="editor">
+
+<header class="ebar">
+  <a class="ib back" href="../" title="رجوع" aria-label="رجوع">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>
+  </a>
+  <h1><span class="logo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.8v3M12 18.2v3M2.8 12h3M18.2 12h3M5.5 5.5l2.1 2.1M16.4 16.4l2.1 2.1M18.5 5.5l-2.1 2.1M7.6 16.4l-2.1 2.1"/></svg></span><span class="ttl">محرر الصور</span></h1>
+  <button class="ib" id="themeBtn" type="button" title="ثيم فاتح/غامق" aria-label="ثيم فاتح أو غامق"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
+  <button class="ebtn ghost modebtn" id="modeBtn" type="button" aria-label="تبديل وضع الفيديو">فيديو</button>
+  <div class="ibseg">
+  <button class="ib" id="undoBtn" title="تراجع" aria-label="تراجع" disabled>
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14 4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/></svg>
+  </button>
+  <button class="ib" id="redoBtn" title="إعادة" aria-label="إعادة" disabled>
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 14 5-5-5-5"/><path d="M20 9H10a6 6 0 0 0 0 12h3"/></svg>
+  </button>
+  <button class="ib" id="cmpTop" title="اضغط باستمرار عشان تشوف الأصلية" aria-label="قارن بالأصلية" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></button>
+  <button class="ib magic" id="autoBtn" title="تحسين تلقائي" aria-label="تحسين تلقائي" disabled>
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg>
+  </button>
+  </div>
+  <button class="ebtn solid" id="saveTop" disabled>حفظ</button>
+</header>
+
+<div class="ebody">
+  <main class="stage" id="stage">
+    <div class="stage-inner" id="cw">
+      <div class="empty" id="empty">
+        <div class="eico">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="8.5" cy="9.5" r="1.6"/><path d="m21 16-4.5-4.5L10 18l-2.5-2.5L3 20"/></svg>
+        </div>
+        <b>ابدأ بصورة</b>
+        <span>اختار صورة من المعرض أو اسحبها هنا. كل التعديلات بتحصل على جهازك، ومفيش حاجة بتترفع على أي سيرفر.</span>
+        <div class="eact">
+          <label class="btn primary pick">اختار صورة<input type="file" id="file2" accept="image/*" multiple></label>
+          <button class="btn ghost" id="sampleBtn" type="button">جرّب صورة تجريبية</button>
+        </div>
+        <small>JPG · PNG · WebP · HEIC · تقدر تختار أكتر من صورة</small>
+      </div>
+      <div class="zoomwrap" id="zoomwrap"><canvas id="preview"></canvas></div>
+      <div class="zhud" id="zhud"><b id="zhudVal">×2</b><button type="button" id="zhudReset">ملاءمة</button></div>
+      <div class="loading" id="loading"><span class="sp"></span><b>جاري تجهيز الصورة…</b></div>
+      <div class="crop" id="crop">
+        <span class="h nw" data-h="nw"></span><span class="h ne" data-h="ne"></span>
+        <span class="h sw" data-h="sw"></span><span class="h se" data-h="se"></span>
+      </div>
+      <div class="pbadge" id="pbadge"></div>
+    </div>
+    <div class="toast" id="toast"></div>
+    <button class="cmpfab" id="compareBtn" title="اضغط باستمرار لمشاهدة الأصلية" aria-label="مقارنة">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>
+      <span>الأصلية</span>
+    </button>
+    <label class="fab" id="addBtn" title="إضافة صورة">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+      <input type="file" id="file" accept="image/*" multiple>
+    </label>
+  </main>
+
+  <section class="dock">
+    <button class="grab" id="grab" type="button" aria-label="كبّر أو صغّر اللوحة"></button>
+    <div class="thumbs" id="thumbs"></div>
+
+    <div class="dpanes">
+      <div class="dpane on" id="pane-filters">
+        <div class="cats" id="cats"></div>
+        <div class="presets" id="presets"></div>
+        <div class="intens" id="intens">
+          <label for="intensity">قوة الفلتر</label>
+          <input class="rng" type="range" aria-label="قوة الفلتر" id="intensity" min="0" max="100" value="100" dir="ltr">
+          <b id="vint">100%</b>
+        </div>
+        <div class="pfoot">
+          <p class="note presets-foot">الفلتر الحالي: <b id="presetName">أصلي</b></p>
+          <span class="pfoot-actions">
+            <button class="chip applyall" id="applyAll" type="button" hidden>طبّق على كل الصور</button>
+            <button class="chip" id="savePresetBtn" type="button" title="احفظ الفلتر والتعديلات الحالية باسم">احفظ كفلتر</button>
+            <button class="chip rowsbtn" id="rowsBtn" type="button" aria-pressed="false" title="اعرض صفّين من الفلاتر">صفّين</button>
+          </span>
+        </div>
+        <div class="saverow" id="presetSaveRow" hidden>
+          <input type="text" aria-label="اسم الفلتر" id="presetNameIn" placeholder="اسم الفلتر" maxlength="24">
+          <button class="chip" id="presetSaveOk" type="button">حفظ</button>
+          <button class="chip" id="presetSaveCancel" type="button">إلغاء</button>
+        </div>
+      </div>
+
+      <div class="dpane" id="pane-adjust">
+        <div class="gt">فرشاة تمويه وإصلاح</div>
+        <div class="seg" id="brushSeg"><button type="button" data-brush="off" class="on">مقفولة</button><button type="button" data-brush="blur">تمويه</button><button type="button" data-brush="heal">إصلاح</button></div>
+        <div class="sld"><div class="sl-top"><label for="brushSize">حجم الفرشاة</label><b id="vbrush">40</b></div><input class="rng" type="range" id="brushSize" min="8" max="140" value="40" dir="ltr"></div>
+        <p class="hint">الفرشة مقفولة لحد ما تختار «تمويه» أو «إصلاح». ارسم بصباع واحد، وبصباعين تكبّر عادي. بتتقفل لوحدها لما تروح تبويب تاني، وكل فرشة بتترجع بزرار التراجع.</p>
+        <div class="row"><button class="btn ghost" id="brushUndo" type="button">امسح آخر فرشة</button></div>
+        <div class="gt">شيل خلفية سادة</div>
+        <label class="switch"><input type="checkbox" id="bgOn"><span class="sw-track"><i></i></span><b>شيل خلفية سادة</b></label>
+        <div class="sld"><div class="sl-top"><label for="bgTol">حساسية الخلفية</label><b id="vbg">35</b></div><input class="rng" type="range" id="bgTol" min="5" max="90" value="35" dir="ltr"></div>
+        <p class="hint warn" id="bgInfo">تنبيه: دي مش إزالة خلفية بالذكاء الاصطناعي. بتشيل بس اللون السادة اللي لامس أطراف الصورة (حيطة أو خلفية استوديو). مع خلفية مزدحمة أو أشخاص هتبوّظ الحواف. اصدّر PNG عشان الخلفية تطلع شفافة.</p>
+        <button class="btn small autobtn" id="autoBtn2" type="button"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-3px;margin-inline-end:6px"><path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z"/></svg>تحسين تلقائي بضغطة</button>
+        <div id="adjGroups"></div>
+        <div class="row"><button class="btn small ghost" id="resetAdj">إعادة ضبط كل التعديلات</button></div>
+        <p class="hint">اسحب أي شريط. اضغط على الرقم عشان ترجّعه صفر.</p>
+      </div>
+
+      <div class="dpane" id="pane-crop">
+        <div class="gt">القص</div>
+        <div class="chips">
+          <button class="chip" data-ar="1">1:1</button>
+          <button class="chip" data-ar="0.8">4:5</button>
+          <button class="chip" data-ar="0.75">3:4</button>
+          <button class="chip" data-ar="1.3333">4:3</button>
+          <button class="chip" data-ar="1.5">3:2</button>
+          <button class="chip" data-ar="1.7778">16:9</button>
+          <button class="chip" data-ar="0.5625">9:16</button>
+        </div>
+        <div class="chips">
+          <button class="chip" data-cropmode="1">قص يدوي</button>
+          <button class="chip danger" data-cropclear="1">إلغاء القص</button>
+        </div>
+        <div class="gt">التدوير والانعكاس</div>
+        <div class="chips">
+          <button class="chip" data-rot="-90">لف شمال 90°</button>
+          <button class="chip" data-rot="90">لف يمين 90°</button>
+          <button class="chip" data-rot="180">180°</button>
+          <button class="chip" data-flip="1">انعكاس أفقي</button>
+        </div>
+        <div class="gt">المقاس</div>
+        <div class="grid2">
+          <div class="field"><label for="rw">العرض (px)</label><input type="number" id="rw" min="1" placeholder="تلقائي"></div>
+          <div class="field"><label for="rh">الارتفاع (px)</label><input type="number" id="rh" min="1" placeholder="تلقائي"></div>
+        </div>
+        <label class="switch"><input type="checkbox" id="rlock" checked><span class="sw-track"><i></i></span><b>حافظ على النسبة (مفيش مط)</b></label>
+        <p class="hint">المقاس بيتحفظ لكل صورة لوحدها، وبيتحسب بعد القص والتدوير — يعني مفيش صورة هتتمط.</p>
+        <div class="chips">
+          <button class="chip" data-scale="1">المقاس الأصلي</button>
+          <button class="chip" data-scale="0.5">50%</button>
+          <button class="chip" data-scale="0.25">25%</button>
+          <button class="chip" data-maxw="1080">عرض 1080</button>
+          <button class="chip" data-maxw="720">عرض 720</button>
+        </div>
+      </div>
+
+      <div class="dpane" id="pane-text">
+        <div class="gt">علامة مائية</div>
+        <div class="field"><label for="wmText">النص</label><input type="text" id="wmText" placeholder="مثال: © اسمك 2026"></div>
+        <div class="digrow">
+          <div class="seg" id="digSeg"><button type="button" data-dig="ar" class="on">أرقام عربية</button><button type="button" data-dig="lat">أرقام لاتينية</button></div>
+          <p class="hint">بيغيّر شكل الأرقام في النص بس، من غير ما يمسح أي حاجة.</p>
+        </div>
+        <div class="grid2">
+          <div class="field"><label for="wmSize">الحجم <span id="vws">4%</span></label><input class="rng" type="range" id="wmSize" min="1" max="20" value="4" dir="ltr"></div>
+          <div class="field"><label for="wmOpacity">الشفافية <span id="vwo">70%</span></label><input class="rng" type="range" id="wmOpacity" min="10" max="100" value="70" dir="ltr"></div>
+        </div>
+        <div class="grid2">
+          <div class="field"><label for="wmPos">المكان</label>
+            <select aria-label="مكان العلامة المائية" id="wmPos">
+              <option value="se">تحت يمين</option><option value="sw">تحت شمال</option>
+              <option value="center">في النص</option><option value="ne">فوق يمين</option><option value="nw">فوق شمال</option>
+            </select>
+          </div>
+          <div class="field"><label for="wmColor">اللون</label><input type="color" id="wmColor" value="#ffffff"></div>
+        </div>
+        <div class="gt">الخط</div>
+        <div class="grid2">
+          <div class="field"><label for="wmFont">نوع الخط</label>
+            <select aria-label="نوع الخط" id="wmFont">
+              <option value="Cairo">القاهرة</option>
+              <option value="IBM Plex Sans Arabic">بلكس</option>
+              <option value="Amiri">أميري (نسخ)</option>
+              <option value="Amiri Quran">أميري قرآن</option>
+              <option value="Reem Kufi">ريم كوفي</option>
+              <option value="Aref Ruqaa">رقعة (عارف)</option>
+              <option value="Lalezar">لاله‌زار (عريض)</option>
+            </select>
+          </div>
+          <div class="field"><label for="wmWeight">الوزن</label>
+            <select aria-label="وزن الخط" id="wmWeight"><option value="400">عادي</option><option value="600">نص عريض</option><option value="700">عريض</option></select>
+          </div>
+        </div>
+        <div class="grid2">
+          <div class="field"><label for="wmStroke">حدود النص <span id="vwst">0</span></label><input class="rng" type="range" id="wmStroke" min="0" max="10" value="0" dir="ltr"></div>
+          <div class="field"><label for="wmStrokeColor">لون الحدود</label><input type="color" id="wmStrokeColor" value="#000000"></div>
+        </div>
+      </div>
+
+      <div class="dpane" id="pane-quality">
+        <div class="gt">رفع الجودة والتكبير</div>
+        <div class="uphead">
+          <label class="switch"><input type="checkbox" id="upOn"><span class="sw-track"><i></i></span><b>رفع الجودة</b></label>
+          <div class="seg" id="upSeg"><button type="button" data-up="2" class="on">2×</button><button type="button" data-up="4">4×</button></div>
+        </div>
+        <div class="qcw" id="qcw">
+          <div class="qp"><canvas id="qcBase" width="260" height="260"></canvas><span class="qc-tag">قبل</span></div>
+          <div class="qp"><canvas id="qcAfter" width="260" height="260"></canvas><span class="qc-tag aft">بعد</span></div>
+        </div>
+        <p class="hint qhint">منظر مقرّب من نص الصورة — نفس المكان بالظبط في الاتنين، عشان تشوف الفرق في التفاصيل.</p>
+        <div class="sld"><div class="sl-top"><label for="upDetail">حدّة التفاصيل</label><b id="vdet">55%</b></div><input class="rng" type="range" id="upDetail" min="0" max="100" value="55" dir="ltr"></div>
+        <div class="sld"><div class="sl-top"><label for="upDenoise">تنقية الضوضاء</label><b id="vden">20%</b></div><input class="rng" type="range" id="upDenoise" min="0" max="100" value="20" dir="ltr"></div>
+        <div class="sld"><div class="sl-top"><label for="upContrast">تباين خفيف</label><b id="vcon">10%</b></div><input class="rng" type="range" id="upContrast" min="0" max="30" value="10" dir="ltr"></div>
+        <p class="hint" id="upInfo">كبّر الصورة مرتين أو أربع مرات، وبعدها بنضيف حدّة وتفاصيل. اسحب الشريط فوق عشان تشوف الفرق.</p>
+        <div class="row"><button class="btn ghost" id="upShrink" type="button" hidden>صغّر لعرض 1080 الأول</button></div>
+      </div>
+
+      <div class="dpane" id="pane-export">
+        <div class="gt">الصيغة والجودة</div>
+        <div class="seg" id="fmtSeg">
+          <button data-f="jpeg" class="on">JPG</button><button data-f="png">PNG</button><button data-f="webp">WebP</button>
+        </div>
+        <select id="format" hidden><option value="jpeg">JPG</option><option value="png">PNG</option><option value="webp">WebP</option></select>
+        <div class="sld"><div class="sl-top"><label for="quality">الجودة</label><b id="vq">85%</b></div><input class="rng" type="range" id="quality" min="30" max="100" value="85" dir="ltr"></div>
+        <div class="hint" id="sizeInfo"></div>
+        <div class="gt">ضغط لحجم معيّن</div>
+        <div class="kbrow">
+          <div class="field"><label for="kbTarget">الحجم المطلوب (KB)</label><input type="number" id="kbTarget" min="20" max="8000" step="10" value="300" inputmode="numeric"></div>
+          <button class="btn ghost" id="kbGo" type="button">احسب</button>
+        </div>
+        <p class="hint" id="kbInfo">بنقلّل الجودة أوتوماتيك لحد ما الملف يوصّل للحجم ده. بنحسب الأول وتشوف النتيجة قبل الحفظ.</p>
+        <div class="row">
+          <button class="btn primary" id="kbSave" type="button" hidden>احفظ بالحجم ده</button>
+          <button class="btn primary" id="shareOne" disabled hidden>
+            <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4M8 8l4-4 4 4"/><path d="M5 14v5a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-5"/></svg>
+            مشاركة أو حفظ في الصور
+          </button>
+          <button class="btn primary" id="dlOne" disabled>حفظ الصورة</button>
+          <button class="btn ghost" id="dlAll" disabled>حفظ الكل ZIP</button>
+        </div>
+        <p class="hint" id="shareHint" hidden>على الموبايل: اضغط مشاركة ثم «حفظ الصورة» لتروح للمعرض مباشرة.</p>
+        <p class="vfoot">كل التعديل بيحصل على موبايلك. <a href="licenses.html">الرخص والمكتبات المستخدمة</a></p>
+      </div>
+
+      <div class="dpane" id="pane-audio" data-vmode="1">
+        <label class="bigpick" id="auFromVideo">
+          <input type="file" id="auVidFile" accept="video/*,.mp4,.mov,.m4v,.webm,.3gp,.mkv">
+          <span class="bp-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="5" width="13" height="14" rx="2.5"/><path d="m15.5 10 6-3.5v11l-6-3.5"/><path d="M7 14.5V10l4 -1v4.5"/><circle cx="6" cy="14.5" r="1"/><circle cx="10" cy="13.5" r="1"/></svg></span>
+          <span class="bp-txt"><b>ضيف موسيقى من فيديو عندك</b><i id="auVidHint">اختار فيديو من موبايلك (تيك توك أو ريل محفوظ) وهنطلّع صوته</i></span>
+        </label>
+        <div class="row au-imp">
+          <label class="btn ghost small pick" id="auFromAudio"><input type="file" id="auFile" accept="audio/*,.mp3,.m4a,.aac,.wav,.ogg,.opus">استورد ملف صوت من موبايلك</label>
+        </div>
+        <p class="hint warn">الأغاني والمهرجانات وأصوات تيك توك عليها حقوق نشر: فيسبوك وإنستجرام ممكن يكتموا صوت الفيديو أو يوقفوا الربح منه. الأمان: قرآن، أو موسيقى برخصة حرة من البحث تحت.</p>
+
+        <div id="auNow" hidden>
+          <div class="gt">المقطع المختار</div>
+          <div class="au-title" id="auName"></div>
+          <canvas id="auWave" height="64"></canvas>
+          <div class="grid2">
+            <div class="field"><label for="auStart">من <span id="vauA">0.0</span></label><input class="rng" type="range" id="auStart" min="0" max="1000" value="0" dir="ltr"></div>
+            <div class="field"><label for="auEnd">لحد <span id="vauB">0.0</span></label><input class="rng" type="range" id="auEnd" min="0" max="1000" value="1000" dir="ltr"></div>
+          </div>
+          <div class="sld"><div class="sl-top"><label for="auVol">مستوى الصوت</label><b id="vauVol">100%</b></div><input class="rng" type="range" id="auVol" min="0" max="150" value="100" dir="ltr"></div>
+          <div class="grid2">
+            <div class="field"><label for="auFi">تلاشي الدخول <span id="vauFi">0.5ث</span></label><input class="rng" type="range" id="auFi" min="0" max="40" value="5" dir="ltr"></div>
+            <div class="field"><label for="auFo">تلاشي الخروج <span id="vauFo">0.5ث</span></label><input class="rng" type="range" id="auFo" min="0" max="40" value="5" dir="ltr"></div>
+          </div>
+          <label class="switch"><input type="checkbox" id="auUse" checked><span class="sw-track"><i></i></span><b>حط الصوت ده في الفيديو (اقفلها عشان تكتمه)</b></label>
+          <label class="switch"><input type="checkbox" id="auLoop" checked><span class="sw-track"><i></i></span><b>كرّر المقطع لو الفيديو أطول منه</b></label>
+          <p class="hint" id="auLic"></p>
+          <div class="row"><button class="btn ghost" id="auTry" type="button">اسمع المقطع</button><button class="btn ghost" id="auClear" type="button">شيل الصوت</button></div>
+        </div>
+
+        <div class="gt">أو دوّر على صوت</div>
+        <div class="seg" id="auSrcSeg"><button type="button" data-src="quran" class="on">قرآن</button><button type="button" data-src="music">موسيقى حرة</button><button type="button" data-src="sfx">مؤثرات</button></div>
+        <div class="au-search">
+          <input type="search" aria-label="بحث عن صوت" id="auQ" placeholder="اكتب اسم القارئ…" autocomplete="off">
+          <button class="btn primary small" id="auGo" type="button">دوّر</button>
+        </div>
+        <div class="sfxchips" id="sfxChips" hidden>
+          <button class="chip" type="button" data-q="whoosh">هوا</button>
+          <button class="chip" type="button" data-q="riser">تصعيد</button>
+          <button class="chip" type="button" data-q="impact boom">ضربة</button>
+          <button class="chip" type="button" data-q="rain">مطر</button>
+          <button class="chip" type="button" data-q="wind">رياح</button>
+          <button class="chip" type="button" data-q="sea waves">بحر</button>
+          <button class="chip" type="button" data-q="birds">عصافير</button>
+          <button class="chip" type="button" data-q="camera shutter">كاميرا</button>
+          <button class="chip" type="button" data-q="pop">بوب</button>
+          <button class="chip" type="button" data-q="notification">تنبيه</button>
+        </div>
+        <label class="switch small" id="ncWrap" hidden><input type="checkbox" id="auNC"><span class="sw-track"><i></i></span><b>ورّيني كمان الرخص «غير تجارية» (NC)</b></label>
+        <p class="hint" id="auSrcHint">تلاوات من مكتبة mp3quran. اذكر اسم القارئ في البوست.</p>
+        <div id="auResults" class="au-list"></div>
+      </div>
+
+      <div class="dpane" id="pane-sticker" data-both="1">
+        <div class="gt">ستيكرز وإيموجي</div>
+        <div class="seg" id="stkSeg"><button type="button" data-stk="emoji" class="on">إيموجي</button><button type="button" data-stk="shape">ستيكر</button><button type="button" data-stk="up">من جهازك</button></div>
+        <div id="stkGrid" class="stkgrid"></div>
+        <input type="file" id="stkFile" accept="image/png,image/webp,image/*" hidden>
+        <p class="hint" id="stkHint">دوس على الستيكر يتحط على الصورة، وبعدها اسحبه أو كبّره بصباعين.</p>
+        <div id="stkSel" hidden>
+          <div class="gt">الستيكر المختار</div>
+          <div class="row">
+            <button class="btn ghost" id="stkUp" type="button">فوق</button>
+            <button class="btn ghost" id="stkDown" type="button">تحت</button>
+            <button class="btn ghost" id="stkDel" type="button">امسحه</button>
+          </div>
+          <div class="sld"><div class="sl-top"><label for="stkSize">الحجم</label><b id="vstkSize">100%</b></div><input class="rng" type="range" id="stkSize" min="20" max="400" value="100" dir="ltr"></div>
+          <div class="sld"><div class="sl-top"><label for="stkRot">الدوران</label><b id="vstkRot">0°</b></div><input class="rng" type="range" id="stkRot" min="-180" max="180" value="0" dir="ltr"></div>
+        </div>
+      </div>
+
+      <div class="dpane" id="pane-txt" data-vmode="1">
+        <input type="text" aria-label="نص الفيديو" id="txIn" class="txin" placeholder="اكتب النص اللي يظهر على الفيديو…" maxlength="60" autocomplete="off">
+        <div class="row"><button class="btn primary" id="txAdd" type="button">ضيف النص</button><button class="btn ghost" id="txDel" type="button">امسح المختار</button></div>
+        <div class="seg" id="txFontSeg">
+          <button type="button" data-f="Cairo" class="on">القاهرة</button>
+          <button type="button" data-f="IBM Plex Sans Arabic">بلكس</button>
+          <button type="button" data-f="Amiri">أميري</button>
+          <button type="button" data-f="Amiri Quran">قرآن</button>
+          <button type="button" data-f="Reem Kufi">كوفي</button>
+          <button type="button" data-f="Aref Ruqaa">رقعة</button>
+          <button type="button" data-f="Lalezar">لاله‌زار</button>
+        </div>
+        <div class="seg" id="txAnimSeg">
+          <button type="button" data-a="pop" class="on">ظهور</button>
+          <button type="button" data-a="slide">انزلاق</button>
+          <button type="button" data-a="type">آلة كاتبة</button>
+          <button type="button" data-a="none">ثابت</button>
+        </div>
+        <div class="txrow2">
+          <div class="txcolors" id="txColors">
+            <button type="button" data-c="#FFFFFF" class="on" style="--c:#FFFFFF"></button>
+            <button type="button" data-c="#FFC24B" style="--c:#FFC24B"></button>
+            <button type="button" data-c="#6E8BFF" style="--c:#6E8BFF"></button>
+            <button type="button" data-c="#FF6B9A" style="--c:#FF6B9A"></button>
+            <button type="button" data-c="#2DD4B0" style="--c:#2DD4B0"></button>
+            <button type="button" data-c="#111418" style="--c:#111418"></button>
+          </div>
+          <div class="sld"><div class="sl-top"><label for="txSize">الحجم</label><b id="vtxSize">60%</b></div><input class="rng" type="range" id="txSize" min="20" max="160" value="60" dir="ltr"></div>
+        </div>
+        <div class="txline">
+          <label for="txStart">يبدأ عند</label>
+          <input class="rng" type="range" aria-label="وقت ظهور النص" id="txStart" min="0" max="60" step="0.5" value="0" dir="ltr">
+          <b id="vtxStart">0.0 ث</b>
+        </div>
+      </div>
+
+      <div class="dpane" id="pane-motion" data-vmode="1">
+        <div class="gt">حركة الصورة</div>
+        <div class="mgrid" id="motGrid">
+          <button class="chip on" type="button" data-mot="none">بدون</button>
+          <button class="chip" type="button" data-mot="zoomIn">تكبير</button>
+          <button class="chip" type="button" data-mot="zoomOut">تصغير</button>
+          <button class="chip" type="button" data-mot="panR">تحرك يمين</button>
+          <button class="chip" type="button" data-mot="panL">تحرك شمال</button>
+          <button class="chip" type="button" data-mot="panUp">تحرك فوق</button>
+          <button class="chip" type="button" data-mot="panDown">تحرك تحت</button>
+          <button class="chip" type="button" data-mot="shake">اهتزاز</button>
+          <button class="chip" type="button" data-mot="pulse">نبض</button>
+          <button class="chip" type="button" data-mot="glow">إضاءة</button>
+          <button class="chip" type="button" data-mot="vhs">VHS</button>
+        </div>
+        <div class="sld"><div class="sl-top"><label for="motAmt">القوة</label><b id="vmot">60%</b></div><input class="rng" type="range" id="motAmt" min="10" max="100" value="60" dir="ltr"></div>
+        <p class="hint" id="motHint">تأثير واحد بس في المرة، وبيتطبّق على الفيديو اللي هتصدّره.</p>
+      </div>
+
+      <div class="dpane" id="pane-video" data-vmode="1">
+        <div class="sld"><div class="sl-top"><label for="vdDur">المدة</label><b id="vdDurT">10 ثانية</b></div><input class="rng" type="range" id="vdDur" min="3" max="60" value="10" dir="ltr"></div>
+        <div class="qrow">
+          <div class="seg" id="vdQSeg"><button type="button" data-q="sd" class="on">عادي</button><button type="button" data-q="hd">HD</button></div>
+          <div class="seg" id="vdBrSeg"><button type="button" data-br="low">صغير</button><button type="button" data-br="med" class="on">متوسط</button><button type="button" data-br="high">أعلى</button></div>
+        </div>
+        <div class="seg" id="vdAspSeg"><button type="button" data-asp="9:16" class="on">9:16</button><button type="button" data-asp="1:1">1:1</button><button type="button" data-asp="4:5">4:5</button></div>
+        <p class="hint" id="vdInfo"></p>
+        <p class="hint" id="vdStatus"></p>
+        <div class="vdprog" id="vdProg" hidden><div class="vdbar"><i id="vdBar"></i></div><span id="vdPct">0%</span></div>
+        <div class="row"><button class="btn primary" id="vdGo" type="button">اعمل الفيديو</button><button class="btn ghost" id="vdCancel" type="button" hidden>إلغاء</button></div>
+        <p class="hint" id="vdNote" hidden>الصوت هنا بصيغة Opus، لأن المتصفح ده مش قادر يعمل AAC. واتساب وتيك توك بيرفضوا الملف ده غالبًا — افتح الموقع من كروم أو سفاري حديث وهيتصدّر AAC لوحده.</p>
+        <div id="vdOut" hidden>
+          <video id="vdPreview" controls playsinline></video>
+          <div class="row"><button class="btn primary" id="vdSave" type="button">احفظ الفيديو</button><button class="btn ghost" id="vdAgain" type="button">اعمله تاني</button></div>
+        </div>
+      </div>
+    </div>
+
+    <nav class="dtabs" id="dtabs">
+      <button class="dtab on" data-pane="filters">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="9" r="5.2"/><circle cx="15.5" cy="10" r="5.2"/><circle cx="12" cy="15.5" r="5.2"/></svg>
+        <span>فلاتر</span></button>
+      <button class="dtab" data-pane="adjust">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></svg>
+        <span>تعديل</span></button>
+      <button class="dtab" data-pane="crop">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2v14a2 2 0 0 0 2 2h14"/><path d="M2 6h14a2 2 0 0 1 2 2v14"/></svg>
+        <span>قص</span></button>
+      <button class="dtab" data-pane="text">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 6V4h14v2M12 4v16M9 20h6"/></svg>
+        <span>نص</span></button>
+      <button class="dtab" data-pane="quality">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V5.5A1.5 1.5 0 0 1 5.5 4H9M15 4h3.5A1.5 1.5 0 0 1 20 5.5V9M20 15v3.5a1.5 1.5 0 0 1-1.5 1.5H15M9 20H5.5A1.5 1.5 0 0 1 4 18.5V15"/><path d="M12 9.5v5M9.8 11.7 12 9.5l2.2 2.2"/></svg>
+        <span>جودة</span></button>
+      <button class="dtab" data-pane="export">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M5 20h14"/></svg>
+        <span>تصدير</span></button>
+
+      <button class="dtab" data-pane="audio" data-vmode="1">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V6l10-2v12"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="16" r="2.5"/></svg>
+        <span>صوت</span></button>
+      <button class="dtab" data-pane="sticker" data-both="1">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5l2.5 5.2 5.7.8-4.1 4 1 5.7-5.1-2.7-5.1 2.7 1-5.7-4.1-4 5.7-.8z"/></svg>
+        <span>ستيكر</span></button>
+      <button class="dtab" data-pane="txt" data-vmode="1">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 6V4h14v2M12 4v16M9 20h6"/></svg>
+        <span>نص</span></button>
+      <button class="dtab" data-pane="motion" data-vmode="1">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h4l2-6 3 12 2.5-8 1.8 4H21"/></svg>
+        <span>حركة</span></button>
+      <button class="dtab" data-pane="video" data-vmode="1">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="13" height="12" rx="3"/><path d="M16 11l5-3v8l-5-3z"/></svg>
+        <span>فيديو</span></button>
+    </nav>
+  </section>
+</div>
+
+<script src="pipeline.js"></script>
+<script src="app-io.js"></script>
+<script src="app-zoom.js"></script>
+<script src="vendor/jszip.min.js"></script>
+<script src="stickers.js"></script>
+<script src="video.js"></script>
+<script>
+
+(function(){
+  "use strict";
+  var $ = function(s){ return document.querySelector(s); };
+  var $$ = function(s){ return Array.prototype.slice.call(document.querySelectorAll(s)); };
+  var PIPELINE = window.PIPELINE || {};
+  var adjustPixels = PIPELINE.adjustPixels, detailPass = PIPELINE.detailPass;
+
+  var items = [];       // {name, file, img, crop, cropDisplay, rot, flip}
+  var active = 0;
+  var cropMode = false;
+  var drag = null;
+  var compareOn = false;
+
+  function zero(){ return {exposure:0, brightness:0, contrast:0, highlights:0, shadows:0, temp:0, tint:0,
+             vibrance:0, saturation:0, clarity:0, sharpen:0, smooth:0, fade:0, vignette:0, grain:0, blur:0}; }
+  var adj = zero();
+  var presetId = "none", presetDirty = false, tone = null, look = null, intensity = 100, curCat = "all";
+
+  /* كل صورة ليها تعديلاتها لوحدها؛ الدوال دي بتنقل الحالة بين الصور */
+  function saveState(){
+    if(!items.length) return;
+    var it = items[active];
+    it.adj = adj; it.presetId = presetId; it.tone = tone; it.look = look;
+    it.intensity = intensity; it.presetDirty = presetDirty;
+    if(window.ABDO_STK && ABDO_STK.get) it.stickers = ABDO_STK.get();
+  }
+  function loadState(it){
+    adj = it.adj || zero(); presetId = it.presetId || "none"; tone = it.tone || null;
+    look = it.look || null; intensity = (it.intensity == null ? 100 : it.intensity);
+    presetDirty = !!it.presetDirty;
+    if(window.ABDO_STK && ABDO_STK.set) ABDO_STK.set(it.stickers || []);
+    if(typeof syncResizeUI === "function") syncResizeUI();
+  }
+  function isEdited(){
+    if(presetId !== "none" || presetDirty || look) return true;
+    for(var k in adj){ if(adj[k]) return true; }
+    return false;
+  }
+
+  /* ---------------- presets ---------------- */
+  var CATS = [["all","الكل"],["new","جديدة"],["tt","تيك توك"],["hypic","هيبك"],["pop","شائعة"],["warm","دافئة"],["cool","باردة"],["cine","سينمائي"],["bw","أبيض وأسود"],["film","فيلم وريترو"],["art","فنية"],["doc","مذاكرة ومستندات"]];
+
+  /* ---------------- رفع الجودة (تكبير + تفاصيل) ---------------- */
+  var UP = {on:false, factor:2, detail:55, denoise:20, contrast:10};
+  var UP_MAX_PX = 16.7e6;   /* سقف الكانفس الآمن على iPhone */
+  var qcTimer = null;
+
+  function upFactor(w, h, preview){
+    if(!UP.on) return 1;
+    var f = UP.factor;
+    if(preview){
+      var cap = 1600 / Math.max(1, Math.max(w, h));
+      if(f > cap) f = Math.max(1, cap);
+    }else{
+      var px = w * h;
+      while(f > 1 && px * f * f > UP_MAX_PX) f = (f >= 4 ? 2 : 1);
+    }
+    return f;
+  }
+  function upJob(t, maxDim, plain){
+    if(plain || !UP.on) return null;
+    var f = upFactor(t.w, t.h, !!maxDim);
+    if(f <= 1.001) return null;
+    return {factor: f, detail: UP.detail, denoise: UP.denoise, contrast: UP.contrast};
+  }
+  function upDims(){
+    if(!items.length) return null;
+    var t = targetSize(items[active], 0), f = upFactor(t.w, t.h, false);
+    return {w0:t.w, h0:t.h, w:Math.round(t.w*f), h:Math.round(t.h*f), f:f};
+  }
+  function updateUpInfo(){
+    var el = $("#upInfo");
+    if(!el) return;
+    if(!items.length){ el.textContent = "اختار صورة الأول عشان تشوف الفرق."; return; }
+    var d = upDims();
+    if(!UP.on){ el.textContent = "المقاس الحالي: \u2066" + d.w0 + " × " + d.h0 + "\u2069 بكسل. شغّل الخيار عشان تكبّرها."; return; }
+    var txt = "المقاس بعد التكبير: \u2066" + d.w + " × " + d.h + "\u2069 بكسل (×" + (Math.round(d.f*100)/100) + ")";
+    var clamped = d.f < UP.factor - 0.001;
+    if(clamped) txt += " — الصورة كبيرة على كانفس المتصفح، فقلّلنا النسبة. صغّرها لعرض 1080 الأول وبعدها التكبير هيبقى كامل.";
+    el.textContent = txt;
+    var sh = $("#upShrink");
+    if(sh) sh.hidden = !clamped;
+  }
+  function buildQualityCompare(){
+    var base = $("#qcBase"), aft = $("#qcAfter");
+    if(!base || !aft) return;
+    if(!items.length){ base.width = base.height = 0; aft.width = aft.height = 0; updateUpInfo(); return; }
+    var item = items[active];
+    var src = oriented(item);
+    var c = item.crop || {x:0, y:0, w:src.width, h:src.height};
+    var side = Math.min(c.w, c.h);
+    var f = UP.factor;
+    var rw = Math.max(48, Math.min(side, Math.round(300 / f)));
+    var rh = rw;
+    var rx = c.x + (c.w - rw) / 2, ry = c.y + (c.h - rh) / 2;
+    var S = 260;
+    var st = stateOf(item);
+
+    base.width = S; base.height = S;
+    var bctx = base.getContext("2d", {willReadFrequently: true});
+    bctx.imageSmoothingQuality = "high";
+    bctx.drawImage(src, rx, ry, rw, rh, 0, 0, S, S);
+    var bimg = bctx.getImageData(0, 0, S, S);
+    adjustPixels(bimg, S, S, st.adj, st.tone);
+    if(st.look && PIPELINE.grade) PIPELINE.grade(bimg, S, S, st.look);
+    bctx.putImageData(bimg, 0, 0);
+
+    var W2 = Math.round(rw * f), H2 = Math.round(rh * f);
+    var big = PIPELINE.makeCanvas(W2, H2);
+    var gctx = big.getContext("2d", {willReadFrequently: true});
+    gctx.imageSmoothingQuality = "high";
+    gctx.drawImage(src, rx, ry, rw, rh, 0, 0, W2, H2);
+    var dimg = gctx.getImageData(0, 0, W2, H2);
+    adjustPixels(dimg, W2, H2, st.adj, st.tone);
+    if(st.look && PIPELINE.grade) PIPELINE.grade(dimg, W2, H2, st.look);
+    PIPELINE.upscaleDetail(dimg, W2, H2, {detail: UP.detail, denoise: UP.denoise, contrast: UP.contrast});
+    gctx.putImageData(dimg, 0, 0);
+
+    aft.width = S; aft.height = S;
+    var actx = aft.getContext("2d");
+    actx.imageSmoothingQuality = "high";
+    actx.drawImage(big, 0, 0, S, S);
+    updateUpInfo();
+  }
+  function scheduleCompare(){ clearTimeout(qcTimer); qcTimer = setTimeout(buildQualityCompare, 140); }
+  function initQuality(){
+    var cb = $("#upOn");
+    if(!cb) return;
+    cb.addEventListener("change", function(){
+      UP.on = cb.checked;
+      syncPreviewSize();
+      schedulePreview();
+      scheduleCompare();
+      updateSizeInfo(items[active] || null);
+    });
+    $$("#upSeg button").forEach(function(b){
+      b.addEventListener("click", function(){
+        $$("#upSeg button").forEach(function(x){ x.classList.toggle("on", x === b); });
+        UP.factor = +b.getAttribute("data-up");
+        if(!UP.on){ UP.on = true; cb.checked = true; }
+        schedulePreview(); scheduleCompare(); updateSizeInfo(items[active] || null);
+      });
+    });
+    [["#upDetail","detail","#vdet"],["#upDenoise","denoise","#vden"],["#upContrast","contrast","#vcon"]].forEach(function(t){
+      var el = $(t[0]); if(!el) return;
+      el.addEventListener("input", function(){
+        UP[t[1]] = +el.value;
+        $(t[2]).textContent = el.value + "%";
+        paintRange(el);
+        scheduleCompare();
+        if(!UP.on){ UP.on = true; cb.checked = true; }
+        schedulePreview();
+      });
+      el.addEventListener("change", function(){ updateSizeInfo(items[active] || null); });
+    });
+  }
+  function syncPreviewSize(){ /* preview maxDim depends on UP.on */ }
+
+
+  function T(s, h, amt){ return {s:s, h:h, amt:amt}; }
+  var PRESETS = [
+    {id:"none",    c:"pop",  name:"أصلي", adj:{}},
+    {id:"natural", c:"pop",  name:"طبيعي", adj:{contrast:10, vibrance:12, clarity:8}},
+    {id:"clean",   c:"pop",  name:"نقي", adj:{brightness:6, contrast:8, vibrance:14, clarity:10, sharpen:12}},
+    {id:"vivid",   c:"pop",  name:"حيوي", adj:{vibrance:34, contrast:10, clarity:10}},
+    {id:"glow",    c:"pop",  name:"إشراقة", adj:{brightness:10, smooth:18, highlights:-10, vibrance:12, fade:6}},
+    {id:"hdr",     c:"pop",  name:"HDR", adj:{clarity:42, shadows:34, highlights:-34, vibrance:26, contrast:12, sharpen:20}},
+    {id:"soft",    c:"pop",  name:"ناعم", adj:{smooth:34, contrast:-6, brightness:5, fade:6}},
+    {id:"portrait",c:"pop",  name:"بورتريه", adj:{smooth:26, temp:8, shadows:10, vibrance:10, clarity:6}},
+    {id:"skin",    c:"pop",  name:"بشرة ناعمة", adj:{smooth:52, brightness:6, temp:7, tint:3, highlights:-8, fade:4}},
+    {id:"studio",  c:"pop",  name:"ستوديو", adj:{contrast:18, clarity:16, shadows:-6, vignette:18, vibrance:8, sharpen:14}},
+
+    {id:"warm",    c:"warm", name:"دافئ", adj:{temp:22, vibrance:8, contrast:6}},
+    {id:"golden",  c:"warm", name:"ساعة ذهبية", adj:{temp:34, tint:4, highlights:-10, vibrance:14, brightness:4}, tone:T([90,50,20],[255,196,110],.22)},
+    {id:"sunset",  c:"warm", name:"غروب", adj:{temp:30, tint:12, saturation:14, contrast:10, vignette:12}, tone:T([70,20,90],[255,150,80],.3)},
+    {id:"honey",   c:"warm", name:"عسلي", adj:{temp:26, fade:10, contrast:6, vibrance:10}, tone:T([60,35,15],[255,214,150],.28)},
+    {id:"summer",  c:"warm", name:"صيفي", adj:{temp:16, vibrance:26, brightness:6, contrast:8, clarity:8}},
+    {id:"autumn",  c:"warm", name:"خريفي", adj:{temp:28, saturation:10, contrast:14, fade:6, vignette:16}, tone:T([70,30,10],[240,170,90],.25)},
+
+    {id:"cool",    c:"cool", name:"بارد", adj:{temp:-22, tint:-6, contrast:6}},
+    {id:"ice",     c:"cool", name:"جليدي", adj:{temp:-34, brightness:6, saturation:-10, contrast:8, clarity:10}, tone:T([10,30,70],[200,225,255],.22)},
+    {id:"ocean",   c:"cool", name:"محيط", adj:{temp:-20, tint:-8, vibrance:26, contrast:10}, tone:T([0,60,80],[170,235,230],.22)},
+    {id:"mist",    c:"cool", name:"ضباب", adj:{fade:30, temp:-12, contrast:-14, saturation:-14, brightness:8}, tone:T([40,60,80],[210,225,240],.28)},
+    {id:"winter",  c:"cool", name:"شتوي", adj:{temp:-26, saturation:-16, contrast:12, highlights:-8, vignette:10}},
+
+    {id:"cinema",  c:"cine", name:"سينمائي", adj:{contrast:16, highlights:-16, shadows:-8, temp:8, saturation:-10, fade:8, vignette:22}},
+    {id:"tealor",  c:"cine", name:"تيل وبرتقالي", adj:{contrast:14, saturation:8, vignette:14, clarity:8}, tone:T([0,92,112],[255,150,70],.34)},
+    {id:"moody",   c:"cine", name:"داكن درامي", adj:{exposure:-14, contrast:22, shadows:-12, saturation:-16, vignette:34, clarity:10}, tone:T([20,40,60],[200,170,140],.18)},
+    {id:"epic",    c:"cine", name:"ملحمي", adj:{clarity:32, contrast:22, vibrance:18, highlights:-22, shadows:8, vignette:16, sharpen:16}},
+    {id:"noir",    c:"cine", name:"نوار", adj:{saturation:-100, contrast:36, exposure:-8, vignette:44, grain:22, clarity:14}},
+    {id:"cyber",   c:"cine", name:"سايبربانك", adj:{contrast:20, saturation:22, vibrance:20, vignette:14}, tone:T([40,10,120],[255,60,170],.34)},
+    {id:"matrix",  c:"cine", name:"ماتريكس", adj:{contrast:22, saturation:-20, vignette:24, clarity:12, fade:6}, tone:T([0,40,10],[120,230,140],.34)},
+
+    {id:"bw",      c:"bw",   name:"أبيض وأسود", adj:{saturation:-100, contrast:12}},
+    {id:"bwhc",    c:"bw",   name:"أبيض وأسود قوي", adj:{saturation:-100, contrast:30, clarity:16, vignette:12}},
+    {id:"bwsoft",  c:"bw",   name:"رمادي ناعم", adj:{saturation:-100, fade:20, contrast:-4, smooth:10, brightness:4}},
+    {id:"sepia",   c:"bw",   name:"سيبيا", adj:{saturation:-100, contrast:6, fade:8, vignette:14}, tone:T([62,34,16],[246,220,176],.88)},
+    {id:"cyan",    c:"bw",   name:"سيانوتايب", adj:{saturation:-100, contrast:10, fade:6}, tone:T([6,38,92],[196,224,246],.88)},
+    {id:"news",    c:"bw",   name:"صحيفة", adj:{saturation:-100, contrast:30, grain:36, fade:12, clarity:10}},
+
+    {id:"film",    c:"film", name:"فيلم قديم", adj:{grain:22, fade:16, temp:12, saturation:-14, vignette:14, contrast:8}},
+    {id:"kodak",   c:"film", name:"كوداك", adj:{temp:14, saturation:8, grain:14, fade:8, contrast:12, vibrance:10}, tone:T([40,22,10],[255,226,160],.16)},
+    {id:"fuji",    c:"film", name:"فوجي", adj:{temp:-6, tint:-8, vibrance:18, grain:12, fade:8, contrast:8}, tone:T([0,62,56],[220,240,220],.18)},
+    {id:"polaroid",c:"film", name:"بولارويد", adj:{fade:28, temp:10, contrast:-6, saturation:-8, vignette:20, grain:10}, tone:T([30,40,50],[255,236,200],.2)},
+    {id:"nineties",c:"film", name:"التسعينات", adj:{saturation:12, fade:20, temp:8, contrast:10, grain:20, vignette:18}},
+    {id:"vintage", c:"film", name:"عتيق", adj:{fade:34, temp:18, saturation:-22, grain:20, vignette:30, contrast:4}, tone:T([50,30,20],[238,214,170],.22)},
+
+    {id:"neon",    c:"art",  name:"نيون", adj:{saturation:30, contrast:20, temp:-10, vibrance:20}},
+    {id:"pastel",  c:"art",  name:"باستيل", adj:{brightness:12, fade:30, saturation:-6, contrast:-14, vibrance:16}},
+    {id:"pop",     c:"art",  name:"بوب", adj:{saturation:42, contrast:26, clarity:10, brightness:2}},
+    {id:"lavender",c:"art",  name:"لافندر", adj:{fade:14, saturation:-4, contrast:4, brightness:4}, tone:T([60,30,110],[255,200,235],.34)},
+    {id:"duo_p",   c:"art",  name:"ثنائي بنفسجي", adj:{saturation:-100, contrast:14}, tone:T([34,6,90],[255,120,200],.82)},
+    {id:"duo_g",   c:"art",  name:"ثنائي أخضر", adj:{saturation:-100, contrast:14}, tone:T([4,40,34],[190,255,170],.82)},
+    {id:"duo_o",   c:"art",  name:"ثنائي برتقالي", adj:{saturation:-100, contrast:14}, tone:T([20,20,70],[255,176,80],.82)},
+
+    {id:"study",   c:"doc",  name:"مذاكرة (سكانر)", adj:{highlights:-24, shadows:20, contrast:16, saturation:-8, clarity:12}},
+    {id:"paper",   c:"doc",  name:"ورقة بيضاء", adj:{brightness:14, contrast:34, highlights:34, shadows:30, saturation:-30, clarity:26, sharpen:30}},
+    {id:"docbw",   c:"doc",  name:"مستند أبيض وأسود", adj:{saturation:-100, brightness:14, contrast:48, highlights:40, shadows:26, clarity:30, sharpen:36}},
+    {id:"night",   c:"doc",  name:"ليلي", adj:{exposure:22, shadows:26, temp:-10, grain:12, contrast:6}},
+
+    /* ---- طاقم بطابع تيك توك: إضاءة ناعمة، تباين عالي، ألوان جريئة ---- */
+    {id:"tt_glow",  c:"tt", name:"جلو ناعم",
+      adj:{brightness:9, contrast:-8, vibrance:14, smooth:26, highlights:-14, shadows:10, fade:5},
+      look:{tone:[[0,18],[128,142],[255,252]], soft:{c:[255,246,240], a:.22}, hue:[{h:24,w:30,amt:.22,sat:.06,lum:.05}]}},
+    {id:"tt_teal",  c:"tt", name:"تيل وبرتقالي",
+      adj:{contrast:20, clarity:14, vibrance:24, saturation:8, vignette:12},
+      tone:T([0,86,116],[255,148,66],.34),
+      look:{tone:[[0,10],[120,126],[255,250]], hue:[{h:26,w:28,amt:.34,sat:.22,lum:.03},{h:200,w:36,amt:.30,sat:.24}]}},
+    {id:"tt_hdr",   c:"tt", name:"تباين عالي",
+      adj:{clarity:56, shadows:42, highlights:-46, vibrance:22, sharpen:28, contrast:14, vignette:8}},
+    {id:"tt_vapor", c:"tt", name:"رمادي بارد",
+      adj:{temp:-20, saturation:-28, contrast:10, fade:16, brightness:2},
+      look:{tone:[[0,22],[128,126],[255,238]], soft:{c:[176,196,224], a:.24}, hue:[{h:210,w:44,amt:.20,sat:.18}]}},
+    {id:"tt_film",  c:"tt", name:"فيلم دافي",
+      adj:{temp:18, grain:20, fade:20, saturation:-8, contrast:8, vignette:16},
+      look:{tone:[[0,26],[128,138],[255,240]], soft:{c:[255,222,180], a:.18}}},
+
+    /* ---- طاقم بطابع هيبك: كريمي، كاميرا CCD، فيلم باهت، Y2K ---- */
+    {id:"hy_korean",c:"hypic", name:"كوري كريمي",
+      adj:{brightness:7, contrast:-6, vibrance:8, smooth:16, highlights:-18, shadows:16, temp:4, fade:6},
+      look:{tone:[[0,16],[128,136],[255,246]], soft:{c:[255,246,244], a:.18}}},
+    {id:"hy_ccd",   c:"hypic", name:"كاميرا CCD",
+      adj:{contrast:24, saturation:20, sharpen:22, grain:14, highlights:-14, vignette:12},
+      look:{soft:{c:[206,222,255], a:.14}, hue:[{h:205,w:32,amt:.20,sat:.26}]}},
+    {id:"hy_faded", c:"hypic", name:"فيلم باهت",
+      adj:{fade:34, grain:26, contrast:-6, saturation:-18, brightness:4},
+      look:{tone:[[0,38],[128,140],[255,232]], soft:{c:[236,226,214], a:.18}}},
+    {id:"hy_y2k",   c:"hypic", name:"وردي Y2K",
+      adj:{brightness:6, contrast:10, saturation:12, smooth:8},
+      look:{tone:[[0,18],[128,136],[255,250]], soft:{c:[255,182,220], a:.28}, hue:[{h:322,w:46,amt:.26,sat:.30}]}},
+    {id:"hy_bw",    c:"hypic", name:"أبيض وأسود عميق",
+      adj:{saturation:-100, contrast:38, clarity:20, vignette:20, grain:10},
+      look:{tone:[[0,0],[88,66],[200,226],[255,255]]}},
+    {id:"hy_cream", c:"hypic", name:"بيج كريمي",
+      adj:{temp:12, brightness:7, saturation:-10, contrast:-4, smooth:12},
+      look:{tone:[[0,22],[128,138],[255,244]], soft:{c:[255,236,206], a:.24}}},
+    {id:"hy_flash", c:"hypic", name:"فلاش ديجتال",
+      adj:{exposure:18, contrast:18, highlights:32, saturation:8, vignette:20, clarity:12},
+      look:{tone:[[0,6],[128,138],[228,255]]}},
+    /* ---- v2: 25 لوك جديد — درجات ألوان من تصميمنا (مش منسوخة من أي برنامج) ---- */
+    {id:"n_vfilm",  c:"new", name:"فيلم قديم دافي",
+      adj:{temp:16, fade:18, grain:24, contrast:6, saturation:-10, vignette:18},
+      look:{tone:[[0,30],[70,74],[128,136],[255,236]], soft:{c:[255,214,160], a:.22}, lift:[14,6,-4]}},
+    {id:"n_fuji",   c:"new", name:"أخضر ناعم (فوجي)",
+      adj:{contrast:8, vibrance:10, highlights:-10, shadows:8},
+      look:{tone:[[0,12],[128,130],[255,246]], hue:[{h:110,w:40,amt:.3,sat:-.05,shift:-10},{h:25,w:26,amt:.2,sat:.08}], lift:[0,8,10]}},
+    {id:"n_kodak",  c:"new", name:"دافي ذهبي (كوداك)",
+      adj:{temp:14, contrast:12, saturation:10, grain:10},
+      look:{tone:[[0,10],[64,60],[128,136],[255,248]], soft:{c:[255,200,120], a:.2}, gain:[10,4,-10]}},
+    {id:"n_teal",   c:"new", name:"سينما تيل وبرتقالي",
+      adj:{contrast:22, clarity:12, vibrance:18, vignette:14},
+      tone:T([0,90,110],[255,160,80],.38),
+      look:{tone:[[0,6],[128,124],[255,252]], hue:[{h:28,w:30,amt:.4,sat:.25},{h:190,w:50,amt:.35,sat:.3,shift:8}], fx:{vig2:{a:.25,c:[0,20,30]}}}},
+    {id:"n_moody",  c:"new", name:"غامق ومزاجي",
+      adj:{exposure:-10, contrast:18, saturation:-22, shadows:-10, vignette:30, clarity:10},
+      look:{tone:[[0,8],[90,70],[180,170],[255,232]], soft:{c:[60,80,100], a:.2}}},
+    {id:"n_matte",  c:"new", name:"مطفي باهت",
+      adj:{fade:36, contrast:-10, saturation:-14, brightness:4},
+      look:{tone:[[0,44],[128,134],[255,228]]}},
+    {id:"n_pastel", c:"new", name:"باستيل ناعم",
+      adj:{brightness:10, contrast:-14, saturation:-18, smooth:12, fade:14},
+      look:{tone:[[0,36],[128,148],[255,250]], soft:{c:[255,220,235], a:.24}, hue:[{h:200,w:50,amt:.2,sat:-.1,lum:.06}]}},
+    {id:"n_golden", c:"new", name:"ساعة الغروب",
+      adj:{temp:30, tint:6, highlights:-12, vibrance:16, contrast:8},
+      tone:T([80,40,10],[255,190,100],.3),
+      look:{fx:{leak:{x:.9, y:.1, c:[255,170,70], a:.35, r:.8}}}},
+    {id:"n_night",  c:"new", name:"ليل أزرق",
+      adj:{temp:-30, tint:4, exposure:-6, contrast:14, saturation:-10, vignette:22},
+      look:{tone:[[0,10],[128,118],[255,236]], soft:{c:[70,110,200], a:.28}}},
+    {id:"n_bwhi",   c:"new", name:"أبيض وأسود حاد",
+      adj:{saturation:-100, contrast:46, clarity:28, sharpen:16},
+      look:{tone:[[0,0],[70,40],[180,210],[255,255]]}},
+    {id:"n_sepia",  c:"new", name:"بني قديم",
+      adj:{saturation:-100, contrast:10, fade:14, grain:16, vignette:24},
+      tone:T([60,36,16],[255,226,180],.6)},
+    {id:"n_xpro",   c:"new", name:"معالجة متقاطعة",
+      adj:{contrast:20, saturation:18},
+      look:{tone:[[0,0],[64,50],[192,214],[255,255]], lift:[-10,0,30], gain:[20,20,-30]}},
+    {id:"n_glow",   c:"new", name:"توهّج",
+      adj:{brightness:6, highlights:-8, vibrance:10},
+      look:{fx:{glow:.9}}},
+    {id:"n_skin",   c:"new", name:"بشرة صافية",
+      adj:{smooth:46, brightness:6, temp:5, highlights:-10, shadows:8, clarity:-6},
+      look:{hue:[{h:22,w:26,amt:.3,sat:-.06,lum:.05}], fx:{glow:.3}}},
+    {id:"n_hdr",    c:"new", name:"وضوح HDR",
+      adj:{clarity:60, shadows:40, highlights:-44, vibrance:20, sharpen:24, contrast:10}},
+    {id:"n_grain",  c:"new", name:"حبيبات فيلم",
+      adj:{grain:46, contrast:10, fade:10, saturation:-12}},
+    {id:"n_leak",   c:"new", name:"تسريب ضوء",
+      adj:{temp:10, fade:8, contrast:6},
+      look:{fx:{leak:{x:.05, y:.25, c:[255,90,60], a:.55, r:.7}}}},
+    {id:"n_vig",    c:"new", name:"إطار غامق",
+      adj:{contrast:10, clarity:8},
+      look:{fx:{vig2:{a:.7, c:[0,0,0]}}}},
+    {id:"n_vigw",   c:"new", name:"إطار فاتح",
+      adj:{brightness:6, contrast:-6, smooth:8},
+      look:{fx:{vig2:{a:.65, c:[255,255,255]}}}},
+    {id:"n_dream",  c:"new", name:"حلم ضبابي",
+      adj:{brightness:8, contrast:-8, saturation:-6},
+      look:{soft:{c:[255,230,245], a:.18}, fx:{dream:.9}}},
+    {id:"n_vhs",    c:"new", name:"شريط فيديو قديم",
+      adj:{saturation:12, contrast:8, grain:20, sharpen:10},
+      look:{tone:[[0,20],[128,130],[255,236]], fx:{chroma:1, scan:1}}},
+    {id:"n_y2k",    c:"new", name:"ألفينات لامع",
+      adj:{brightness:8, contrast:14, saturation:20, clarity:8},
+      look:{soft:{c:[200,150,255], a:.22}, hue:[{h:300,w:50,amt:.3,sat:.3}], fx:{glow:.45, chroma:.35}}},
+    {id:"n_neon",   c:"new", name:"نيون سايبر",
+      adj:{contrast:24, saturation:26, exposure:-6, vignette:20},
+      tone:T([30,0,90],[0,230,255],.42),
+      look:{hue:[{h:300,w:50,amt:.4,sat:.4},{h:190,w:40,amt:.4,sat:.4}], fx:{glow:.5}}},
+    {id:"n_snow",   c:"new", name:"ثلجي",
+      adj:{temp:-26, brightness:12, saturation:-16, highlights:10, clarity:6},
+      look:{tone:[[0,24],[128,142],[255,255]], soft:{c:[220,235,255], a:.3}}},
+    {id:"n_autumn", c:"new", name:"خريف ذهبي",
+      adj:{temp:22, contrast:12, vibrance:14, vignette:12},
+      look:{hue:[{h:100,w:50,amt:.45,shift:-30,sat:.1},{h:30,w:30,amt:.3,sat:.25}], soft:{c:[230,150,70], a:.16}}},
+    {id:"n_cinema", c:"new", name:"سينما باردة",
+      adj:{contrast:16, saturation:-12, temp:-8, clarity:10, vignette:18},
+      look:{tone:[[0,14],[128,122],[255,238]], lift:[0,10,22], gain:[10,6,-6]}}
+  ];
+
+  var ADJ_GROUPS = [
+    {t:"الإضاءة", items:[["exposure","التعريض"],["brightness","السطوع"],["contrast","التباين"],["highlights","الإبرازات"],["shadows","الظلال"]]},
+    {t:"اللون", items:[["temp","الدفء"],["tint","الصبغة"],["vibrance","حيوية اللون"],["saturation","التشبع"]]},
+    {t:"التفاصيل والمزاج", items:[["clarity","الوضوح"],["sharpen","حدّة"],["smooth","نعومة"],["fade","بهتان"],["vignette","فينييت"],["grain","حبيبات"],["blur","ضبابية"]]}
+  ];
+  var ADJ_RANGE = {sharpen:[0,100], smooth:[0,100], fade:[0,100], vignette:[0,100], grain:[0,100], blur:[0,20]};
+
+  /* ---------------- helpers ---------------- */
+  var toastTimer = null;
+  function toast(msg, kind){
+    var el = $("#toast");
+    if(!msg){ el.className = "toast"; el.textContent = ""; return; }
+    el.className = "toast on " + (kind || "");
+    el.textContent = msg;
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ el.className = "toast"; }, kind === "busy" ? 2600 : 3200);
+  }
+  function fmtSize(b){
+    if(b < 1024) return b + " B";
+    if(b < 1048576) return (b/1024).toFixed(0) + " KB";
+    return (b/1048576).toFixed(1) + " MB";
+  }
+  function download(blob, name){
+    var a = document.createElement("a");
+    a.href = URL.createObjectURL(blob); a.download = name;
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function(){ URL.revokeObjectURL(a.href); }, 4000);
+  }
+  function baseName(name){ return (name || "image").replace(/\.[^.]+$/, ""); }
+
+  /* ---------------- image pipeline ---------------- */
+  var EXIF_M = {2:[-1,0,0,1], 3:[-1,0,0,-1], 4:[1,0,0,-1], 5:[0,1,1,0], 6:[0,1,-1,0], 7:[0,-1,-1,0], 8:[0,-1,1,0]};
+  function oriented(item){
+    var e = item.exif || 1;
+    var key = item.rot + "|" + (item.flip ? 1 : 0) + "|" + e;
+    if(item._okey === key && item._ocan) return item._ocan;
+    var img = item.img, w = item.iw, h = item.ih;
+    var exSwap = e >= 5 && e <= 8;
+    var bw = exSwap ? h : w, bh = exSwap ? w : h;
+    var swap = item.rot % 180 !== 0;
+    var c = document.createElement("canvas");
+    c.width = swap ? bh : bw; c.height = swap ? bw : bh;
+    var x = c.getContext("2d");
+    x.imageSmoothingQuality = "high";
+    x.translate(c.width/2, c.height/2);
+    x.rotate(item.rot * Math.PI/180);
+    if(item.flip) x.scale(-1, 1);
+    if(EXIF_M[e]) x.transform(EXIF_M[e][0], EXIF_M[e][1], EXIF_M[e][2], EXIF_M[e][3], 0, 0);
+    x.drawImage(img, -w/2, -h/2);
+    item._ocan = c; item._okey = key;
+    return c;
+  }
+
+
+  /* ---------------- خطوط عربية (تحميل مؤجّل) ---------------- */
+  /* v2: الخطوط محلية في fonts/fonts.css — بنستنى تحميلها فعلًا قبل الرسم */
+  var fontOK = {}, fontBusy = {};
+  function ensureFont(family, weight){
+    if(!family || !document.fonts || !document.fonts.load) return Promise.resolve(true);
+    var key = family + "|" + (weight || 400);
+    if(fontOK[key]) return Promise.resolve(true);
+    if(fontBusy[key]) return fontBusy[key];
+    var spec = (weight || 400) + " 40px '" + family + "'";
+    var p = document.fonts.load(spec, "\u0639\u0628\u062f\u0647 abc 123").then(function(list){
+      delete fontBusy[key];
+      var ok = (list && list.length > 0) || document.fonts.check(spec, "\u0639\u0628\u062f\u0647");
+      if(ok) fontOK[key] = true;
+      return ok;
+    }).catch(function(){ delete fontBusy[key]; return false; });
+    fontBusy[key] = p;
+    return p;
+  }
+  /* كل الخطوط اللي هتترسم على صورة معيّنة */
+  function fontsFor(item){
+    var need = [];
+    if(($("#wmText").value || "").trim()) need.push([($("#wmFont").value || "Cairo"), ($("#wmWeight").value || "700")]);
+    var list = (item && item !== items[active]) ? (item.stickers || []) : (window.ABDO_STK && ABDO_STK.get ? ABDO_STK.get() : []);
+    list.forEach(function(o){ if(o.kind === "text") need.push([o.font || "Cairo", 700]); });
+    return Promise.all(need.map(function(f){ return ensureFont(f[0], f[1]); }));
+  }
+
+
+  /* ---------------- إزالة الخلفية (خوارزمية، من غير أي موديل) ---------------- */
+  var BG = {on: false, tol: 35};
+  var bgBusy = false;
+  function computeMask(item){
+    var src = oriented(item);
+    var maxD = 640;
+    var k = Math.min(1, maxD / Math.max(src.width, src.height));
+    var w = Math.max(8, Math.round(src.width * k)), h = Math.max(8, Math.round(src.height * k));
+    var c = document.createElement("canvas");
+    c.width = w; c.height = h;
+    var x = c.getContext("2d", {willReadFrequently: true});
+    x.imageSmoothingQuality = "high";
+    x.drawImage(src, 0, 0, w, h);
+    var d = x.getImageData(0, 0, w, h).data;
+    var th = 14 + BG.tol * 0.95, th2 = th * th;
+    var seen = new Uint8Array(w * h), bg = new Uint8Array(w * h);
+    var q = new Int32Array(w * h), qh = 0, qt = 0;
+    function seed(idx){ if(!seen[idx]){ seen[idx] = 1; q[qt++] = idx; } }
+    for(var i = 0; i < w; i++){ seed(i); seed((h - 1) * w + i); }
+    for(var j = 0; j < h; j++){ seed(j * w); seed(j * w + w - 1); }
+    while(qh < qt){
+      var idx = q[qh++];
+      bg[idx] = 1;
+      var px = idx % w, py = (idx - px) / w;
+      var r0 = d[idx*4], g0 = d[idx*4+1], b0 = d[idx*4+2];
+      for(var n = 0; n < 4; n++){
+        var nx = px + (n === 0 ? 1 : n === 1 ? -1 : 0);
+        var ny = py + (n === 2 ? 1 : n === 3 ? -1 : 0);
+        if(nx < 0 || ny < 0 || nx >= w || ny >= h) continue;
+        var ni = ny * w + nx;
+        if(seen[ni]) continue;
+        var dr = d[ni*4] - r0, dg = d[ni*4+1] - g0, db = d[ni*4+2] - b0;
+        if(dr*dr + dg*dg + db*db <= th2){ seen[ni] = 1; q[qt++] = ni; }
+      }
+    }
+    /* الخلفية = اللي متوصل بالحدود. أي بقعة بلون الخلفية جوه الموضوع تفضل جزء منه. */
+    var alpha = new Uint8ClampedArray(w * h);
+    for(i = 0; i < w * h; i++) alpha[i] = bg[i] ? 0 : 255;
+    /* تنعيم الحافة */
+    var soft = new Uint8ClampedArray(w * h);
+    var rad = 2;
+    for(var y = 0; y < h; y++){
+      for(var xx = 0; xx < w; xx++){
+        var s = 0, cnt = 0;
+        for(var oy = -rad; oy <= rad; oy++){
+          var yy = y + oy; if(yy < 0 || yy >= h) continue;
+          for(var ox = -rad; ox <= rad; ox++){
+            var xa = xx + ox; if(xa < 0 || xa >= w) continue;
+            s += alpha[yy * w + xa]; cnt++;
+          }
+        }
+        soft[y * w + xx] = cnt ? s / cnt : 255;
+      }
+    }
+    var m = document.createElement("canvas");
+    m.width = w; m.height = h;
+    var mx = m.getContext("2d");
+    var img = mx.createImageData(w, h), md = img.data;
+    for(i = 0; i < w * h; i++){
+      md[i*4] = 255; md[i*4+1] = 255; md[i*4+2] = 255; md[i*4+3] = soft[i];
+    }
+    mx.putImageData(img, 0, 0);
+    item.maskSrc = {w: src.width, h: src.height};
+    return m;
+  }
+  async function refreshMask(showToast){
+    var item = items[active];
+    if(!item) return;
+    if(!BG.on){ item.maskBmp = null; schedulePreview(); return; }
+    if(bgBusy) return;
+    bgBusy = true;
+    if(showToast) toast("بشيل الخلفية…", "busy");
+    try{
+      var m = computeMask(item);
+      var bmp = await createImageBitmap(m);
+      if(item.maskBmp && item.maskBmp.close) item.maskBmp.close();
+      item.maskBmp = bmp;
+      if(showToast) toast("اتشالت الخلفية — اصدّر PNG", "ok");
+    }catch(e){
+      toast("مش قادر أشيل الخلفية على الصورة دي", "err");
+      BG.on = false;
+      var cb = $("#bgOn"); if(cb) cb.checked = false;
+    }
+    bgBusy = false;
+    schedulePreview();
+    updateSizeInfo(item);
+  }
+
+
+  /* ---------------- فرشاة التمويه والإصلاح ---------------- */
+  var BR = {mode: "off", size: 40, drawing: null, ptrs: {}, n: 0};
+  var curPane = "filters";
+  function brushActive(){ return BR.mode !== "off" && curPane === "adjust" && !document.body.classList.contains("videomode"); }
+  function setBrushMode(m){
+    BR.mode = m; BR.drawing = null;
+    $$("#brushSeg button").forEach(function(x){ x.classList.toggle("on", x.getAttribute("data-brush") === m); });
+    var st = document.querySelector(".stage");
+    if(st) st.classList.toggle("brushing", m !== "off");
+    clearBrushLayer();
+  }
+  function brushSrcRadius(item){
+    var c = item.crop || {w: oriented(item).width};
+    var t = targetSize(item, 0);
+    return Math.max(2, BR.size * (t.crop.w / Math.max(1, $("#preview").width || 1)) * 0.5);
+  }
+  function strokePath(ctx, stroke, item, cw, ch, kx, ky, pad){
+    var r = Math.max(2, stroke.r * kx);
+    var cx0 = (item && item.crop) ? item.crop.x : 0;
+    var cy0 = (item && item.crop) ? item.crop.y : 0;
+    ctx.beginPath();
+    stroke.pts.forEach(function(p, i){
+      var x = (p[0] - cx0) * kx, y = (p[1] - cy0) * ky;
+      if(i === 0) ctx.moveTo(x, y);
+      ctx.arc(x, y, r, 0, Math.PI * 2);
+    });
+    ctx.fill();
+    return r;
+  }
+  function applyStrokes(canvas, item){
+    var strokes = item && item.strokes;
+    if(!strokes || !strokes.length) return;
+    var src = oriented(item);
+    var c = item.crop || {x:0, y:0, w:src.width, h:src.height};
+    var kx = canvas.width / c.w, ky = canvas.height / c.h;
+    var ctx = canvas.getContext("2d");
+    strokes.forEach(function(st){
+      var r = Math.max(2, st.r * kx);
+      var br = Math.max(2, r * (st.mode === "heal" ? 0.30 : 0.15));
+      var pad = Math.ceil(r + br * 2);
+      var x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
+      st.pts.forEach(function(pt){
+        var x = (pt[0] - c.x) * kx, y = (pt[1] - c.y) * ky;
+        x0 = Math.min(x0, x - pad); y0 = Math.min(y0, y - pad);
+        x1 = Math.max(x1, x + pad); y1 = Math.max(y1, y + pad);
+      });
+      x0 = Math.max(0, Math.floor(x0)); y0 = Math.max(0, Math.floor(y0));
+      x1 = Math.min(canvas.width, Math.ceil(x1)); y1 = Math.min(canvas.height, Math.ceil(y1));
+      var bw = x1 - x0, bh = y1 - y0;
+      if(bw < 2 || bh < 2) return;
+      var m = document.createElement("canvas"); m.width = bw; m.height = bh;
+      var mx = m.getContext("2d");
+      mx.fillStyle = "#fff";
+      mx.save(); mx.translate(-x0, -y0);
+      strokePath(mx, st, item, canvas.width, canvas.height, kx, ky, pad);
+      mx.restore();
+      var m2 = document.createElement("canvas"); m2.width = bw; m2.height = bh;
+      var m2x = m2.getContext("2d");
+      m2x.filter = "blur(" + Math.max(1, r * 0.10).toFixed(1) + "px)";
+      m2x.drawImage(m, 0, 0);
+      var bx0 = Math.max(0, Math.floor(x0 - br * 2)), by0 = Math.max(0, Math.floor(y0 - br * 2));
+      var bx1 = Math.min(canvas.width, Math.ceil(x1 + br * 2)), by1 = Math.min(canvas.height, Math.ceil(y1 + br * 2));
+      var ew = Math.max(1, bx1 - bx0), eh = Math.max(1, by1 - by0);
+      var big = document.createElement("canvas"); big.width = ew; big.height = eh;
+      big.getContext("2d").drawImage(canvas, bx0, by0, ew, eh, 0, 0, ew, eh);
+      var bl = document.createElement("canvas"); bl.width = ew; bl.height = eh;
+      var blx = bl.getContext("2d");
+      blx.filter = "blur(" + br.toFixed(1) + "px)";
+      blx.drawImage(big, 0, 0);
+      if(st.mode === "heal"){ blx.filter = "none"; blx.drawImage(bl, 0, 0); }
+      var eff = document.createElement("canvas"); eff.width = bw; eff.height = bh;
+      var ex = eff.getContext("2d");
+      ex.drawImage(bl, x0 - bx0, y0 - by0, bw, bh, 0, 0, bw, bh);
+      ex.filter = "none";
+      ex.globalCompositeOperation = "destination-in";
+      ex.drawImage(m2, 0, 0);
+      ctx.save();
+      ctx.filter = "none";
+      ctx.globalAlpha = 1;
+      ctx.globalCompositeOperation = "source-over";
+      ctx.drawImage(eff, x0, y0);
+      ctx.restore();
+    });
+  }
+  /* v2: تحويل نقطة من شكل الصورة القديم (دوران/انعكاس) للشكل الجديد — نفس ترتيب oriented() بالظبط */
+  function baseDims(it){ var e = it.exif || 1, sw = e >= 5 && e <= 8; return {w: sw ? it.ih : it.iw, h: sw ? it.iw : it.ih}; }
+  function dispDims(it, rot){ var b = baseDims(it); return (rot % 180) ? {w: b.h, h: b.w} : {w: b.w, h: b.h}; }
+  function geoMapper(it, rot0, flip0, rot1, flip1){
+    var D0 = dispDims(it, rot0), D1 = dispDims(it, rot1);
+    var a0 = rot0 * Math.PI / 180, a1 = rot1 * Math.PI / 180;
+    var c0 = Math.cos(a0), s0 = Math.sin(a0), c1 = Math.cos(a1), s1 = Math.sin(a1);
+    return function(x, y){
+      var dx = x - D0.w / 2, dy = y - D0.h / 2;
+      var ux = dx * c0 + dy * s0, uy = -dx * s0 + dy * c0;     /* R(-rot0) */
+      if(flip0) ux = -ux;                                       /* S^-1 */
+      if(flip1) ux = -ux;                                       /* S */
+      var nx = ux * c1 - uy * s1, ny = ux * s1 + uy * c1;       /* R(rot1) */
+      return [Math.max(0, Math.min(D1.w, nx + D1.w / 2)), Math.max(0, Math.min(D1.h, ny + D1.h / 2))];
+    };
+  }
+  function regeo(it, rot1, flip1){
+    var f = geoMapper(it, it.rot, it.flip, rot1, flip1);
+    if(it.strokes) it.strokes.forEach(function(st){
+      st.pts = st.pts.map(function(p){ var q = f(p[0], p[1]); return [Math.round(q[0]), Math.round(q[1])]; });
+    });
+    if(it.crop){
+      var a = f(it.crop.x, it.crop.y), b = f(it.crop.x + it.crop.w, it.crop.y + it.crop.h);
+      it.crop = {x: Math.round(Math.min(a[0], b[0])), y: Math.round(Math.min(a[1], b[1])), w: Math.round(Math.abs(b[0] - a[0])), h: Math.round(Math.abs(b[1] - a[1]))};
+    }
+    it.cropDisplay = null;
+    if(((rot1 - it.rot) % 180) && it.resize && it.resize.mode === "exact"){
+      var r = it.resize; it.resize = {mode: "exact", w: r.h, h: r.w, lock: r.lock};
+    }
+    it.rot = rot1; it.flip = flip1;
+  }
+
+  function brushToSource(item, clientX, clientY){
+    var cv = $("#preview"), rect = cv.getBoundingClientRect();
+    if(!rect.width) return null;
+    var cx = (clientX - rect.left) / rect.width, cy = (clientY - rect.top) / rect.height;
+    if(cx < 0 || cy < 0 || cx > 1 || cy > 1) return null;
+    var src = oriented(item);
+    var c = item.crop || {x:0, y:0, w:src.width, h:src.height};
+    var t = targetSize(item, 0);
+    var r = Math.max(2, BR.size * 0.5 * (t.crop.w / Math.max(1, rect.width)));
+    return {x: c.x + cx * c.w, y: c.y + cy * c.h, r: r};
+  }
+  function brushOverlay(){
+    var wrap = $("#zoomwrap");
+    var ov = $("#brushLayer");
+    if(!ov){
+      ov = document.createElement("canvas");
+      ov.id = "brushLayer";
+      ov.className = "brushlayer";
+      wrap.appendChild(ov);
+    }
+    var cv = $("#preview");
+    var wr = wrap.getBoundingClientRect(), cr = cv.getBoundingClientRect();
+    ov.style.left = (cr.left - wr.left) + "px";
+    ov.style.top = (cr.top - wr.top) + "px";
+    ov.style.width = cr.width + "px";
+    ov.style.height = cr.height + "px";
+    if(ov.width !== Math.round(cr.width) || ov.height !== Math.round(cr.height)){
+      ov.width = Math.max(1, Math.round(cr.width)); ov.height = Math.max(1, Math.round(cr.height));
+    }
+    return ov;
+  }
+  function brushDot(clientX, clientY){
+    var ov = brushOverlay(), cv = $("#preview"), cr = cv.getBoundingClientRect();
+    var x = (clientX - cr.left) / cr.width * ov.width;
+    var y = (clientY - cr.top) / cr.height * ov.height;
+    var rad = BR.size * 0.5 * (ov.width / Math.max(1, cr.width));
+    var x2 = ov.getContext("2d");
+    var g = x2.createRadialGradient(x, y, 0, x, y, rad);
+    g.addColorStop(0, "rgba(110,139,255,.55)");
+    g.addColorStop(0.7, "rgba(110,139,255,.28)");
+    g.addColorStop(1, "rgba(110,139,255,0)");
+    x2.fillStyle = g;
+    x2.beginPath(); x2.arc(x, y, rad, 0, Math.PI * 2); x2.fill();
+  }
+  function clearBrushLayer(){
+    var ov = $("#brushLayer");
+    if(ov && ov.getContext){ ov.getContext("2d").clearRect(0, 0, ov.width, ov.height); }
+  }
+  function initBrush(){
+    var wrap = $("#zoomwrap");
+    if(!wrap) return;
+    /* إصبع واحد بس بيرسم. لو نزل إصبع تاني الفرشة بتتلغي والتكبير بإصبعين يشتغل عادي */
+    wrap.addEventListener("pointerdown", function(e){
+      BR.ptrs[e.pointerId] = 1; BR.n = Object.keys(BR.ptrs).length;
+      if(!brushActive() || !items.length || compareOn) return;
+      if(BR.n > 1){ BR.drawing = null; clearBrushLayer(); return; }
+      var item = items[active];
+      var p = brushToSource(item, e.clientX, e.clientY);
+      if(!p) return;
+      e.preventDefault();
+      BR.drawing = {mode: BR.mode, r: p.r, pts: [[Math.round(p.x), Math.round(p.y)]], pid: e.pointerId};
+      clearBrushLayer(); brushDot(e.clientX, e.clientY);
+    }, true);
+    wrap.addEventListener("pointermove", function(e){
+      if(!BR.drawing || e.pointerId !== BR.drawing.pid || BR.n > 1) return;
+      var item = items[active];
+      var p = brushToSource(item, e.clientX, e.clientY);
+      if(!p) return;
+      var last = BR.drawing.pts[BR.drawing.pts.length - 1];
+      var dx = p.x - last[0], dy = p.y - last[1];
+      if(dx*dx + dy*dy < 9) return;
+      BR.drawing.pts.push([Math.round(p.x), Math.round(p.y)]);
+      brushDot(e.clientX, e.clientY);
+    }, true);
+    ["pointerup", "pointercancel"].forEach(function(ev){
+      wrap.addEventListener(ev, function(e){
+        delete BR.ptrs[e.pointerId]; BR.n = Object.keys(BR.ptrs).length;
+        if(!BR.drawing || e.pointerId !== BR.drawing.pid) return;
+        var dr = BR.drawing; BR.drawing = null;
+        clearBrushLayer();
+        if(ev === "pointercancel") return;
+        var item = items[active];
+        if(!item.strokes) item.strokes = [];
+        delete dr.pid;
+        item.strokes.push(dr);
+        schedulePreview();
+        updateSizeInfo(item);
+        commit();
+        toast("اتسجلت الفرشة", "ok");
+      }, true);
+    });
+    $$("#brushSeg button").forEach(function(b){
+      b.addEventListener("click", function(){ setBrushMode(b.getAttribute("data-brush")); });
+    });
+    if(false) $$("#brushSeg button").forEach(function(b){
+      b.addEventListener("click", function(){
+        $$("#brushSeg button").forEach(function(x){ x.classList.toggle("on", x === b); });
+        BR.mode = b.getAttribute("data-brush");
+        var st = document.querySelector(".stage");
+        if(st) st.classList.toggle("brushing", BR.mode !== "off");
+        if(BR.mode === "off") clearBrushLayer();
+      });
+    });
+    if($("#brushSize")) $("#brushSize").addEventListener("input", function(){
+      BR.size = +this.value;
+      $("#vbrush").textContent = this.value;
+      paintRange(this);
+    });
+    if($("#brushUndo")) $("#brushUndo").addEventListener("click", function(){
+      if(!items.length) return;
+      var it = items[active];
+      if(!it.strokes || !it.strokes.length){ toast("مفيش فرشات", "busy"); return; }
+      it.strokes.pop();
+      schedulePreview(); updateSizeInfo(it); commit();
+      toast("اتشالت آخر فرشة", "ok");
+    });
+  }
+
+  function stkDraw(canvas, item){
+    try{
+      if(!window.ABDO_STK) return;
+      var rect = {x: 0, y: 0, w: canvas.width, h: canvas.height}, ctx = canvas.getContext("2d");
+      if(!item || item === items[active]){ if(ABDO_STK.count()) ABDO_STK.draw(ctx, canvas.width, canvas.height, rect); }
+      else if(item.stickers && item.stickers.length) ABDO_STK.drawList(item.stickers, ctx, canvas.width, canvas.height, rect);
+    }catch(e){}
+  }
+  function drawWatermark(ctx, tw, th){
+    var txt = $("#wmText").value.trim();
+    if(!txt) return;
+    var size = +$("#wmSize").value, opacity = +$("#wmOpacity").value/100;
+    var pos = $("#wmPos").value, color = $("#wmColor").value;
+    var fs = Math.max(10, Math.round(tw * (size/100)));
+    var fam = ($("#wmFont") && $("#wmFont").value) || "Cairo";
+    var wt = ($("#wmWeight") && $("#wmWeight").value) || "700";
+    var stW = (+(($("#wmStroke") && $("#wmStroke").value) || 0)) / 10 * fs * 0.16;
+    var stC = ($("#wmStrokeColor") && $("#wmStrokeColor").value) || "#000000";
+    ctx.save();
+    ctx.font = wt + " " + fs + "px '" + fam + "', Cairo, Arial, sans-serif";
+    ctx.globalAlpha = opacity;
+    ctx.fillStyle = color;
+    ctx.textBaseline = "middle";
+    ctx.textAlign = "right";
+    var pad = Math.round(tw * 0.03);
+    var mw = ctx.measureText(txt).width;
+    var x = (pos === "nw" || pos === "sw") ? pad + mw : (pos === "ne" || pos === "se") ? tw - pad : (tw + mw)/2;
+    var y = (pos === "nw" || pos === "ne") ? pad + fs/2 : (pos === "sw" || pos === "se") ? th - pad - fs/2 : th/2;
+    if(stW > 0.4){
+      ctx.lineJoin = "round";
+      ctx.miterLimit = 2;
+      ctx.lineWidth = stW;
+      ctx.strokeStyle = stC;
+      ctx.shadowColor = "rgba(0,0,0,.45)";
+      ctx.shadowBlur = Math.max(2, fs*0.12);
+      ctx.strokeText(txt, x, y);
+      ctx.shadowBlur = 0;
+    }else{
+      ctx.shadowColor = "rgba(0,0,0,.45)";
+      ctx.shadowBlur = Math.max(2, fs*0.12);
+    }
+    ctx.fillText(txt, x, y);
+    ctx.restore();
+  }
+
+  /* v2: المقاس قاعدة محفوظة لكل صورة لوحدها، وبيتحسب وقت الرسم من القص والدوران الحاليين */
+  function ruleSize(rule, cw, ch){
+    var tw = cw, th = ch;
+    if(rule && rule.mode === "scale"){ tw = cw * rule.k; th = ch * rule.k; }
+    else if(rule && rule.mode === "max"){ var k = Math.min(1, rule.v / cw); tw = cw * k; th = ch * k; }
+    else if(rule && rule.mode === "exact"){
+      if(rule.w && rule.h && !rule.lock){ tw = rule.w; th = rule.h; }
+      else if(rule.w){ tw = rule.w; th = ch * rule.w / cw; }
+      else if(rule.h){ th = rule.h; tw = cw * rule.h / ch; }
+    }
+    return {w: Math.max(1, Math.round(tw)), h: Math.max(1, Math.round(th))};
+  }
+  function targetSize(item, maxDim){
+    var src = oriented(item);
+    var full = {x:0, y:0, w:src.width, h:src.height};
+    var c = (cropMode && item === items[active]) ? full : (item.crop || full);
+    var rs = (cropMode && item === items[active]) ? null : item.resize;
+    var sz = ruleSize(rs, c.w, c.h), tw = sz.w, th = sz.h;
+    if(maxDim){
+      var k = Math.min(1, maxDim / Math.max(tw, th));
+      tw = Math.max(1, Math.round(tw*k)); th = Math.max(1, Math.round(th*k));
+    }
+    return {src: src, crop: c, w: tw, h: th};
+  }
+
+  function stateOf(item){
+    if(item === items[active]) return {adj: adj, tone: curTone(), look: curLook()};
+    var k = (item.intensity == null ? 100 : item.intensity) / 100;
+    return {
+      adj: item.adj || zero(),
+      tone: item.tone ? {s: item.tone.s, h: item.tone.h, amt: item.tone.amt * k} : null,
+      look: item.look ? scaleLook(item.look, k) : null
+    };
+  }
+
+  function renderTo(canvas, item, maxDim, opts){
+    opts = opts || {};
+    var t = targetSize(item, maxDim);
+    canvas.width = t.w; canvas.height = t.h;
+    var ctx = canvas.getContext("2d", {willReadFrequently: true});
+    var fmt = $("#format").value;
+    if(fmt === "jpeg"){ ctx.fillStyle = "#fff"; ctx.fillRect(0, 0, t.w, t.h); }
+    ctx.imageSmoothingQuality = "high";
+    var st0 = stateOf(item);
+    if(st0.adj.blur) ctx.filter = "blur(" + (st0.adj.blur * (maxDim ? Math.min(1, t.w/900) : 1)).toFixed(2) + "px)";
+    ctx.drawImage(t.src, t.crop.x, t.crop.y, t.crop.w, t.crop.h, 0, 0, t.w, t.h);
+    ctx.filter = "none";
+    if(!opts.plain){
+      var st = stateOf(item);
+      var imgData = ctx.getImageData(0, 0, t.w, t.h);
+      adjustPixels(imgData, t.w, t.h, st.adj, st.tone);
+      if(st.look && PIPELINE.grade) PIPELINE.grade(imgData, t.w, t.h, st.look);
+      ctx.putImageData(imgData, 0, 0);
+      detailPass(ctx, t.w, t.h, st.adj);
+      if(st.look && st.look.fx && PIPELINE.fxPass) PIPELINE.fxPass(ctx, t.w, t.h, st.look.fx);
+      if(BG.on && item.maskBmp && item.maskSrc){
+        var kx = item.maskBmp.width / item.maskSrc.w, ky = item.maskBmp.height / item.maskSrc.h;
+        ctx.globalCompositeOperation = "destination-in";
+        ctx.imageSmoothingQuality = "high";
+        ctx.drawImage(item.maskBmp, t.crop.x*kx, t.crop.y*ky, t.crop.w*kx, t.crop.h*ky, 0, 0, t.w, t.h);
+        ctx.globalCompositeOperation = "source-over";
+      }
+      var upF = upFactor(t.w, t.h, true);
+      if(upF > 1.001){
+        var upc = PIPELINE.upscaleApply(canvas, {factor: upF, detail: UP.detail, denoise: UP.denoise, contrast: UP.contrast});
+        if(upc !== canvas){
+          canvas.width = upc.width; canvas.height = upc.height;
+          var cx2 = canvas.getContext("2d", {willReadFrequently: true});
+          cx2.drawImage(upc, 0, 0);
+          ctx = cx2; t.w = canvas.width; t.h = canvas.height;
+        }
+      }
+      applyStrokes(canvas, item);
+      ctx = canvas.getContext("2d", {willReadFrequently: true});
+      if(!opts.noWm){ if(opts.stk) stkDraw(canvas, item); drawWatermark(ctx, t.w, t.h); }
+    }
+    return canvas;
+  }
+
+  /* ---------- worker: نفس المعالجة بعيد عن الخيط الرئيسي ---------- */
+  var WK = null, WKON = (typeof Worker !== "undefined") && (typeof OffscreenCanvas !== "undefined");
+  var wjobs = {}, wseq = 0, wq = [];
+  function worker(){
+    if(WK) return WK;
+    if(!WKON) return null;
+    try{
+      WK = new Worker("render-worker.js");
+      WK.onmessage = function(e){
+        var j = wjobs[e.data.id]; if(!j) return;
+        delete wjobs[e.data.id];
+        if(e.data.err) j.rej(new Error(e.data.err)); else j.res(e.data.bmp);
+      };
+      WK.onerror = function(){ WKON = false; WK = null; };
+    }catch(err){ WKON = false; WK = null; }
+    return WK;
+  }
+  function orientedBitmap(item){
+    var src = oriented(item);
+    if(item._bmp && item._bmpKey === item._okey) return Promise.resolve(item._bmp);
+    if(typeof createImageBitmap !== "function") return Promise.reject(new Error("nobitmap"));
+    return createImageBitmap(src).then(function(b){
+      item._bmp = b; item._bmpKey = item._okey;
+      return b;
+    });
+  }
+  function postJob(job){
+    return new Promise(function(res, rej){
+      var wk = worker();
+      if(!wk) return rej(new Error("noworker"));
+      var id = ++wseq;
+      wjobs[id] = {res: res, rej: rej};
+      wk.postMessage(Object.assign({id: id}, job));
+    });
+  }
+  function workerRender(item, maxDim, plain){
+    var t = targetSize(item, maxDim);
+    var st = stateOf(item);
+    return orientedBitmap(item).then(function(bmp){
+      return postJob({
+        bmp: bmp, sx: t.crop.x, sy: t.crop.y, sw: t.crop.w, sh: t.crop.h, w: t.w, h: t.h,
+        adj: plain ? null : st.adj, tone: plain ? null : st.tone, look: plain ? null : st.look,
+        blur: (!plain && st.adj.blur) ? +(st.adj.blur * (maxDim ? Math.min(1, t.w/900) : 1)).toFixed(2) : 0,
+        up: upJob(t, maxDim, plain),
+        mask: (!plain && BG.on && item.maskBmp) ? {bmp: item.maskBmp, sw: item.maskSrc.w, sh: item.maskSrc.h} : null
+      });
+    });
+  }
+  function paintBitmap(canvas, bmp, item, plain, withStk){
+    canvas.width = bmp.width; canvas.height = bmp.height;
+    var ctx = canvas.getContext("2d");
+    var fmt = $("#format").value;
+    if(fmt === "jpeg"){ ctx.fillStyle = "#fff"; ctx.fillRect(0, 0, canvas.width, canvas.height); }
+    ctx.imageSmoothingQuality = "high";
+    ctx.drawImage(bmp, 0, 0);
+    if(!plain){ applyStrokes(canvas, item); if(withStk) stkDraw(canvas, item); drawWatermark(ctx, canvas.width, canvas.height); }
+    if(bmp.close) bmp.close();
+  }
+
+  /* ---------------- preview ---------------- */
+  var raf = null, pending = false;
+  var prevToken = 0, prevBusy = false, prevDirty = false, previewMax = 1100;
+  function schedulePreview(){ saveState(); if(pending) return; pending = true; raf = requestAnimationFrame(function(){ pending = false; renderPreview(); }); }
+
+  function drawPreview(){
+    if(!items.length) return;
+    var item = items[active], token = ++prevToken;
+    var maxDim = cropMode ? 1400 : (UP.on ? 820 : previewMax), plain = compareOn;
+    var canvas = $("#preview");
+    if(!WKON){ renderTo(canvas, item, maxDim, {plain: plain}); fitCanvas(); return; }
+    if(prevBusy){ prevDirty = true; return; }
+    prevBusy = true;
+    workerRender(item, maxDim, plain).then(function(bmp){
+      prevBusy = false;
+      if(token === prevToken){ paintBitmap(canvas, bmp, item, plain); fitCanvas(); positionCropOverlay(); }
+      else if(bmp.close) bmp.close();
+      if(prevDirty){ prevDirty = false; drawPreview(); }
+    }).catch(function(){
+      prevBusy = false;
+      renderTo(canvas, item, maxDim, {plain: plain}); fitCanvas();
+    });
+  }
+
+  function renderPreview(){
+    var canvas = $("#preview");
+    if(!items.length){
+      canvas.style.display = "none";
+      $("#empty").style.display = "flex"; $("#compareBtn").style.display = "none"; $("#addBtn").style.display = "none";
+      if($("#cmpTop")) $("#cmpTop").disabled = true;
+      $("#dlOne").disabled = true; $("#dlAll").disabled = true; $("#saveTop").disabled = true; $("#autoBtn").disabled = true;
+      $("#shareOne").hidden = true; $("#applyAll").hidden = true; $("#sizeInfo").textContent = "";
+      document.querySelector(".stage").classList.remove("comparing");
+      if(dockEl) dockEl.classList.add("nodata");
+      if(window.ZOOM) ZOOM.reset();
+      return;
+    }
+    $("#empty").style.display = "none"; $("#compareBtn").style.display = ""; $("#addBtn").style.display = "";
+    if($("#cmpTop")) $("#cmpTop").disabled = false;
+    document.body.classList.toggle("single", items.length < 2);
+    canvas.style.display = "block";
+    syncDockState();
+    var item = items[active];
+    $("#dlOne").disabled = false; $("#dlAll").disabled = items.length < 1; $("#saveTop").disabled = false; $("#autoBtn").disabled = false;
+    var canShare = !!shareOK;
+    $("#shareOne").hidden = !canShare;
+    $("#shareHint").hidden = !canShare;
+    $("#dlOne").className = "btn " + (canShare ? "ghost" : "primary");
+    $("#applyAll").hidden = items.length < 2;
+
+    drawPreview();
+    positionCropOverlay();
+    updateSizeInfo(item);
+    updateBadge();
+    if($("#pane-quality") && $("#pane-quality").classList.contains("on")) scheduleCompare();
+    if($("#kbSave")) $("#kbSave").hidden = !(kbState && kbState.item === item);
+  }
+
+  function fitCanvas(){
+    var c = $("#preview");
+    if(!c.width) return;
+    var stage = document.querySelector(".stage");
+    var availW = Math.max(80, stage.clientWidth - 20);
+    var availH = Math.max(80, stage.clientHeight - 20);
+    var k = Math.min(availW / c.width, availH / c.height, 1);
+    c.style.width = Math.round(c.width * k) + "px";
+    c.style.height = Math.round(c.height * k) + "px";
+  }
+
+  var sizeTimer = null;
+  function updateSizeInfo(item){
+    clearTimeout(sizeTimer);
+    if(!items.length) return;
+    if(!$("#pane-export").classList.contains("on")) return;
+    sizeTimer = setTimeout(function(){
+      try{
+        var full = targetSize(item, 0);
+        var uf = upFactor(full.w, full.h, false);
+        var ow = Math.round(full.w*uf), oh = Math.round(full.h*uf);
+        var small = renderTo(document.createElement("canvas"), item, 1200, {});
+        var ratio = Math.max(1, (ow*oh) / (small.width*small.height));
+        var fmt = $("#format").value, q = +$("#quality").value/100;
+        var info = "المقاس النهائي: \u2066" + ow + " × " + oh + "\u2069 بكسل";
+        small.toBlob(function(b){
+          var est = b ? Math.round(b.size * ratio) : 0;
+          $("#sizeInfo").textContent = info + (est ? " · الحجم التقريبي: \u2066" + fmtSize(est) + "\u2069" : "");
+        }, "image/" + fmt, q);
+      }catch(e){}
+    }, 200);
+  }
+
+  function updateBadge(){
+    var p = PRESETS.filter(function(x){ return x.id === presetId; })[0] || PRESETS[0];
+    var el = $("#pbadge");
+    var iv = Math.round((+$("#intensity").value || 100));
+    $("#presetName").textContent = p.name + (presetDirty ? " (معدّل)" : "") + (p.id === "none" && !presetDirty ? "" : " · " + iv + "%");
+    if(!items.length || (p.id === "none" && !presetDirty)){ el.className = "pbadge"; el.textContent = ""; return; }
+    el.className = "pbadge on";
+    el.textContent = p.name + (presetDirty ? " · معدّل" : "");
+  }
+
+  /* ---------------- crop overlay ---------------- */
+  function positionCropOverlay(){
+    var overlay = $("#crop"), canvas = $("#preview");
+    if(!cropMode || !items.length){ overlay.classList.remove("on"); return; }
+    overlay.classList.add("on");
+    var item = items[active];
+    var rect = canvas.getBoundingClientRect();
+    var wrapRect = $("#cw").getBoundingClientRect();
+    var c = cropDisp(item, rect);
+    overlay.style.left = (rect.left - wrapRect.left + c.x) + "px";
+    overlay.style.top = (rect.top - wrapRect.top + c.y) + "px";
+    overlay.style.width = c.w + "px";
+    overlay.style.height = c.h + "px";
+  }
+
+  function cropDisp(item, rect){
+    if(drag && drag.item === item && item.cropDisplay) return item.cropDisplay;
+    var src = oriented(item), k = rect.width / Math.max(1, src.width);
+    if(!item.crop) return {x: 0, y: 0, w: rect.width, h: rect.height};
+    return {x: item.crop.x * k, y: item.crop.y * k, w: item.crop.w * k, h: item.crop.h * k};
+  }
+  function startCropDrag(e){
+    if(!cropMode || !items.length) return;
+    var item = items[active];
+    var canvas = $("#preview");
+    var rect = canvas.getBoundingClientRect();
+    item.cropDisplay = cropDisp(item, rect);
+    var handle = e.target.getAttribute && e.target.getAttribute("data-h");
+    var overlay = $("#crop");
+    drag = {
+      mode: handle ? "resize" : (e.target === overlay ? "move" : "new"),
+      handle: handle, startX: e.clientX, startY: e.clientY,
+      rect0: Object.assign({}, item.cropDisplay),
+      bounds: {x: rect.left, y: rect.top, w: rect.width, h: rect.height},
+      item: item
+    };
+    if(drag.mode === "new"){
+      item.cropDisplay = {x: e.clientX - rect.left, y: e.clientY - rect.top, w: 1, h: 1};
+      drag.rect0 = {x: e.clientX - rect.left, y: e.clientY - rect.top, w: 0, h: 0};
+      positionCropOverlay();
+    }
+    overlay.setPointerCapture && overlay.setPointerCapture(e.pointerId);
+    e.preventDefault();
+  }
+  function moveCropDrag(e){
+    if(!drag) return;
+    var item = drag.item, r0 = drag.rect0, b = drag.bounds;
+    var dx = e.clientX - drag.startX, dy = e.clientY - drag.startY, r;
+    if(drag.mode === "move"){
+      r = {x: Math.min(Math.max(0, r0.x + dx), b.w - r0.w), y: Math.min(Math.max(0, r0.y + dy), b.h - r0.h), w: r0.w, h: r0.h};
+    } else if(drag.mode === "new"){
+      r = {x: Math.min(r0.x, r0.x + dx), y: Math.min(r0.y, r0.y + dy), w: Math.abs(dx), h: Math.abs(dy)};
+    } else {
+      r = Object.assign({}, r0);
+      if(drag.handle.indexOf("w") > -1){ r.x = r0.x + dx; r.w = r0.w - dx; }
+      if(drag.handle.indexOf("e") > -1){ r.w = r0.w + dx; }
+      if(drag.handle.indexOf("n") > -1){ r.y = r0.y + dy; r.h = r0.h - dy; }
+      if(drag.handle.indexOf("s") > -1){ r.h = r0.h + dy; }
+    }
+    r.x = Math.max(0, Math.min(r.x, b.w)); r.y = Math.max(0, Math.min(r.y, b.h));
+    r.w = Math.max(10, Math.min(r.w, b.w - r.x)); r.h = Math.max(10, Math.min(r.h, b.h - r.y));
+    item.cropDisplay = r;
+    positionCropOverlay();
+    e.preventDefault();
+  }
+  function endCropDrag(){
+    if(!drag) return;
+    var item = drag.item, canvas = $("#preview"), d = item.cropDisplay;
+    if(d && canvas.width){
+      var k = oriented(item).width / canvas.getBoundingClientRect().width;
+      item.crop = {x: Math.round(d.x*k), y: Math.round(d.y*k), w: Math.round(d.w*k), h: Math.round(d.h*k)};
+    }
+    drag = null; item.cropDisplay = null;
+    commit(); syncResizeUI();
+    toast("تم تحديد القص", "ok");
+  }
+  var overlay = $("#crop");
+  overlay.addEventListener("pointerdown", startCropDrag);
+  overlay.addEventListener("pointermove", moveCropDrag);
+  overlay.addEventListener("pointerup", endCropDrag);
+  overlay.addEventListener("pointercancel", endCropDrag);
+
+  function setCropMode(on){
+    if(!items.length) return;
+    cropMode = on;
+    document.getElementById("stage").classList.toggle("cropmode", on);
+    if(on && window.ZOOM) ZOOM.reset();
+    $$("[data-cropmode]").forEach(function(b){ b.classList.toggle("on", on); });
+    if(!on){ overlay.classList.remove("on"); }
+    renderPreview();
+  }
+
+  /* ---------------- files ---------------- */
+  function setLoading(n, label){
+    var el = $("#loading");
+    if(!el) return;
+    if(n > 0){ el.classList.add("on"); el.querySelector("b").textContent = label || "جاري تجهيز الصورة…"; }
+    else el.classList.remove("on");
+  }
+  async function addFiles(files){
+    var imgs = files.filter(function(f){
+      return /^image\//.test(f.type || "") || /\.(jpe?g|png|webp|heic|heif|avif|gif|bmp)$/i.test(f.name || "");
+    });
+    if(!imgs.length){ toast("الملف ده مش صورة", "err"); return; }
+    var startIndex = items.length, done = 0;
+    for(var i = 0; i < imgs.length; i++){
+      setLoading(imgs.length, imgs.length > 1 ? ("بجهّز " + (i + 1) + " من " + imgs.length + "…") : "بجهّز الصورة…");
+      try{
+        var d = await IMGIO.decode(imgs[i]);
+        var it = {name: imgs[i].name || ("صورة " + (items.length + 1)), file: imgs[i],
+                  img: d.img, iw: d.w, ih: d.h, exif: d.exif || 1, bitmap: !!d.bitmap, url: d.url,
+                  crop: null, cropDisplay: null, rot: 0, flip: false,
+                  adj: zero(), presetId: "none", tone: null, look: null, intensity: 100, presetDirty: false};
+        try{ it.thumb = IMGIO.makeThumb(it, 144); }catch(e){ it.thumb = ""; }
+        items.push(it); done++;
+      }catch(err){
+        toast("مش قادر أفتح " + (imgs[i].name || "الصورة") + " — جرّب JPG أو PNG", "err");
+      }
+    }
+    setLoading(0);
+    if(!done) return;
+    saveState();
+    active = startIndex;
+    loadState(items[active]);
+    syncSliders(); syncPresetUI();
+    renderThumbs(); buildPresetThumbs(); renderPreview();
+    if(window.ZOOM) ZOOM.reset();
+    commit();
+    if(done > 1) toast("اتحمّلت " + done + " صور", "ok");
+  }
+
+  ["#file", "#file2"].forEach(function(sel){
+    $(sel).addEventListener("change", function(e){
+      if(e.target.files.length) addFiles(Array.from(e.target.files));
+      e.target.value = "";
+    });
+  });
+  var addBtn = $("#addBtn");
+  ["dragenter","dragover"].forEach(function(ev){ addBtn.addEventListener(ev, function(e){ e.preventDefault(); addBtn.classList.add("over"); }); });
+  ["dragleave","drop"].forEach(function(ev){ addBtn.addEventListener(ev, function(e){ e.preventDefault(); addBtn.classList.remove("over"); }); });
+  addBtn.addEventListener("drop", function(e){ if(e.dataTransfer.files.length) addFiles(Array.from(e.dataTransfer.files)); });
+  var stageEl = $("#stage");
+  stageEl.addEventListener("dragover", function(e){ e.preventDefault(); stageEl.classList.add("over"); });
+  stageEl.addEventListener("dragleave", function(e){ if(e.target === stageEl) stageEl.classList.remove("over"); });
+  stageEl.addEventListener("drop", function(e){
+    e.preventDefault(); stageEl.classList.remove("over");
+    if(e.dataTransfer && e.dataTransfer.files.length) addFiles(Array.from(e.dataTransfer.files));
+  });
+  document.addEventListener("paste", function(e){
+    var fs = [];
+    Array.prototype.forEach.call((e.clipboardData && e.clipboardData.items) || [], function(it){
+      if(it.kind === "file"){ var f = it.getAsFile(); if(f) fs.push(f); }
+    });
+    if(fs.length) addFiles(fs);
+  });
+  $("#sampleBtn").addEventListener("click", function(){
+    var c = makeSample();
+    c.toBlob(function(b){
+      var f = new File([b], "sample.jpg", {type: "image/jpeg"});
+      addFiles([f]);
+    }, "image/jpeg", 0.92);
+  });
+
+  function renderThumbs(){
+    var host = $("#thumbs");
+    if(!items.length){ host.innerHTML = ""; return; }
+    host.innerHTML = items.map(function(it, i){
+      return '<div class="thumbwrap">' +
+        '<button class="thumb" data-i="' + i + '" aria-current="' + (i === active) + '" aria-label="صورة ' + (i + 1) + '">' +
+          (it.thumb ? '<img src="' + it.thumb + '" alt="">' : '<span class="thph"></span>') +
+        '</button>' +
+        '<button class="thumbdel" data-del="' + i + '" aria-label="احذف الصورة">' +
+          '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>' +
+        '</button></div>';
+    }).join("");
+    host.querySelectorAll("[data-i]").forEach(function(b){
+      b.addEventListener("click", function(){
+        var i = +b.getAttribute("data-i");
+        if(i === active) return;
+        saveState();
+        active = i;
+        loadState(items[active]);
+        cropMode = false; overlay.classList.remove("on");
+        $$("[data-cropmode]").forEach(function(x){ x.classList.remove("on"); });
+        syncSliders(); syncPresetUI();
+        renderThumbs(); buildPresetThumbs(); renderPreview();
+        if(window.ZOOM) ZOOM.reset();
+      });
+    });
+    host.querySelectorAll("[data-del]").forEach(function(b){
+      b.addEventListener("click", function(e){
+        e.stopPropagation();
+        removeItem(+b.getAttribute("data-del"));
+      });
+    });
+  }
+  function removeItem(i){
+    if(!items[i]) return;
+    if(items[i].url) URL.revokeObjectURL(items[i].url);
+    items.splice(i, 1);
+    if(!items.length){
+      active = 0;
+      adj = zero(); presetId = "none"; presetDirty = false; tone = null; look = null; intensity = 100;
+      syncSliders(); syncPresetUI();
+      renderThumbs(); buildPresetThumbs(); renderPreview();
+      toast("اتشالت الصورة", "ok");
+      return;
+    }
+    if(active > i || active >= items.length) active = Math.max(0, Math.min(items.length - 1, active > i ? active - 1 : active));
+    loadState(items[active]);
+    syncSliders(); syncPresetUI();
+    renderThumbs(); buildPresetThumbs(); renderPreview();
+    toast("اتشالت الصورة", "ok");
+  }
+
+  /* ---------------- presets UI ---------------- */
+
+  /* ---------------- فلاتر خاصة محفوظة ---------------- */
+  var USER = [];
+  var UKEY = "abdoUserPresets";
+  function loadUserPresets(){
+    try{ USER = JSON.parse(localStorage.getItem(UKEY) || "[]") || []; }catch(e){ USER = []; }
+    if(!Array.isArray(USER)) USER = [];
+  }
+  function saveUserPresets(){ try{ localStorage.setItem(UKEY, JSON.stringify(USER)); }catch(e){} }
+  function addUserPreset(name){
+    var p = {id: "u" + Date.now(), user: true, c: "all", name: name,
+             adj: Object.assign({}, adj),
+             tone: tone ? {s: tone.s, h: tone.h, amt: tone.amt} : null,
+             look: look ? JSON.parse(JSON.stringify(look)) : null};
+    USER.unshift(p); saveUserPresets();
+    return p;
+  }
+  function removeUserPreset(id){
+    USER = USER.filter(function(p){ return p.id !== id; });
+    saveUserPresets();
+    if(presetId === id){ presetId = "none"; applyPreset("none", true); }
+    buildPresetThumbs();
+  }
+  function renameUserPreset(id, name){
+    USER.forEach(function(p){ if(p.id === id) p.name = name; });
+    saveUserPresets(); buildPresetThumbs(); updateBadge();
+  }
+
+  function getPreset(id){ var a = USER.concat(PRESETS); return a.filter(function(x){ return x.id === id; })[0] || PRESETS[0]; }
+  function presetAdj(p, k){
+    var out = zero(), f = (k == null ? 100 : k) / 100;
+    Object.keys(p.adj).forEach(function(key){ out[key] = Math.round(p.adj[key] * f); });
+    return out;
+  }
+  function curTone(){ return tone ? {s: tone.s, h: tone.h, amt: tone.amt * intensity/100} : null; }
+  function scaleLook(g, k){
+    if(!g) return null;
+    if(k >= 1) return g;
+    var o = {tone: null, hue: null, soft: null, lift: null, gain: null};
+    if(g.tone) o.tone = g.tone.map(function(pt){ return [pt[0], pt[0] + (pt[1] - pt[0]) * k]; });
+    if(g.hue) o.hue = g.hue.map(function(b){ return {h:b.h, w:b.w, amt:b.amt*k, sat:(b.sat||0)*k, lum:(b.lum||0)*k, shift:(b.shift||0)*k}; });
+    if(g.soft) o.soft = {c: g.soft.c, a: g.soft.a * k};
+    if(g.lift) o.lift = g.lift.map(function(v){ return v * k; });
+    if(g.gain) o.gain = g.gain.map(function(v){ return v * k; });
+    if(g.fx && PIPELINE.scaleFx) o.fx = PIPELINE.scaleFx(g.fx, k);
+    return o;
+  }
+  function curLook(){ return look ? scaleLook(look, intensity/100) : null; }
+
+  function applyPreset(id, silent){
+    var p = getPreset(id);
+    adj = presetAdj(p, 100);
+    tone = p.tone || null; look = p.look || null; intensity = 100;
+    presetId = id; presetDirty = false;
+    syncSliders(); syncPresetUI();
+    schedulePreview();
+    if(!silent){ toast(p.id === "none" ? "تم إلغاء الفلتر" : "فلتر: " + p.name, "ok"); commit(); }
+  }
+
+  function syncPresetUI(){
+    $$(".preset").forEach(function(b){ b.classList.toggle("on", b.getAttribute("data-p") === presetId); });
+    var sel = document.querySelector('.preset.on');
+    if(sel && sel.parentElement) { try{ var sp = sel.parentElement; sp.scrollTo({left: sel.offsetLeft - sp.clientWidth/2 + sel.offsetWidth/2, behavior: "smooth"}); }catch(e){} }
+    var hasP = presetId !== "none";
+    $("#intens").classList.toggle("off", !hasP);
+    $("#intensity").value = intensity; $("#vint").textContent = intensity + "%";
+    paintRange($("#intensity"));
+    updateBadge();
+  }
+
+  $("#intensity").addEventListener("input", function(){
+    var el = this, ni = +el.value, p = getPreset(presetId);
+    var prev = presetAdj(p, intensity), next = presetAdj(p, ni);
+    Object.keys(adj).forEach(function(k){
+      var r = ADJ_RANGE[k] || [-100, 100];
+      adj[k] = Math.max(r[0], Math.min(r[1], adj[k] - prev[k] + next[k]));
+    });
+    intensity = ni;
+    $("#vint").textContent = ni + "%";
+    paintRange(el); syncSliders(); schedulePreview();
+  });
+  $("#intensity").addEventListener("change", function(){ commit(); });
+
+  function drawPresetThumb(canvas, img, p){
+    var size = canvas.width;
+    var w = img.naturalWidth || img.width, h = img.naturalHeight || img.height;
+    var side = Math.min(w, h), sx = (w-side)/2, sy = (h-side)/2;
+    var ctx = canvas.getContext("2d");
+    ctx.imageSmoothingQuality = "high";
+    ctx.drawImage(img, sx, sy, side, side, 0, 0, size, size);
+    var data = ctx.getImageData(0, 0, size, size);
+    adjustPixels(data, size, size, presetAdj(p, 100), p.tone ? {s:p.tone.s, h:p.tone.h, amt:p.tone.amt} : null);
+    if(p.look && PIPELINE.grade) PIPELINE.grade(data, size, size, p.look);
+    ctx.putImageData(data, 0, 0);
+  }
+
+  var pToken = 0, SWS = 128;
+  function presetSource(){
+    if(!items.length){
+      var c = document.createElement("canvas"); c.width = c.height = SWS;
+      var x = c.getContext("2d"), sc = makeSample();
+      x.imageSmoothingQuality = "high";
+      x.drawImage(sc, 0, 0, sc.width, sc.height, 0, 0, SWS, SWS);
+      return c;
+    }
+    var it = items[active], oc = oriented(it);
+    var cr = it.crop || {x: 0, y: 0, w: oc.width, h: oc.height};
+    var side = Math.min(cr.w, cr.h);
+    var cc = document.createElement("canvas"); cc.width = cc.height = SWS;
+    var cx = cc.getContext("2d");
+    cx.imageSmoothingQuality = "high";
+    var sx = cr.x + (cr.w - side) / 2;
+    var sy = cr.y + Math.max(0, (cr.h - side) * (cr.h > cr.w ? 0.22 : 0.5));
+    cx.drawImage(oc, sx, sy, side, side, 0, 0, SWS, SWS);
+    return cc;
+  }
+  function makePresetBtn(p, src){
+    var b = document.createElement("button");
+    b.className = "preset" + (p.id === presetId ? " on" : "");
+    b.setAttribute("data-p", p.id); b.setAttribute("data-c", p.c);
+    b.setAttribute("aria-label", p.name);
+    var wrap = document.createElement("span"); wrap.className = "pth";
+    var c = document.createElement("canvas");
+    c.width = SWS; c.height = SWS;
+    var x = c.getContext("2d", {willReadFrequently: true});
+    x.drawImage(src, 0, 0);
+    var data = x.getImageData(0, 0, SWS, SWS);
+    adjustPixels(data, SWS, SWS, presetAdj(p, 100), p.tone ? {s: p.tone.s, h: p.tone.h, amt: p.tone.amt} : null);
+    if(p.look && PIPELINE.grade) PIPELINE.grade(data, SWS, SWS, p.look);
+    x.putImageData(data, 0, 0);
+    if(p.look && p.look.fx && PIPELINE.fxPass) PIPELINE.fxPass(x, SWS, SWS, p.look.fx);
+    wrap.appendChild(c);
+    var ck = document.createElement("i"); ck.className = "ck"; ck.textContent = "✓"; wrap.appendChild(ck);
+    b.appendChild(wrap);
+    var sp = document.createElement("span"); sp.className = "pn"; sp.textContent = p.name;
+    b.appendChild(sp);
+    if(p.user){
+      b.setAttribute("data-u", "1");
+      var del = document.createElement("span");
+      del.className = "pdel"; del.textContent = "×"; del.title = "امسح الفلتر";
+      del.addEventListener("click", function(ev){
+        ev.stopPropagation(); ev.preventDefault();
+        if(window.confirm("تمسح فلتر «" + p.name + "»؟")) removeUserPreset(p.id);
+      });
+      b.appendChild(del);
+      var lp = null, skip = false;
+      b.addEventListener("pointerdown", function(){
+        skip = false;
+        lp = setTimeout(function(){
+          lp = null; skip = true;
+          var nn = window.prompt("اسم جديد للفلتر:", p.name);
+          if(nn && nn.trim()) renameUserPreset(p.id, nn.trim());
+        }, 650);
+      });
+      ["pointerup", "pointerleave", "pointercancel"].forEach(function(ev){
+        b.addEventListener(ev, function(){ if(lp){ clearTimeout(lp); lp = null; } });
+      });
+      b.addEventListener("click", function(){ if(skip){ skip = false; return; } applyPreset(p.id); });
+      return b;
+    }
+    b.addEventListener("click", function(){ applyPreset(p.id); });
+    return b;
+  }
+  function buildPresetThumbs(){
+    var host = $("#presets");
+    var token = ++pToken;
+    host.innerHTML = "";
+    var src = presetSource();
+    var pool = USER.concat(PRESETS);
+    var list = pool.filter(function(p){ return p.user ? (curCat === "all") : (curCat === "all" || p.c === curCat || p.id === "none"); });
+    var i = 0;
+    function step(){
+      if(token !== pToken) return;
+      var end = Math.min(i + 6, list.length);
+      for(; i < end; i++) host.appendChild(makePresetBtn(list[i], src));
+      if(i < list.length) setTimeout(step, 0);
+    }
+    step();
+  }
+
+  function buildCats(){
+    var host = $("#cats");
+    host.innerHTML = CATS.map(function(c){
+      return '<button class="cat' + (c[0] === curCat ? ' on' : '') + '" data-cat="' + c[0] + '">' + c[1] + '</button>';
+    }).join("");
+    host.querySelectorAll("[data-cat]").forEach(function(b){
+      b.addEventListener("click", function(){
+        curCat = b.getAttribute("data-cat");
+        host.querySelectorAll("[data-cat]").forEach(function(x){ x.classList.toggle("on", x === b); });
+        buildPresetThumbs();
+        $("#presets").scrollLeft = 0;
+      });
+    });
+  }
+  function filterCat(){ /* الأزرار بتبني للتصنيف الحالي بس */ }
+
+  /* ---------------- sliders ---------------- */
+  function paintRange(el){
+    var mn = +el.min, mx = +el.max, v = +el.value;
+    var pct = (v - mn) / (mx - mn) * 100, a, b;
+    if(mn < 0){ var mid = (0 - mn) / (mx - mn) * 100; a = Math.min(mid, pct); b = Math.max(mid, pct); }
+    else { a = 0; b = pct; }
+    el.style.setProperty("--bg", "linear-gradient(to right,#2E3340 0," + a + "%,#6E8BFF " + a + "%,#6E8BFF " + b + "%,#2E3340 " + b + "%,#2E3340 100%)");
+  }
+  function paintAll(){ $$("input.rng").forEach(paintRange); }
+
+  function buildSliders(){
+    var host = $("#adjGroups");
+    host.innerHTML = ADJ_GROUPS.map(function(g){
+      return '<div class="agroup"><div class="gt">' + g.t + '</div>' + g.items.map(function(it){
+        var k = it[0], label = it[1];
+        var r = ADJ_RANGE[k] || [-100, 100];
+        return '<div class="sld" data-k="' + k + '"><div class="sl-top"><label>' + label + '</label>' +
+               '<button class="sv" data-reset="' + k + '" title="إعادة لصفر" id="v-' + k + '">' + adj[k] + '</button></div>' +
+               '<input class="rng" dir="ltr" type="range" aria-label="' + label + '" data-adj="' + k + '" min="' + r[0] + '" max="' + r[1] + '" value="' + adj[k] + '"></div>';
+      }).join("") + '</div>';
+    }).join("");
+    host.querySelectorAll("input[data-adj]").forEach(function(el){
+      el.addEventListener("input", function(){
+        var k = el.getAttribute("data-adj");
+        adj[k] = +el.value;
+        markVal(k);
+        paintRange(el);
+        presetDirty = true;
+        updateBadge();
+        schedulePreview();
+      });
+      el.addEventListener("change", function(){ commit(); });
+    });
+    host.querySelectorAll("[data-reset]").forEach(function(l){
+      l.addEventListener("click", function(){
+        var k = l.getAttribute("data-reset");
+        adj[k] = 0;
+        var el = host.querySelector('input[data-adj="' + k + '"]');
+        el.value = 0; markVal(k); paintRange(el);
+        presetDirty = true; updateBadge(); schedulePreview(); commit();
+      });
+    });
+    paintAll();
+  }
+  function markVal(k){
+    var out = $("#v-" + k); if(!out) return;
+    out.textContent = (adj[k] > 0 && (ADJ_RANGE[k] ? false : true) ? "+" : "") + adj[k];
+    out.classList.toggle("chg", adj[k] !== 0);
+  }
+  function syncSliders(){
+    $$("input[data-adj]").forEach(function(el){
+      var k = el.getAttribute("data-adj");
+      el.value = adj[k]; markVal(k); paintRange(el);
+    });
+  }
+
+  /* ---------------- history (undo / redo) ---------------- */
+  var hist = [], hidx = -1;
+  var WM_IDS = ["wmText", "wmSize", "wmOpacity", "wmPos", "wmColor", "wmFont", "wmWeight", "wmStroke", "wmStrokeColor"];
+  function snap(){
+    var it = items[active];
+    var g = it ? {rot: it.rot, flip: it.flip, crop: it.crop, rs: it.resize || null, strokes: it.strokes || [],
+                  stk: (window.ABDO_STK && ABDO_STK.get) ? ABDO_STK.get().map(function(o){ var c = Object.assign({}, o); delete c.img; return c; }) : []} : null;
+    var wm = {}; WM_IDS.forEach(function(id){ var el = $("#" + id); if(el) wm[id] = el.value; });
+    return JSON.stringify({i: active, adj: adj, presetId: presetId, presetDirty: presetDirty, tone: tone, look: look, intensity: intensity,
+      g: g, wm: wm, bg: {on: BG.on, tol: BG.tol}});
+  }
+  var restoring = false;
+  function commit(first){
+    if(restoring) return;
+    var s = snap();
+    if(hist[hidx] === s) { histUI(); return; }
+    hist = hist.slice(0, hidx + 1); hist.push(s);
+    if(hist.length > 80) hist.shift();
+    hidx = hist.length - 1;
+    histUI();
+  }
+  function restore(i){
+    var o = JSON.parse(hist[i]);
+    if(o.i != null && o.i !== active && items[o.i]){
+      saveState(); active = o.i; loadState(items[active]); renderThumbs(); buildPresetThumbs();
+    }
+    adj = Object.assign(zero(), o.adj); presetId = o.presetId; presetDirty = o.presetDirty;
+    tone = o.tone || null; look = o.look || null; intensity = o.intensity;
+    var it = items[active], geoChanged = false;
+    if(it && o.g){
+      geoChanged = it.rot !== o.g.rot || !!it.flip !== !!o.g.flip;
+      it.rot = o.g.rot; it.flip = o.g.flip; it.crop = o.g.crop || null; it.cropDisplay = null;
+      it.resize = o.g.rs || null;
+      it.strokes = JSON.parse(JSON.stringify(o.g.strokes || []));
+      if(window.ABDO_STK && ABDO_STK.set) ABDO_STK.set(o.g.stk || []);
+    }
+    if(o.wm){
+      WM_IDS.forEach(function(id){ var el = $("#" + id); if(el && o.wm[id] != null) el.value = o.wm[id]; });
+      [["wmSize","vws","%"],["wmOpacity","vwo","%"],["wmStroke","vwst",""]].forEach(function(a){ var el = $("#" + a[0]), v = $("#" + a[1]); if(el && v) v.textContent = el.value + a[2]; if(el) paintRange(el); });
+      ensureFont($("#wmFont").value, $("#wmWeight").value).then(function(){ schedulePreview(); });
+    }
+    if(o.bg && (o.bg.on !== BG.on || o.bg.tol !== BG.tol)){
+      BG.on = o.bg.on; BG.tol = o.bg.tol;
+      var cb = $("#bgOn"); if(cb) cb.checked = BG.on;
+      var tl = $("#bgTol"); if(tl){ tl.value = BG.tol; if($("#vbg")) $("#vbg").textContent = BG.tol; }
+      refreshMask(false);
+    } else if(geoChanged && BG.on && it) refreshMask(false);
+    if(geoChanged) buildPresetThumbs();
+    restoring = true;
+    saveState(); syncSliders(); syncPresetUI(); syncResizeUI(); renderPreview(); histUI();
+    restoring = false;
+  }
+  function histUI(){ $("#undoBtn").disabled = hidx <= 0; $("#redoBtn").disabled = hidx >= hist.length - 1; }
+  $("#undoBtn").addEventListener("click", function(){ if(hidx > 0){ hidx--; restore(hidx); } });
+  $("#redoBtn").addEventListener("click", function(){ if(hidx < hist.length - 1){ hidx++; restore(hidx); } });
+  document.addEventListener("keydown", function(e){
+    var tg = (e.target.tagName || "").toLowerCase();
+    if((tg === "input" && e.target.type !== "range") || tg === "textarea" || tg === "select" || e.target.isContentEditable) return;
+    if((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "z"){ e.preventDefault(); if(e.shiftKey){ $("#redoBtn").click(); } else { $("#undoBtn").click(); } }
+    else if((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "y"){ e.preventDefault(); $("#redoBtn").click(); }
+  });
+
+  /* ---------------- auto enhance ---------------- */
+  function autoEnhance(){
+    if(!items.length) return;
+    var src = oriented(items[active]);
+    var k = Math.min(1, 220 / Math.max(src.width, src.height));
+    var c = document.createElement("canvas");
+    c.width = Math.max(1, Math.round(src.width*k)); c.height = Math.max(1, Math.round(src.height*k));
+    var x = c.getContext("2d"); x.drawImage(src, 0, 0, c.width, c.height);
+    var d = x.getImageData(0, 0, c.width, c.height).data, hs = new Array(256).fill(0), n = 0, sum = 0, i;
+    for(i = 0; i < d.length; i += 4){ var l = Math.round(0.299*d[i] + 0.587*d[i+1] + 0.114*d[i+2]); hs[l]++; n++; sum += l; }
+    var mean = sum / n, acc = 0, lo = 0, hi = 255;
+    for(i = 0; i < 256; i++){ acc += hs[i]; if(acc >= n*0.01){ lo = i; break; } }
+    acc = 0;
+    for(i = 255; i >= 0; i--){ acc += hs[i]; if(acc >= n*0.01){ hi = i; break; } }
+    var st = 255 / Math.max(70, hi - lo);
+    var ct = Math.max(0, Math.min(40, Math.round((st - 1) * 100)));
+    var f = 1 + ct/100, mean2 = (mean - 128) * f + 128;
+    var br = Math.max(-26, Math.min(26, Math.round((122 - mean2) / 1.2)));
+    adj = zero();
+    adj.contrast = ct; adj.brightness = br; adj.vibrance = 16; adj.clarity = 10; adj.sharpen = 14;
+    if(mean < 100) adj.shadows = 18;
+    if(hi > 245) adj.highlights = -12;
+    tone = null; look = null; intensity = 100; presetId = "none"; presetDirty = true;
+    syncSliders(); syncPresetUI(); schedulePreview(); commit();
+    toast("تم التحسين التلقائي، تقدر تعدّل عليه", "ok");
+  }
+  $("#autoBtn").addEventListener("click", autoEnhance);
+  $("#autoBtn2").addEventListener("click", autoEnhance);
+
+  /* ---------------- sample image ---------------- */
+  function makeSample(){
+    var W = 900, H = 900, c = document.createElement("canvas"); c.width = W; c.height = H;
+    var x = c.getContext("2d"), g = x.createLinearGradient(0, 0, 0, H*0.62);
+    g.addColorStop(0, "#3E6FB8"); g.addColorStop(0.55, "#8FB8E6"); g.addColorStop(1, "#F4C99A");
+    x.fillStyle = g; x.fillRect(0, 0, W, H);
+    var sg = x.createRadialGradient(W*0.7, H*0.42, 4, W*0.7, H*0.42, H*0.34);
+    sg.addColorStop(0, "rgba(255,244,214,1)"); sg.addColorStop(0.18, "rgba(255,226,160,.95)"); sg.addColorStop(1, "rgba(255,200,120,0)");
+    x.fillStyle = sg; x.fillRect(0, 0, W, H);
+    function mount(col, base, amp, seed){
+      x.fillStyle = col; x.beginPath(); x.moveTo(0, H);
+      for(var i = 0; i <= 12; i++){ var px = i/12*W; x.lineTo(px, base - amp*Math.abs(Math.sin(i*1.3 + seed))*(0.5 + 0.5*Math.sin(i*0.7+seed))); }
+      x.lineTo(W, H); x.closePath(); x.fill();
+    }
+    mount("#6C7FA8", H*0.55, 150, 1); mount("#4B5E7E", H*0.62, 130, 3); mount("#2F3F52", H*0.7, 90, 5);
+    var wg = x.createLinearGradient(0, H*0.72, 0, H);
+    wg.addColorStop(0, "#C5826A"); wg.addColorStop(1, "#2F4C6B");
+    x.fillStyle = wg; x.fillRect(0, H*0.72, W, H*0.28);
+    x.fillStyle = "rgba(255,230,170,.35)"; x.fillRect(W*0.62, H*0.72, W*0.16, H*0.28);
+    x.fillStyle = "#E8B79B"; x.beginPath(); x.arc(W*0.28, H*0.8, 54, 0, 7); x.fill();
+    x.fillStyle = "#3B8F5B"; x.beginPath(); x.arc(W*0.14, H*0.86, 40, 0, 7); x.fill();
+    x.fillStyle = "#D9534F"; x.beginPath(); x.arc(W*0.4, H*0.9, 34, 0, 7); x.fill();
+    return c;
+  }
+
+  /* ---------------- panes ---------------- */
+  $$(".dtab").forEach(function(t){
+    t.addEventListener("click", function(){
+      $$(".dtab").forEach(function(x){ x.classList.remove("on"); });
+      $$(".dpane").forEach(function(x){ x.classList.remove("on"); });
+      t.classList.add("on");
+      $("#pane-" + t.getAttribute("data-pane")).classList.add("on");
+      curPane = t.getAttribute("data-pane");
+      if(curPane !== "adjust" && BR.mode !== "off") setBrushMode("off");
+      var sc0 = t.closest(".dock") && t.closest(".dock").querySelector(".dpanes");
+      if(sc0) sc0.scrollTop = 0;
+      if(t.getAttribute("data-pane") === "crop" && items.length && !cropMode) setCropMode(true);
+      if(t.getAttribute("data-pane") !== "crop" && cropMode) setCropMode(false);
+      if(t.getAttribute("data-pane") === "export" && items.length) updateSizeInfo(items[active]);
+      if(t.getAttribute("data-pane") === "quality"){ buildQualityCompare(); }
+      document.getElementById("stage").classList.toggle("textmode", t.getAttribute("data-pane") === "text");
+    });
+  });
+
+  /* ---------------- compare ---------------- */
+  var cmp = $("#compareBtn");
+  function setCompare(on){
+    if(!items.length || compareOn === on) return;
+    compareOn = on;
+    cmp.setAttribute("aria-pressed", on ? "true" : "false");
+    document.querySelector(".stage").classList.toggle("comparing", on);
+    renderPreview();
+  }
+  cmp.addEventListener("pointerdown", function(e){ e.preventDefault(); setCompare(true); });
+  ["pointerup","pointerleave","pointercancel"].forEach(function(ev){
+    cmp.addEventListener(ev, function(){ setCompare(false); });
+  });
+  cmp.addEventListener("keydown", function(e){ if(e.key === " " || e.key === "Enter"){ e.preventDefault(); setCompare(true); } });
+  cmp.addEventListener("keyup", function(){ setCompare(false); });
+  /* v2: زرار المقارنة في الشريط العلوي (اضغط باستمرار) */
+  var cmp2 = $("#cmpTop");
+  if(cmp2){
+    cmp2.addEventListener("pointerdown", function(e){ e.preventDefault(); setCompare(true); cmp2.classList.add("on"); });
+    ["pointerup","pointerleave","pointercancel"].forEach(function(ev){ cmp2.addEventListener(ev, function(){ setCompare(false); cmp2.classList.remove("on"); }); });
+    cmp2.addEventListener("keydown", function(e){ if(e.key === " " || e.key === "Enter"){ e.preventDefault(); setCompare(true); } });
+    cmp2.addEventListener("keyup", function(){ setCompare(false); });
+  }
+  /* v2: اللوحة السفلية — دوسة على المقبض تكبّرها/تصغّرها، ودوسة على نفس التبويب تخفيها */
+  function sheet(state){
+    document.body.classList.toggle("sheet-up", state === "up");
+    document.body.classList.toggle("sheet-down", state === "down");
+    setTimeout(function(){ fitCanvas(); if(cropMode) positionCropOverlay(); try{ window.ABDO_STK && ABDO_STK.sync(); }catch(e){} }, 300);
+  }
+  if($("#grab")) $("#grab").addEventListener("click", function(){
+    var b = document.body;
+    sheet(b.classList.contains("sheet-down") ? "" : (b.classList.contains("sheet-up") ? "" : "up"));
+  });
+  $$(".dtab").forEach(function(t){
+    t.addEventListener("pointerdown", function(){ t._was = t.classList.contains("on"); });
+    t.addEventListener("click", function(){
+      if(t._was && !document.body.classList.contains("sheet-down")) sheet("down");
+      else if(document.body.classList.contains("sheet-down")) sheet("");
+      t._was = false;
+    });
+  });
+  if($("#themeBtn")) $("#themeBtn").addEventListener("click", function(){
+    var light = document.documentElement.getAttribute("data-theme") !== "light";
+    if(light) document.documentElement.setAttribute("data-theme", "light"); else document.documentElement.removeAttribute("data-theme");
+    try{ localStorage.setItem("abdoTheme", light ? "light" : "dark"); }catch(e){}
+    var mt = document.querySelector('meta[name="theme-color"]'); if(mt) mt.setAttribute("content", light ? "#EEF0F5" : "#07080B");
+  });
+
+  /* ---------------- controls ---------------- */
+  ["wmSize","wmOpacity","quality"].forEach(function(id){
+    var el = $("#" + id);
+    el.addEventListener("input", function(){
+      $("#v" + (id === "wmSize" ? "ws" : id === "wmOpacity" ? "wo" : "q")).textContent = el.value + "%";
+      paintRange(el);
+      if(id === "quality") updateSizeInfo(items[active]);
+      else schedulePreview();
+    });
+  });
+  ["wmText","wmPos","wmColor"].forEach(function(id){
+    $("#" + id).addEventListener("input", schedulePreview);
+  });
+  WM_IDS.forEach(function(id){ var el = $("#" + id); if(el) el.addEventListener("change", function(){ commit(); }); });
+  /* ---------------- أرقام عربية / لاتينية في العلامة المائية ---------------- */
+  var DIGITS = {ar: "\u0660\u0661\u0662\u0663\u0664\u0665\u0666\u0667\u0668\u0669", lat: "0123456789"};
+  function mapDigits(str, from, to){
+    var f = DIGITS[from], t = DIGITS[to], out = "";
+    for(var i = 0; i < str.length; i++){ var k = f.indexOf(str.charAt(i)); out += (k >= 0 ? t.charAt(k) : str.charAt(i)); }
+    return out;
+  }
+  function digitSetOf(str){
+    if(/[\u0660-\u0669]/.test(str)) return "ar";
+    if(/[0-9]/.test(str)) return "lat";
+    return null;
+  }
+  function syncDigSeg(){
+    var cur = digitSetOf($("#wmText").value) || "ar";
+    $$("#digSeg button").forEach(function(b){ b.classList.toggle("on", b.getAttribute("data-dig") === cur); });
+  }
+  if($("#digSeg")){
+    $$("#digSeg button").forEach(function(b){
+      b.addEventListener("click", function(){
+        var to = b.getAttribute("data-dig");
+        var cur = digitSetOf($("#wmText").value) || (to === "ar" ? "lat" : "ar");
+        if(cur !== to){
+          $("#wmText").value = mapDigits($("#wmText").value, cur, to);
+          $("#wmText").dispatchEvent(new Event("input", {bubbles:true}));
+        }
+        syncDigSeg();
+      });
+    });
+    $("#wmText").addEventListener("input", syncDigSeg);
+    syncDigSeg();
+  }
+  $("#format").addEventListener("change", function(){ updateSizeInfo(items[active]); });
+  $$("#fmtSeg button").forEach(function(b){
+    b.addEventListener("click", function(){
+      $$("#fmtSeg button").forEach(function(x){ x.classList.toggle("on", x === b); });
+      $("#format").value = b.getAttribute("data-f");
+      paintAll();
+      updateSizeInfo(items[active]); schedulePreview();
+    });
+  });
+
+  $("#resetAdj").addEventListener("click", function(){
+    adj = zero(); tone = null; look = null; intensity = 100;
+    presetId = "none"; presetDirty = false;
+    syncSliders(); syncPresetUI(); updateBadge(); schedulePreview(); commit();
+    toast("تم إعادة الضبط", "ok");
+  });
+
+  $$("[data-cropmode]").forEach(function(b){
+    b.addEventListener("click", function(){
+      if(!items.length) return;
+      if(cropMode){ setCropMode(false); return; }
+      setCropMode(true);
+      toast("اسحب المستطيل أو زواياه لتحديد القص", "busy");
+    });
+  });
+  $$("[data-ar]").forEach(function(b){
+    b.addEventListener("click", function(){
+      if(!items.length) return;
+      var ar = +b.getAttribute("data-ar");
+      var item = items[active], src = oriented(item);
+      var w = src.width, h = src.height;
+      var cw = Math.min(w, h*ar), ch = cw/ar;
+      if(ch > h){ ch = h; cw = ch*ar; }
+      item.crop = {x: Math.round((w-cw)/2), y: Math.round((h-ch)/2), w: Math.round(cw), h: Math.round(ch)};
+      item.cropDisplay = null;
+      if(!cropMode) setCropMode(true); else { renderPreview(); positionCropOverlay(); }
+      commit(); syncResizeUI();
+      toast("تم ضبط القص على " + b.textContent, "ok");
+    });
+  });
+  $$("[data-cropclear]").forEach(function(b){
+    b.addEventListener("click", function(){
+      if(!items.length) return;
+      items[active].crop = null; items[active].cropDisplay = null;
+      renderPreview(); positionCropOverlay(); commit(); syncResizeUI();
+      toast("تم إلغاء القص", "ok");
+    });
+  });
+  $$("[data-rot]").forEach(function(b){
+    b.addEventListener("click", function(){
+      if(!items.length) return;
+      var it = items[active];
+      regeo(it, ((it.rot + (+b.getAttribute("data-rot"))) % 360 + 360) % 360, it.flip);
+      if(it.maskBmp) refreshMask(false);
+      buildPresetThumbs(); syncResizeUI();
+      renderPreview(); commit();
+    });
+  });
+  $$("[data-flip]").forEach(function(b){
+    b.addEventListener("click", function(){
+      if(!items.length) return;
+      var it = items[active];
+      regeo(it, it.rot, !it.flip);
+      if(it.maskBmp) refreshMask(false);
+      buildPresetThumbs();
+      renderPreview(); commit();
+    });
+  });
+  function setResize(rule, silent){
+    if(!items.length) return;
+    items[active].resize = rule;
+    syncResizeUI(); schedulePreview(); updateSizeInfo(items[active]);
+    if(!silent) commit();
+  }
+  function syncResizeUI(){
+    var rw = $("#rw"), rh = $("#rh"); if(!rw) return;
+    var it = items[active];
+    $$("[data-scale],[data-maxw]").forEach(function(b){ b.classList.remove("on"); });
+    if(!it){ rw.value = ""; rh.value = ""; return; }
+    var src = oriented(it), c = it.crop || {w: src.width, h: src.height};
+    var r = it.resize, sz = ruleSize(r, c.w, c.h);
+    var lk = $("#rlock"); if(lk && r && r.mode === "exact") lk.checked = r.lock !== false;
+    if(document.activeElement !== rw) rw.value = r ? sz.w : "";
+    if(document.activeElement !== rh) rh.value = r ? sz.h : "";
+    rw.placeholder = Math.round(c.w); rh.placeholder = Math.round(c.h);
+    if(!r || (r.mode === "scale" && r.k === 1)) $$('[data-scale="1"]').forEach(function(b){ b.classList.add("on"); });
+    else if(r.mode === "scale") $$('[data-scale="' + r.k + '"]').forEach(function(b){ b.classList.add("on"); });
+    else if(r.mode === "max") $$('[data-maxw="' + r.v + '"]').forEach(function(b){ b.classList.add("on"); });
+  }
+  $$("[data-scale]").forEach(function(b){
+    b.addEventListener("click", function(){
+      var k = +b.getAttribute("data-scale");
+      setResize(k === 1 ? null : {mode: "scale", k: k});
+    });
+  });
+  $$("[data-maxw]").forEach(function(b){
+    b.addEventListener("click", function(){ setResize({mode: "max", v: +b.getAttribute("data-maxw")}); });
+  });
+  ["rw", "rh"].forEach(function(id){
+    var el = $("#" + id);
+    el.addEventListener("input", function(){
+      if(!items.length) return;
+      var v = Math.round(+el.value || 0), lock = !$("#rlock") || $("#rlock").checked;
+      var it = items[active], r = it.resize && it.resize.mode === "exact" ? it.resize : null;
+      if(!v){ it.resize = null; schedulePreview(); return; }
+      if(lock) it.resize = id === "rw" ? {mode: "exact", w: v, h: 0, lock: true} : {mode: "exact", w: 0, h: v, lock: true};
+      else {
+        var src = oriented(it), c = it.crop || {w: src.width, h: src.height}, cur = ruleSize(r, c.w, c.h);
+        it.resize = {mode: "exact", w: id === "rw" ? v : cur.w, h: id === "rh" ? v : cur.h, lock: false};
+      }
+      var other = $(id === "rw" ? "#rh" : "#rw");
+      var src2 = oriented(it), c2 = it.crop || {w: src2.width, h: src2.height}, sz = ruleSize(it.resize, c2.w, c2.h);
+      other.value = id === "rw" ? sz.h : sz.w;
+      $$("[data-scale],[data-maxw]").forEach(function(b){ b.classList.remove("on"); });
+      schedulePreview();
+    });
+    el.addEventListener("change", function(){ commit(); updateSizeInfo(items[active]); });
+  });
+  if($("#rlock")) $("#rlock").addEventListener("change", function(){
+    if(!items.length) return;
+    var it = items[active];
+    if(it.resize && it.resize.mode === "exact"){
+      var src = oriented(it), c = it.crop || {w: src.width, h: src.height}, sz = ruleSize(it.resize, c.w, c.h);
+      it.resize = this.checked ? {mode: "exact", w: sz.w, h: 0, lock: true} : {mode: "exact", w: sz.w, h: sz.h, lock: false};
+      syncResizeUI(); schedulePreview(); commit();
+    }
+  });
+
+
+  /* ---------------- الضغط لحجم معيّن ---------------- */
+  var kbState = null;
+  async function kbCompute(){
+    if(!items.length) return;
+    var item = items[active];
+    var targetKB = Math.max(20, Math.min(8000, +$("#kbTarget").value || 300));
+    var target = targetKB * 1024;
+    var fmt = $("#format").value;
+    if(fmt === "png"){ fmt = "jpeg"; $("#format").value = "jpeg"; $("#fmtSeg") && $$("#fmtSeg button").forEach(function(b){ b.classList.toggle("on", b.getAttribute("data-f") === "jpeg"); }); }
+    $("#kbInfo").textContent = "بضغط… استنى شوية.";
+    toast("بضغط على الحجم المطلوب…", "busy");
+    try{
+      var full = targetSize(item, 0), uf = upFactor(full.w, full.h, false);
+      var fullPx = Math.round(full.w*uf) * Math.round(full.h*uf);
+      var wasOn = UP.on; UP.on = false;
+      var proxy = renderTo(document.createElement("canvas"), item, 900, {});
+      UP.on = wasOn;
+      var proxyPx = proxy.width * proxy.height;
+      var proxyTarget = Math.max(2000, target * (proxyPx / fullPx));
+      var q = 0.96, top = await blobFor(proxy, fmt, q);
+      if(top.size > proxyTarget){
+        var lo = 0.3, hi = 0.96;
+        q = 0.3;
+        for(var i = 0; i < 6; i++){
+          var mid = (lo + hi) / 2;
+          var bp = await blobFor(proxy, fmt, mid);
+          if(bp.size <= proxyTarget){ q = mid; lo = mid; } else hi = mid;
+        }
+      }
+      var canvas = await renderExport(item, true);
+      var blob = await blobFor(canvas, fmt, q);
+      var guard = 0;
+      while(blob.size > target && q > 0.32 && guard < 3){
+        q = Math.max(0.3, q * 0.88);
+        blob = await blobFor(canvas, fmt, q);
+        guard++;
+      }
+      /* v2: لو الجودة لوحدها مش كفاية، صغّر الأبعاد خطوة خطوة */
+      var steps = 0;
+      while(blob.size > target && steps < 12 && canvas.width > 240 && canvas.height > 240){
+        var ratio = Math.max(0.5, Math.min(0.9, Math.sqrt(target / blob.size) * 0.97));
+        var sc = document.createElement("canvas");
+        sc.width = Math.max(1, Math.round(canvas.width * ratio)); sc.height = Math.max(1, Math.round(canvas.height * ratio));
+        var sx = sc.getContext("2d");
+        if(fmt === "jpeg"){ sx.fillStyle = "#fff"; sx.fillRect(0, 0, sc.width, sc.height); }
+        sx.imageSmoothingQuality = "high";
+        sx.drawImage(canvas, 0, 0, sc.width, sc.height);
+        canvas = sc;
+        blob = await blobFor(canvas, fmt, Math.max(q, 0.6));
+        if(blob.size <= target) q = Math.max(q, 0.6);
+        else { blob = await blobFor(canvas, fmt, q); }
+        steps++;
+      }
+      var best = {blob: blob, q: q, over: blob.size > target, shrunk: steps > 0};
+      kbState = {blob: best.blob, ext: fmt === "jpeg" ? "jpg" : fmt, q: best.q,
+                 w: canvas.width, h: canvas.height, item: item, over: !!best.over};
+      var txt = "الحجم: \u2066" + fmtSize(best.blob.size) + "\u2069 · \u2066" + canvas.width + " × " + canvas.height + "\u2069 بكسل · جودة " + Math.round(best.q * 100) + "%";
+      if(best.shrunk) txt += " — صغّرنا الأبعاد عشان نوصل للحجم.";
+      if(best.over) txt += " — أقل حجم ممكن بالصيغة دي. جرّب WebP.";
+      $("#kbInfo").textContent = txt;
+      $("#kbSave").hidden = false;
+      toast(best.over ? "أقل حجم ممكن " + fmtSize(best.blob.size) : "تم ✔ " + fmtSize(best.blob.size), best.over ? "busy" : "ok");
+    }catch(err){
+      $("#kbInfo").textContent = exportErr(err);
+      toast("حصلت مشكلة في الضغط", "err");
+    }
+  }
+  function kbSaveNow(){
+    if(!kbState) return;
+    download(kbState.blob, outName(kbState.item || items[active], kbState.ext));
+    toast("تم الحفظ ✔ " + fmtSize(kbState.blob.size), "ok");
+  }
+
+  /* ---------------- export ---------------- */
+  function bigErr(){ var e = new Error("too-big"); e.big = true; return e; }
+  function blobFor(canvas, fmt, q){
+    return new Promise(function(res, rej){
+      if(!canvas.width || !canvas.height) return rej(bigErr());
+      try{ canvas.toBlob(function(b){ if(b) res(b); else rej(bigErr()); }, "image/" + fmt, q); }catch(e){ rej(bigErr()); }
+    });
+  }
+  function exportErr(err){
+    if(err && err.big){
+      var t = targetSize(items[active], 0), uf = upFactor(t.w, t.h, false);
+      return "الصورة كبيرة قوي على المتصفح (\u2066" + Math.round(t.w*uf) + " × " + Math.round(t.h*uf) + "\u2069). صغّر المقاس من «قص» ← «عرض 1080»، أو اقفل رفع الجودة.";
+    }
+    return "حصلت مشكلة في التصدير — جرّب صيغة JPG أو صغّر المقاس";
+  }
+  async function renderExport(item, withWatermark){
+    if(withWatermark){ try{ await fontsFor(item); }catch(e){} }
+    var canvas = document.createElement("canvas");
+    if(WKON){
+      try{
+        var bmp = await workerRender(item, 0, !withWatermark);
+        paintBitmap(canvas, bmp, item, !withWatermark, true);
+        return canvas;
+      }catch(e){}
+    }
+    return renderTo(canvas, item, 0, {plain: !withWatermark, noWm: !withWatermark, stk: true});
+  }
+  async function exportOne(item, withWatermark){
+    var fmt = $("#format").value, q = +$("#quality").value/100;
+    var canvas = await renderExport(item, withWatermark);
+    var blob = await blobFor(canvas, fmt, q);
+    return {blob: blob, ext: fmt === "jpeg" ? "jpg" : fmt};
+  }
+  function outName(item, ext){
+    var n = baseName(item.name);
+    return n + "-edited." + ext;
+  }
+  async function saveActive(){
+    if(!items.length) return;
+    saveState();
+    var item = items[active];
+    toast("بصدّر الصورة…", "busy");
+    try{
+      var r = await exportOne(item, true);
+      download(r.blob, outName(item, r.ext));
+      toast("تم الحفظ ✔ " + fmtSize(r.blob.size), "ok");
+    }catch(err){ console.warn("export", err); toast(exportErr(err), "err"); }
+  }
+  async function shareActive(){
+    if(!items.length) return;
+    var item = items[active];
+    toast("بجهّز الصورة للمشاركة…", "busy");
+    try{
+      var r = await exportOne(item, true);
+      var st = await IMGIO.share(r.blob, outName(item, r.ext));
+      if(st === "shared") toast("تمت المشاركة ✔", "ok");
+      else if(st === "fail"){ download(r.blob, outName(item, r.ext)); toast("المشاركة مش متاحة — نزّلتها لك", "ok"); }
+      else toast(null);
+    }catch(err){ console.warn("export", err); toast(exportErr(err), "err"); }
+  }
+  $("#dlOne").addEventListener("click", saveActive);
+  $("#saveTop").addEventListener("click", saveActive);
+  $("#shareOne").addEventListener("click", shareActive);
+  $("#dlAll").addEventListener("click", async function(){
+    if(!items.length) return;
+    saveState();
+    var zip = new JSZip();
+    toast("بجهّز " + items.length + " صورة…", "busy");
+    try{
+      for(var i=0; i<items.length; i++){
+        var r = await exportOne(items[i], true);
+        zip.file(outName(items[i], r.ext), r.blob);
+        toast("خلصت " + (i+1) + " من " + items.length + "…", "busy");
+      }
+      var out = await zip.generateAsync({type: "blob"});
+      download(out, "edited-images.zip");
+      toast("تم ✔ " + items.length + " صورة في ملف ZIP", "ok");
+    }catch(err){ console.warn("export", err); toast(exportErr(err), "err"); }
+  });
+
+  window.addEventListener("resize", function(){ fitCanvas(); if(cropMode) positionCropOverlay(); });
+  window.addEventListener("zoomchange", function(e){
+    if(!items.length) return;
+    var s = (e.detail && e.detail.s) || 1;
+    var want = cropMode ? 1400 : (s > 1.05 ? 2200 : 1100);
+    if(want !== previewMax){ previewMax = want; schedulePreview(); }
+  });
+
+  var shareOK = false;
+  try{
+    shareOK = !!(window.IMGIO && IMGIO.canShare(new Blob([new Uint8Array([255, 216, 255, 224])], {type: "image/jpeg"}), "test.jpg"));
+  }catch(e){ shareOK = false; }
+
+  $("#rowsBtn").addEventListener("click", function(){
+    var on = !$("#presets").classList.contains("two");
+    $("#presets").classList.toggle("two", on);
+    document.body.classList.toggle("tworows", on);
+    this.setAttribute("aria-pressed", on ? "true" : "false");
+    this.textContent = on ? "صف واحد" : "صفّين";
+    this.classList.toggle("on", on);
+  });
+
+  $("#applyAll").addEventListener("click", function(){
+    if(!items.length) return;
+    saveState();
+    for(var i = 0; i < items.length; i++){
+      if(i === active) continue;
+      var it = items[i];
+      it.adj = Object.assign({}, adj); it.presetId = presetId; it.tone = tone; it.look = look;
+      it.intensity = intensity; it.presetDirty = presetDirty;
+    }
+    toast("اتطبق على " + items.length + " صورة", "ok");
+  });
+
+  var dockEl = document.querySelector(".dock");
+  function syncDockState(){ if(dockEl) dockEl.classList.toggle("nodata", !items.length); }
+  syncDockState();
+
+  buildSliders();
+  buildCats();
+  initQuality();
+  if($("#upShrink")) $("#upShrink").addEventListener("click", function(){
+    if(!items.length) return;
+    setResize({mode: "max", v: 1080});
+    renderPreview(); scheduleCompare();
+    toast("صغّرنا لعرض 1080 — دلوقتي التكبير هيشتغل كامل", "ok");
+  });
+  loadUserPresets();
+  if($("#savePresetBtn")) $("#savePresetBtn").addEventListener("click", function(){
+    var row = $("#presetSaveRow"); if(!row) return;
+    row.hidden = !row.hidden;
+    if(!row.hidden){ $("#presetNameIn").value = ""; $("#presetNameIn").focus(); }
+  });
+  if($("#presetSaveOk")) $("#presetSaveOk").addEventListener("click", function(){
+    var nm = ($("#presetNameIn").value || "").trim() || ("فلتر " + (USER.length + 1));
+    addUserPreset(nm);
+    $("#presetSaveRow").hidden = true;
+    buildPresetThumbs();
+    toast("اتحفظ الفلتر «" + nm + "»", "ok");
+  });
+  if($("#presetSaveCancel")) $("#presetSaveCancel").addEventListener("click", function(){
+    $("#presetSaveRow").hidden = true;
+  });
+  ["wmFont","wmWeight","wmStroke","wmStrokeColor"].forEach(function(id){
+    var el = $("#" + id); if(!el) return;
+    el.addEventListener("input", function(){
+      if(id === "wmFont" || id === "wmWeight"){
+        ensureFont($("#wmFont").value, $("#wmWeight").value).then(function(){ renderPreview(); });
+      }else{
+        if(id === "wmStroke") $("#vwst").textContent = el.value;
+        paintRange(el); renderPreview();
+      }
+    });
+  });
+  initBrush();
+  var stkT = null;
+  document.addEventListener("stkchange", function(){ clearTimeout(stkT); stkT = setTimeout(function(){ saveState(); commit(); }, 250); });
+  if($("#bgOn")) $("#bgOn").addEventListener("change", function(){
+    BG.on = this.checked;
+    setTimeout(function(){ commit(); }, 0);
+    if(!items.length) return;
+    if(BG.on){ refreshMask(true); } else { refreshMask(false); }
+  });
+  if($("#bgTol")){
+    var bgT = null;
+    $("#bgTol").addEventListener("input", function(){
+      BG.tol = +this.value;
+      $("#vbg").textContent = this.value;
+      paintRange(this);
+      clearTimeout(bgT);
+      bgT = setTimeout(function(){ if(BG.on && items.length) refreshMask(false); }, 320);
+    });
+  }
+  if($("#kbGo")) $("#kbGo").addEventListener("click", kbCompute);
+  if($("#kbSave")) $("#kbSave").addEventListener("click", kbSaveNow);
+  buildPresetThumbs();
+  renderPreview();
+  paintAll();
+  commit(true);
+  /* ---------------- واجهة للفيديو ---------------- */
+  window.ABDO = {
+    hasImage: function(){ return items.length > 0; },
+    frame: function(maxDim, opts){
+      if(!items.length) return null;
+      var c = document.createElement("canvas");
+      renderTo(c, items[active], maxDim || 0, opts || {});
+      return c;
+    },
+    watermark: function(ctx, w, h){ drawWatermark(ctx, w, h); },
+    ensureFont: function(f, wt){ return ensureFont(f, wt || 700); },
+    watermarkText: function(){ return ($("#wmText").value || "").trim(); },
+    paintRange: function(el){ paintRange(el); },
+    toast: function(m, k){ toast(m, k); },
+    /* للاختبار فقط: ملخّص حالة الصورة */
+    state: function(){ var it = items[active]; if(!it) return null; var o0 = oriented(it), cc = it.crop || {w: o0.width, h: o0.height}, t = ruleSize(it.resize, cc.w, cc.h);
+      return { n: items.length, active: active, rot: it.rot, flip: it.flip, crop: it.crop ? JSON.parse(JSON.stringify(it.crop)) : null,
+        resize: it.resize || null, strokes: (it.strokes || []).length, stk: (window.ABDO_STK ? ABDO_STK.get().length : 0), out: {w: t.w, h: t.h},
+        per: items.map(function(x){ return { stk: (x.stickers || []).length, rs: x.resize || null }; }), brush: BR.mode, cropMode: cropMode }; }
+  };
+
+  function setMode(video){
+    document.body.classList.toggle("videomode", !!video);
+    var tab = document.querySelector('.dtab[data-pane="' + (video ? "audio" : "filters") + '"]');
+    if(tab) tab.click();
+    var b = $("#modeBtn");
+    if(b) b.textContent = video ? "صورة" : "فيديو";
+  }
+  if($("#modeBtn")) $("#modeBtn").addEventListener("click", function(){
+    setMode(!document.body.classList.contains("videomode"));
+  });
+
+  if(window.ZOOM) ZOOM.init();
+  if(window.IMGIO) IMGIO.registerSW();
+})();
+
+</script>
+</body>
+</html>

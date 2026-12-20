@@ -598,7 +598,7 @@ function renderQ(){
     }
   }else{
     h+='<span class="subjbadge en">'+esc(it.subj)+' · Q'+it.n+'</span>';
-    if(q.topic)h+='<p class="topic en">'+esc(q.topic)+'</p>';
+    if(q.topic&&it.subj!=='Pharmacology')h+='<p class="topic en">'+esc(q.topic)+'</p>';
     if(q.stem)h+='<p class="stem en">'+esc(q.stem)+'</p>';
     if(q.img){
       h+='<div class="imgbox" id="imgbox"><img src="'+imgSrc(q.img)+'" alt="'

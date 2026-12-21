@@ -1,0 +1,608 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>Renal Practical Quiz</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800;900&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#eef2f4; --surface:#ffffff; --surface2:#f4f7f8; --ink:#12242e; --muted:#5d7280;
+  --line:#dce5ea; --teal:#0b7d78; --teal-d:#075e5a; --teal-soft:#e0f2f0;
+  --coral:#e4573d; --coral-soft:#fdeae5; --mustard:#d99a16; --mustard-soft:#fdf3dc;
+  --green:#1d8a4e; --green-soft:#e2f3e8; --shadow:0 10px 30px rgba(18,36,46,.09);
+  --radius:18px;
+}
+@media (prefers-color-scheme:dark){
+  :root{--bg:#0c161c;--surface:#14242e;--surface2:#1a2d39;--ink:#eaf2f5;--muted:#9db4bf;
+  --line:#263d4a;--teal:#2bb3aa;--teal-d:#2bb3aa;--teal-soft:#123b3a;--coral:#ff7a5c;
+  --coral-soft:#3d211b;--mustard:#eab54d;--mustard-soft:#3a2f14;--green:#4cc07d;--green-soft:#173626;
+  --shadow:0 10px 30px rgba(0,0,0,.35);}
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:"IBM Plex Sans Arabic",system-ui,sans-serif;line-height:1.65}
+h1,h2,h3,.num{font-family:"Cairo","IBM Plex Sans Arabic",sans-serif}
+button{font-family:inherit;cursor:pointer;border:none;background:none;color:inherit}
+.wrap{max-width:1060px;margin:0 auto;padding:20px 16px calc(28px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+.en{direction:ltr;text-align:left}
+
+.hero{background:linear-gradient(135deg,#0a3d4a,#0b7d78 70%);color:#fff;border-radius:24px;
+  padding:26px 24px 22px;box-shadow:var(--shadow);position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;inset-inline-end:-60px;top:-60px;width:220px;height:220px;
+  border-radius:50%;background:rgba(255,255,255,.08)}
+.hero .kicker{font-size:.85rem;font-weight:600;opacity:.85;margin:0}
+.hero h1{margin:2px 0 4px;font-size:clamp(1.7rem,5vw,2.5rem);font-weight:900;line-height:1.25}
+.hero p.sub{margin:0;opacity:.92;font-size:.98rem;max-width:560px}
+.hero-stats{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px;position:relative;z-index:1}
+.hstat{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.22);border-radius:14px;
+  padding:8px 16px;text-align:center;min-width:96px}
+.hstat b{display:block;font-family:"Cairo";font-size:1.35rem;line-height:1.2}
+.hstat span{font-size:.8rem;opacity:.9}
+
+.dua{margin-top:16px;position:relative;z-index:1;background:rgba(255,255,255,.16);
+  border:1px solid rgba(255,255,255,.35);border-radius:16px;padding:12px 16px;
+  display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.dua p{margin:0;font-family:"Cairo";font-weight:800;font-size:1.06rem;line-height:1.8;flex:1;min-width:220px}
+.dua .src{display:block;font-size:.82rem;font-weight:600;opacity:.9;line-height:1.5;margin-top:2px}
+.dua .amin{display:block;font-size:1rem;font-weight:800;line-height:1.7;margin-top:6px}
+.dua .sig{font-size:.82rem;font-weight:700;opacity:.9;direction:ltr;unicode-bidi:isolate;white-space:nowrap}
+.sectionhead{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin:26px 2px 12px}
+.sectionhead h2{margin:0;font-size:1.2rem;font-weight:800}
+.sectionhead span{color:var(--muted);font-size:.9rem}
+.card .year{font-family:"Cairo";font-size:1.9rem;font-weight:900;line-height:1.15}
+.qar{background:var(--mustard-soft);border:1px solid var(--mustard);border-radius:12px;
+  padding:10px 15px;margin:12px 0 4px;font-size:.98rem}
+.qar b{color:var(--mustard)}
+.imggrid{display:grid;grid-template-columns:1fr;gap:4px}
+@media (min-width:700px){.imggrid.two{grid-template-columns:1fr 1fr}}
+.options{display:grid;gap:10px;margin-top:14px}
+.option{text-align:left;direction:ltr;background:var(--surface2);border:1.5px solid var(--line);
+  border-radius:13px;padding:12px 16px;font-size:.99rem;font-weight:600;min-height:50px;width:100%}
+.option:hover:not(:disabled){border-color:var(--teal)}
+.option:disabled{cursor:default;opacity:.92}
+.option.correct{background:var(--green-soft);border-color:var(--green);color:var(--ink)}
+.option.wrong{background:var(--coral-soft);border-color:var(--coral);color:var(--ink)}
+.feedback{margin-top:14px;border-radius:12px;padding:11px 15px;font-weight:700}
+.feedback.ok{background:var(--green-soft);color:var(--green)}
+.feedback.no{background:var(--coral-soft);color:var(--coral)}
+.dagger{margin-top:10px;padding-top:9px;border-top:1px dashed var(--green);
+  direction:rtl;text-align:right;font-size:.88rem;color:var(--muted)}
+.toolbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:22px 2px 12px}
+.toolbar h2{margin:0;font-size:1.2rem;font-weight:800;flex:1}
+.seg{display:flex;background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:3px}
+.seg button{padding:7px 16px;border-radius:999px;font-weight:600;font-size:.9rem;color:var(--muted);min-height:36px}
+.seg button.on{background:var(--teal);color:#fff}
+
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+  padding:18px;text-align:start;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:6px;
+  transition:transform .15s,border-color .15s;width:100%}
+.card:hover{transform:translateY(-3px);border-color:var(--teal)}
+.card .icon{width:46px;height:46px;border-radius:13px;display:grid;place-items:center;margin-bottom:4px}
+.card .icon svg{width:26px;height:26px}
+.card h3{margin:0;font-size:1.12rem;font-weight:800}
+.card .ar{color:var(--muted);font-size:.9rem;margin-top:-6px}
+.card .meta{margin-top:auto;padding-top:10px;display:flex;gap:8px;flex-wrap:wrap}
+.pill{background:var(--surface2);border:1px solid var(--line);border-radius:999px;
+  padding:2px 11px;font-size:.82rem;font-weight:600;color:var(--muted)}
+.pill b{color:var(--ink)}
+.card.all{background:linear-gradient(135deg,#123f4e,#0b7d78);color:#fff;border:none}
+.card.all .ar{color:rgba(255,255,255,.85)}
+.card.all .pill{background:rgba(255,255,255,.15);border-color:rgba(255,255,255,.25);color:#fff}
+.card.all .pill b{color:#fff}
+.card.all .icon{background:rgba(255,255,255,.16);color:#fff}
+.how{margin-top:20px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+  padding:16px 20px;color:var(--muted);font-size:.93rem}
+.how b{color:var(--ink)}
+
+.hidden{display:none!important}
+.qtop{display:flex;align-items:center;gap:10px;margin-bottom:12px;flex-wrap:wrap}
+.backbtn{background:var(--surface);border:1px solid var(--line);border-radius:999px;
+  padding:8px 16px;font-weight:700;font-size:.9rem;min-height:40px}
+.qtitle{font-family:"Cairo";font-weight:800;font-size:1.15rem;flex:1}
+.scorechips{display:flex;gap:8px}
+.chip{border-radius:999px;padding:4px 13px;font-size:.85rem;font-weight:700}
+.chip.ok{background:var(--green-soft);color:var(--green)}
+.chip.rev{background:var(--coral-soft);color:var(--coral)}
+.progress{height:10px;background:var(--surface2);border:1px solid var(--line);border-radius:99px;overflow:hidden}
+.progress i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--teal),#35b8ae);
+  border-radius:99px;transition:width .35s}
+.qmeta{display:flex;justify-content:space-between;color:var(--muted);font-size:.88rem;margin:7px 2px 14px;font-weight:600}
+
+.qcard{background:var(--surface);border:1px solid var(--line);border-radius:22px;box-shadow:var(--shadow);
+  padding:20px;animation:in .25s ease}
+@keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.qcard{animation:none}.progress i{transition:none}}
+.subjbadge{display:inline-block;background:var(--teal-soft);color:var(--teal-d);font-weight:700;
+  font-size:.82rem;border-radius:999px;padding:3px 13px;margin-bottom:12px}
+.topic{font-family:"Cairo";font-weight:800;font-size:1.08rem;margin:0 0 6px}
+.stem{white-space:pre-wrap;margin:0 0 6px;font-size:1rem}
+
+.imgbox{position:relative;margin:6px auto 16px;width:fit-content;max-width:min(680px,100%);border-radius:14px;overflow:hidden;
+  border:1px solid var(--line);background:#fff;cursor:zoom-in;line-height:0}
+.imgbox img{display:block;width:auto;height:auto;max-width:100%;max-height:min(70vh,640px);object-fit:contain;margin:0 auto}
+.ans img{max-height:min(70vh,640px);object-fit:contain}
+.mask{position:absolute;background:#ffd21f;border-radius:3px;box-shadow:inset 0 0 0 1px rgba(0,0,0,.08);
+  transition:opacity .45s}
+.revealed .mask{opacity:0;pointer-events:none}
+.mask.open{opacity:0;pointer-events:none}
+.maskeye{position:absolute;z-index:3;width:38px;height:38px;border-radius:50%;padding:0;line-height:0;
+  background:rgba(255,255,255,.96);border:2px solid var(--teal);color:var(--teal-d);
+  display:grid;place-items:center;transform:translate(-50%,-50%);
+  box-shadow:0 2px 8px rgba(18,36,46,.28);transition:opacity .3s,background .2s,color .2s}
+.maskeye svg{width:21px;height:21px;pointer-events:none}
+.maskeye .eyeoff{display:none}
+.maskeye.open{background:var(--teal);color:#fff}
+.maskeye.open .eyeon{display:none}
+.maskeye.open .eyeoff{display:block}
+.maskeye:active{transform:translate(-50%,-50%) scale(.92)}
+.revealed .maskeye{opacity:0;pointer-events:none}
+.maskeye.sm{width:30px;height:30px}
+.maskeye.sm svg{width:17px;height:17px}
+.zoom .maskeye{width:44px;height:44px}
+.zoom .maskeye.sm{width:36px;height:36px}
+.zoom .maskeye svg{width:24px;height:24px}
+.zoomhint{text-align:center;color:var(--muted);font-size:.82rem;margin:-8px 0 14px}
+
+.subq{border-top:1px dashed var(--line);padding:13px 2px}
+.subqrow{display:flex;align-items:flex-start;gap:10px}
+.subq .qt{flex:1;min-width:0;padding-top:6px;font-weight:600;font-size:1.02rem;white-space:pre-wrap}
+.subeye{flex:none;width:38px;height:38px;border-radius:50%;padding:0;line-height:0;
+  background:var(--surface);border:2px solid var(--teal);color:var(--teal-d);
+  display:grid;place-items:center;box-shadow:0 2px 8px rgba(18,36,46,.18);
+  transition:background .2s,color .2s,transform .1s}
+.subeye svg{width:21px;height:21px;pointer-events:none}
+.subeye .eyeoff{display:none}
+.subeye.open{background:var(--teal);color:#fff}
+.subeye.open .eyeon{display:none}
+.subeye.open .eyeoff{display:block}
+.subeye:active{transform:scale(.92)}
+.subans{display:none}
+.subans.open{display:block}
+.ans{margin-top:9px;background:var(--green-soft);border:1px solid var(--green);
+  border-radius:12px;padding:11px 15px;white-space:pre-wrap;font-size:.99rem}
+.ans b.lbl{display:block;font-size:.78rem;color:var(--green);margin-bottom:2px}
+
+.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:18px}
+.btn{flex:1;min-width:150px;min-height:54px;border-radius:15px;font-weight:800;font-size:1.02rem;
+  font-family:"Cairo";padding:12px 18px;transition:transform .12s}
+.btn:active{transform:scale(.98)}
+.btn.primary{background:var(--teal);color:#fff}
+.btn.know{background:var(--green);color:#fff}
+.btn.review{background:var(--surface);color:var(--coral);border:2px solid var(--coral)}
+.btn.ghost{background:var(--surface2);color:var(--ink);border:1px solid var(--line)}
+.navrow{display:flex;justify-content:space-between;margin-top:14px;gap:10px}
+.navbtn{background:var(--surface);border:1px solid var(--line);border-radius:12px;
+  padding:9px 18px;font-weight:700;min-height:44px}
+.navbtn:disabled{opacity:.4;cursor:default}
+.grade-note{text-align:center;color:var(--muted);font-size:.88rem;margin:12px 0 0}
+
+.result-hero{text-align:center;background:var(--surface);border:1px solid var(--line);
+  border-radius:22px;box-shadow:var(--shadow);padding:30px 20px 24px}
+.ring{width:150px;height:150px;margin:0 auto 8px;position:relative}
+.ring svg{transform:rotate(-90deg)}
+.ring .pct{position:absolute;inset:0;display:grid;place-items:center;font-family:"Cairo";
+  font-size:2rem;font-weight:900}
+.result-hero h2{margin:4px 0 2px;font-size:1.4rem}
+.result-hero p{margin:0;color:var(--muted)}
+.rstats{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin:20px 0 4px}
+.rstat{background:var(--surface2);border:1px solid var(--line);border-radius:16px;padding:12px 22px;min-width:120px}
+.rstat b{display:block;font-family:"Cairo";font-size:1.5rem;line-height:1.25}
+.rstat span{font-size:.85rem;color:var(--muted)}
+.rstat.ok b{color:var(--green)} .rstat.rev b{color:var(--coral)}
+.reviewlist{margin-top:20px;background:var(--surface);border:1px solid var(--line);
+  border-radius:var(--radius);padding:8px 18px}
+.reviewlist h3{margin:12px 0 6px;font-size:1.05rem}
+.rvitem{display:flex;gap:10px;align-items:baseline;width:100%;text-align:start;
+  padding:10px 2px;border-top:1px dashed var(--line);font-size:.94rem;min-height:44px}
+.rvitem .n{font-family:"Cairo";font-weight:800;color:var(--coral);white-space:nowrap}
+.rvitem .s{color:var(--muted);font-size:.84rem;white-space:nowrap}
+.rvitem .t{flex:1}
+
+.zoom{position:fixed;inset:0;background:rgba(6,14,18,.94);z-index:50;display:grid;place-items:center;
+  padding:14px;cursor:zoom-out}
+.zoom .zbox{position:relative;width:fit-content;max-width:min(1100px,100%);line-height:0}
+.zoom img{display:block;max-width:100%;max-height:92vh;width:auto;height:auto;object-fit:contain;border-radius:10px;background:#fff}
+.zoom.revealed .mask{opacity:0}
+.zoom .close{position:absolute;top:14px;inset-inline-end:14px;background:rgba(255,255,255,.15);color:#fff;
+  width:44px;height:44px;border-radius:50%;font-size:1.2rem;display:grid;place-items:center;z-index:2}
+footer{color:var(--muted);font-size:.82rem;text-align:center;margin-top:26px}
+@media (max-width:560px){
+  .wrap{padding:14px 12px calc(22px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+  .grid{grid-template-columns:1fr 1fr;gap:10px}
+  .card{padding:14px}.card h3{font-size:1rem}
+  .qcard{padding:15px}
+  .btn{min-width:120px}
+}
+@media (max-width:380px){.grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <section id="home">
+    <div class="hero">
+      <p class="kicker">براكتيكال Renal — المواد السبع وكروت 2026 وامتحانات CVS في مكان واحد</p>
+      <h1>Renal Practical Quiz</h1>
+      <p class="sub">اختار مادة أو امتحان سنة وابدأ: شوف الصورة والسؤال، جاوب في دماغك، وبعدين اظهر الإجابة وقيّم نفسك.</p>
+      <div class="dua">
+        <p>﴿فَأَمَّا الزَّبَدُ فَيَذْهَبُ جُفَاءً ۖ وَأَمَّا مَا يَنفَعُ النَّاسَ فَيَمْكُثُ فِي الْأَرْضِ﴾<span class="src">سورة الرعد – الآية 17</span><span class="amin">اللهم ارزقنا التوفيق</span></p>
+        <span class="sig">by Dr.ABDO</span>
+      </div>
+      <div class="hero-stats">
+        <div class="hstat"><b class="num" id="hs-total">266</b><span>سؤال ومحطة</span></div>
+        <div class="hstat"><b class="num">7</b><span>مواد</span></div>
+        <div class="hstat"><b class="num">3</b><span>كروت وامتحانات</span></div>
+        <div class="hstat"><b class="num" id="hs-subs">—</b><span>سؤال فرعي</span></div>
+      </div>
+    </div>
+
+    <div class="toolbar">
+      <h2>اختار المادة</h2>
+      <div class="seg" role="group" aria-label="ترتيب الأسئلة">
+        <button id="ord-seq" class="on">بالترتيب</button>
+        <button id="ord-shuf">مخلوط</button>
+      </div>
+    </div>
+    <div class="grid" id="subjectGrid"></div>
+
+    <div class="sectionhead">
+      <h2>الكروت والامتحانات</h2>
+      <span>كروت Renal Practical 2026 بإجاباتها النموذجية، وامتحانات CVS Practical 2025 و2023</span>
+    </div>
+    <div class="grid" id="examGrid"></div>
+
+    <div class="how">
+      <b>إزاي بيشتغل؟</b> كل سؤال فيه صورته وأسئلته الفرعية بالإنجليزي زي المصدر. الخانات الصفرا مخبية الكتابة اللي على الصورة، ودوس علامة العين جنب أي خانة عشان تظهرها هي بس وتدوسها تاني تغطيها، وجنب كل سؤال فرعي علامة عين تظهر إجابته هو بس.
+      دوس «إظهار الإجابة» عشان تشوف الحل كله، وبعدها اختار «عرفتها» أو «محتاج مراجعة».
+      في الآخر هتلاقي نتيجتك وتقدر تعيد اللي محتاج مراجعة بس. دوس على الصورة عشان تكبّرها، والعين شغالة في التكبير كمان.
+    </div>
+    <footer>الأسئلة من ملفات البراكتيكال: Anatomy · Histology · Biochemistry · Pathology · Parasitology · Microbiology · Pharmacology Antiparasitic · كروت Renal 2026 · CVS 2025 و2023</footer>
+  </section>
+
+  <section id="quiz" class="hidden">
+    <div class="qtop">
+      <button class="backbtn" id="btnHome">← الرئيسية</button>
+      <div class="qtitle" id="qTitle"></div>
+      <div class="scorechips">
+        <span class="chip ok">✓ <span id="chipOk">0</span></span>
+        <span class="chip rev">↺ <span id="chipRev">0</span></span>
+      </div>
+    </div>
+    <div class="progress"><i id="progBar"></i></div>
+    <div class="qmeta"><span id="qCounter"></span><span id="qLeft"></span></div>
+    <div id="qHost"></div>
+    <div class="navrow">
+      <button class="navbtn" id="btnPrev">→ السابق</button>
+      <button class="navbtn" id="btnSkip">تخطي ←</button>
+    </div>
+  </section>
+
+  <section id="results" class="hidden">
+    <div class="result-hero">
+      <div class="ring">
+        <svg width="150" height="150" viewBox="0 0 150 150">
+          <circle cx="75" cy="75" r="64" fill="none" stroke="var(--surface2)" stroke-width="14"/>
+          <circle id="ringArc" cx="75" cy="75" r="64" fill="none" stroke="var(--teal)" stroke-width="14"
+            stroke-linecap="round" stroke-dasharray="402" stroke-dashoffset="402"/>
+        </svg>
+        <div class="pct" id="resPct">0%</div>
+      </div>
+      <h2 id="resTitle"></h2>
+      <p id="resSub"></p>
+      <div class="rstats">
+        <div class="rstat ok"><b id="resOk">0</b><span>عرفتها ✓</span></div>
+        <div class="rstat rev"><b id="resRev">0</b><span>محتاج مراجعة ↺</span></div>
+        <div class="rstat"><b id="resTotal">0</b><span>إجمالي الأسئلة</span></div>
+      </div>
+      <div class="actions" style="max-width:640px;margin:20px auto 0">
+        <button class="btn primary" id="btnRetryReview">إعادة اللي محتاج مراجعة</button>
+        <button class="btn ghost" id="btnRetryAll">إعادة الكل</button>
+        <button class="btn ghost" id="btnResHome">الرئيسية</button>
+      </div>
+    </div>
+    <div class="reviewlist hidden" id="reviewBox">
+      <h3>الأسئلة اللي محتاجة مراجعة — دوس على أي سؤال عشان ترجعله</h3>
+      <div id="reviewItems"></div>
+    </div>
+  </section>
+</div>
+
+<div class="zoom hidden" id="zoom">
+  <button class="close" aria-label="إغلاق">✕</button>
+  <div class="zbox" id="zbox"></div>
+</div>
+
+<script>window.IMGS={};</script>
+<script src="imgs1.js"></script>
+<script src="imgs2.js"></script>
+<script src="imgs3.js"></script>
+<script src="imgs4.js"></script>
+<script src="imgs5.js"></script>
+<script src="imgs6.js"></script>
+<script src="imgs7.js"></script>
+<script src="imgs8.js"></script>
+<script>
+var DATA = [{"key": "Anatomy", "ar": "تشريح", "group": "subj", "qs": [{"imgs": [{"f": "227056364-1797246621910.jpeg", "w": 680, "h": 777, "masks": [{"x": 431, "y": 13, "w": 219, "h": 48}, {"x": 521, "y": 667, "w": 121, "h": 48}, {"x": 0, "y": 0, "w": 143, "h": 36}]}], "subs": [{"t": "Identify the model?", "a": "Male Urinary Bladder"}, {"t": "State the peritoneal covering and ligaments of the male urinary bladder?", "a": "• Peritoneal covering: covers superior surface + upper part of base → forms rectovesical pouch (between rectum & bladder)\n• Ligaments: Median umbilical ligament · Puboprostatic ligament"}]}, {"imgs": [{"f": "277520713-1797246621924.jpeg", "w": 791, "h": 796, "masks": [{"x": 546, "y": 18, "w": 219, "h": 48}, {"x": 14, "y": 592, "w": 117, "h": 48}, {"x": 0, "y": 0, "w": 177, "h": 39}]}], "subs": [{"t": "Identify the model?", "a": "Male Urethra (3 Parts)"}, {"t": "Describe the 3 parts of the male urethra?", "a": "• 1. Prostatic urethra: inside prostate, 1.5 cm, widest part; contains internal urethral sphincter (prevents retrograde ejaculation).\n• 2. Membranous urethra: shortest part; surrounded by external urethral sphincter.\n• 3. Spongy (penile) urethra: inside corpus spongiosum, 16 cm (longest); from bulbar fossa to navicular fossa; narrowest point = external urethral orifice."}]}, {"imgs": [{"f": "767028656-1797246621925.jpeg", "w": 740, "h": 777, "masks": [{"x": 181, "y": 13, "w": 105, "h": 48}, {"x": 557, "y": 13, "w": 117, "h": 48}, {"x": 23, "y": 657, "w": 219, "h": 48}, {"x": 323, "y": 718, "w": 117, "h": 47}, {"x": 580, "y": 657, "w": 111, "h": 48}, {"x": 0, "y": 0, "w": 161, "h": 29}]}], "subs": [{"t": "Identify the model?", "a": "Female Urinary Bladder & Urethra (3 openings: urethra, vagina & rectum)"}, {"t": "State the blood supply and autonomic nerve supply?", "a": "• Arteries: superior vesical, vaginal & middle rectal (branches of internal iliac a.)\n• Veins: drain into internal iliac veins\n• Sympathetic: hypogastric plexus\n• Parasympathetic: pelvic splanchnic nerves (S2–S4)"}, {"t": "State the peritoneal covering, ligaments, and female urethra features?", "a": "• Peritoneum: upper surface only → uterovesical pouch (between uterus & bladder)\n• Ligaments: Apex = median umbilical lig. (true; obliterated urachus); Neck = pubovesical lig. (true)\n• Female urethra: 4 cm; infection more common (wider & shorter than male)"}]}, {"imgs": [{"f": "579057521-1797246621927.jpeg", "w": 822, "h": 735, "masks": [{"x": 603, "y": 167, "w": 187, "h": 48}, {"x": 646, "y": 560, "w": 101, "h": 48}]}], "subs": [{"t": "Identify the organ and surface shown?", "a": "Right kidney — Anterior surface (numbers on specimen = anterior surface)"}, {"t": "1. Identify?", "a": "Renal vessels (at the hilum)"}, {"t": "5. Identify?", "a": "Suprarenal gland"}, {"t": "6. Identify?", "a": "Duodenum (2nd part)"}, {"t": "7. Identify?", "a": "Liver (right lobe)"}, {"t": "8. Identify?", "a": "Small intestine (jejunum)"}, {"t": "9. Identify?", "a": "Right colic (hepatic) flexure"}, {"t": "Compare the length & course of the renal vessels?", "a": "Right renal artery is longer (passes behind the IVC).\nLeft renal vein is longer (crosses in front of the aorta)."}]}, {"imgs": [{"f": "81716823-1797246621930.jpeg", "w": 787, "h": 820, "masks": []}], "subs": [{"t": "Identify the diagram?", "a": "Coronal Section of the Kidney"}, {"t": "1. Identify?", "a": "Capsule — tough fibrous covering of the kidney"}, {"t": "2. Identify?", "a": "Cortex — outer layer: glomeruli & convoluted tubules"}, {"t": "3. Identify?", "a": "Medullary pyramid — contains loops of Henle & collecting ducts"}, {"t": "4. Identify?", "a": "Renal vein — drains to the inferior vena cava"}, {"t": "5. Identify?", "a": "Renal artery — branch of abdominal aorta (enters at hilum)"}, {"t": "6. Identify?", "a": "Hilum — medial slit: artery, vein & pelvis pass here"}, {"t": "7. Identify?", "a": "Renal pelvis — funnel formed by the major calyces"}, {"t": "8. Identify?", "a": "Ureter — carries urine to the urinary bladder"}]}, {"imgs": [{"f": "986258910-1797246621926.jpeg", "w": 921, "h": 672, "masks": [{"x": 9, "y": 134, "w": 172, "h": 48}, {"x": 18, "y": 306, "w": 154, "h": 47}, {"x": 45, "y": 497, "w": 101, "h": 47}]}], "subs": [{"t": "Identify the organ and surface shown?", "a": "Right kidney — Posterior surface (letters/muscles on specimen = posterior surface)"}, {"t": "T. Identify?", "a": "Diaphragm (12th rib · medial & lateral arcuate ligaments)"}, {"t": "J. Identify?", "a": "Transversus abdominis"}, {"t": "V. Identify?", "a": "Quadratus lumborum"}, {"t": "U. Identify?", "a": "Psoas major (medial)"}, {"t": "3. Identify?", "a": "Hilum: renal artery, renal vein & ureter"}, {"t": "What nerves/vessels are also related posteriorly?", "a": "Subcostal vessels & nerve · Iliohypogastric & ilioinguinal nerves"}]}, {"imgs": [{"f": "626025948-1797246621925.jpeg", "w": 862, "h": 777, "masks": [{"x": 602, "y": 13, "w": 210, "h": 48}, {"x": 11, "y": 194, "w": 305, "h": 48}, {"x": 718, "y": 386, "w": 119, "h": 47}, {"x": 73, "y": 667, "w": 121, "h": 48}, {"x": 615, "y": 718, "w": 224, "h": 47}, {"x": 0, "y": 0, "w": 386, "h": 63}, {"x": 0, "y": 48, "w": 62, "h": 73}]}], "subs": [{"t": "Identify the model?", "a": "Male Urinary Bladder (Internal Features)"}, {"t": "State the 4 features of the Trigone?", "a": "• Mesodermal in origin\n• No mucosal folds\n• Most sensitive area\n• Least distensible area"}]}, {"imgs": [{"f": "84223873-1797246621941.jpeg", "w": 957, "h": 810, "masks": [{"x": 370, "y": 12, "w": 234, "h": 48}, {"x": 748, "y": 32, "w": 173, "h": 48}, {"x": 9, "y": 640, "w": 164, "h": 47}, {"x": 0, "y": 0, "w": 289, "h": 58}, {"x": 0, "y": 743, "w": 25, "h": 42}]}], "subs": [{"t": "Identify the specimen and view?", "a": "Left kidney — Posterior view (yellow suprarenal gland on top = left kidney)"}, {"t": "T. Identify?", "a": "Diaphragm (11th & 12th ribs)"}, {"t": "V. Identify?", "a": "Transversus abdominis"}, {"t": "U. Identify?", "a": "Quadratus lumborum"}, {"t": "3. Identify?", "a": "Psoas major (medial)"}, {"t": "What are the anterior relations of the left kidney?", "a": "Suprarenal gland · Stomach (gastric area) · Spleen (splenic area) · Pancreas body (pancreatic area) · Left colic flexure · Jejunum"}]}, {"imgs": [{"f": "285147188-1797246621943.jpeg", "w": 1456, "h": 791, "masks": [{"x": 27, "y": 49, "w": 234, "h": 47}, {"x": 20, "y": 189, "w": 184, "h": 48}, {"x": 28, "y": 421, "w": 241, "h": 48}, {"x": 1332, "y": 49, "w": 108, "h": 47}, {"x": 1201, "y": 421, "w": 230, "h": 48}]}], "subs": [{"t": "Identify the model?", "a": "Posterior Abdominal Wall (Model)"}]}, {"imgs": [{"f": "255622376-1797246621941.jpeg", "w": 1440, "h": 791, "masks": [{"x": 26, "y": 245, "w": 305, "h": 48}, {"x": 1209, "y": 164, "w": 211, "h": 48}, {"x": 923, "y": 331, "w": 119, "h": 48}, {"x": 13, "y": 667, "w": 121, "h": 48}, {"x": 1192, "y": 627, "w": 224, "h": 48}, {"x": 4, "y": 0, "w": 490, "h": 41}, {"x": 4, "y": 26, "w": 166, "h": 72}]}], "subs": [{"t": "Identify the model?", "a": "Male Urinary Bladder (Internal Features)"}]}]}, {"key": "Histology", "ar": "هستولوجي", "group": "subj", "qs": [{"imgs": [{"f": "412961953-1797246829063.jpeg", "w": 569, "h": 382, "masks": [{"x": 256, "y": 70, "w": 82, "h": 28}, {"x": 230, "y": 166, "w": 98, "h": 28}, {"x": 80, "y": 290, "w": 108, "h": 56}, {"x": 190, "y": 344, "w": 128, "h": 34}]}], "subs": [{"t": "Identify?", "a": "Kidney (whole section)"}]}, {"imgs": [{"f": "186431777-1797246829081.jpeg", "w": 595, "h": 389, "masks": []}], "subs": [{"t": "Identify?", "a": "Kidney"}, {"t": "1. Identify?", "a": "Cortex"}, {"t": "2. Identify?", "a": "Medulla"}, {"t": "3. Identify?", "a": "Renal pelvis"}, {"t": "4. Identify?", "a": "Renal papilla"}]}, {"imgs": [{"f": "768128163-1797246829141.jpeg", "w": 721, "h": 340, "masks": [{"x": 470, "y": 48, "w": 90, "h": 26}, {"x": 470, "y": 74, "w": 104, "h": 24}, {"x": 470, "y": 98, "w": 108, "h": 24}, {"x": 472, "y": 120, "w": 118, "h": 26}, {"x": 474, "y": 166, "w": 114, "h": 48}, {"x": 0, "y": 286, "w": 72, "h": 54}, {"x": 108, "y": 296, "w": 500, "h": 36}]}], "subs": [{"t": "Identify?", "a": "Podocyte and endothelium of glomerular capillary at EM level"}]}, {"imgs": [{"f": "598437656-1797246829140.jpeg", "w": 426, "h": 396, "masks": [{"x": 20, "y": 118, "w": 66, "h": 24}, {"x": 22, "y": 186, "w": 92, "h": 24}, {"x": 24, "y": 218, "w": 106, "h": 26}, {"x": 148, "y": 356, "w": 256, "h": 34}, {"x": 408, "y": 360, "w": 18, "h": 36}]}], "subs": [{"t": "Identify?", "a": "Distal convoluted tubule cell at EM level"}]}, {"imgs": [{"f": "138147247-1797246829159.jpeg", "w": 523, "h": 394, "masks": []}], "subs": [{"t": "Identify?", "a": "Urinary Bladder"}]}, {"imgs": [{"f": "144354291-1797246829143.jpeg", "w": 516, "h": 386, "masks": []}], "subs": [{"t": "Identify (including technique and structure demonstrated)?", "a": "Kidney — injected by gelatin carmine to show blood vessels"}]}, {"imgs": [{"f": "757477978-1797246829183.jpeg", "w": 474, "h": 315, "masks": [{"x": 40, "y": 62, "w": 92, "h": 38}, {"x": 176, "y": 26, "w": 86, "h": 40}, {"x": 305, "y": 0, "w": 122, "h": 36}, {"x": 32, "y": 146, "w": 98, "h": 38}, {"x": 346, "y": 142, "w": 94, "h": 40}]}], "subs": [{"t": "Identify?", "a": "Kidney (Renal corpuscle & tubules)"}]}, {"imgs": [{"f": "860438275-1797246829183.jpeg", "w": 387, "h": 309, "masks": []}], "subs": [{"t": "Identify?", "a": "Kidney (Renal corpuscle & tubules)"}, {"t": "1. Identify?", "a": "Capsule of Bowman"}, {"t": "2. Identify?", "a": "Space of Bowman"}, {"t": "3. Identify?", "a": "Renal corpuscle"}, {"t": "4. Identify?", "a": "Renal distal tubule"}, {"t": "5. Identify?", "a": "Renal proximal tubule"}]}, {"imgs": [{"f": "360267099-1797246829181.jpeg", "w": 519, "h": 376, "masks": []}], "subs": [{"t": "Identify?", "a": "Kidney tubules"}, {"t": "What do P, D, and C indicate?", "a": "• P: Proximal convoluted tubule\n• D: Distal convoluted tubule\n• C: Collecting duct"}]}, {"imgs": [{"f": "185468046-1797246829184.jpeg", "w": 516, "h": 387, "masks": [{"x": 106, "y": 40, "w": 92, "h": 62}, {"x": 226, "y": 254, "w": 84, "h": 34}, {"x": 204, "y": 290, "w": 112, "h": 46}, {"x": 48, "y": 272, "w": 106, "h": 86}, {"x": 224, "y": 30, "w": 70, "h": 72}]}], "subs": [{"t": "Identify?", "a": "Urinary Bladder"}]}, {"imgs": [{"f": "232650061-1797246829143.jpeg", "w": 562, "h": 380, "masks": [{"x": 462, "y": 16, "w": 72, "h": 26}, {"x": 114, "y": 166, "w": 126, "h": 44}]}], "subs": [{"t": "Identify?", "a": "Kidney"}]}, {"imgs": [{"f": "553963209-1797246829180.jpeg", "w": 544, "h": 400, "masks": []}], "subs": [{"t": "Identify?", "a": "Ureter"}, {"t": "What does the arrow indicate?", "a": "Lumen"}]}, {"imgs": [{"f": "728151984-1797246829234.jpeg", "w": 548, "h": 415, "masks": []}], "subs": [{"t": "Identify?", "a": "Urinary Bladder"}]}, {"imgs": [{"f": "529382408-1797246829283.jpeg", "w": 514, "h": 385, "masks": []}], "subs": [{"t": "Identify (including stain and structure demonstrated)?", "a": "Kidney — silver stain to show reticular fibers"}]}, {"imgs": [{"f": "399723506-1797246829282.jpeg", "w": 600, "h": 375, "masks": []}], "subs": [{"t": "Identify?", "a": "Kidney cortex"}]}, {"imgs": [{"f": "321030361-1797246829266.jpeg", "w": 573, "h": 429, "masks": [{"x": 366, "y": 44, "w": 152, "h": 52}, {"x": 220, "y": 192, "w": 76, "h": 28}]}], "subs": [{"t": "Identify?", "a": "Ureter"}]}, {"imgs": [{"f": "859094148-1797246829142.jpeg", "w": 707, "h": 377, "masks": [{"x": 20, "y": 14, "w": 138, "h": 84}, {"x": 230, "y": 24, "w": 150, "h": 28}, {"x": 26, "y": 118, "w": 116, "h": 50}, {"x": 28, "y": 196, "w": 122, "h": 50}, {"x": 274, "y": 206, "w": 56, "h": 24}, {"x": 50, "y": 258, "w": 98, "h": 90}, {"x": 158, "y": 290, "w": 502, "h": 36}]}], "subs": [{"t": "Identify?", "a": "Blood-renal barrier (High magnification, EM level)"}]}, {"imgs": [{"f": "822538543-1797246829141.jpeg", "w": 464, "h": 379, "masks": [{"x": 28, "y": 28, "w": 114, "h": 24}, {"x": 38, "y": 92, "w": 70, "h": 22}, {"x": 40, "y": 174, "w": 92, "h": 22}, {"x": 42, "y": 218, "w": 106, "h": 24}, {"x": 390, "y": 92, "w": 74, "h": 46}, {"x": 378, "y": 140, "w": 52, "h": 24}, {"x": 448, "y": 340, "w": 16, "h": 39}]}], "subs": [{"t": "Identify?", "a": "Proximal convoluted tubule (PCT) cell at EM level"}]}, {"imgs": [{"f": "893566872-1797246829142.jpeg", "w": 519, "h": 395, "masks": [{"x": 110, "y": 274, "w": 60, "h": 28}, {"x": 404, "y": 298, "w": 62, "h": 28}, {"x": 244, "y": 156, "w": 76, "h": 48}]}], "subs": [{"t": "Identify?", "a": "Urinary Bladder"}]}]}, {"key": "Biochemistry", "ar": "بايوكمستري", "group": "subj", "qs": [{"imgs": [{"f": "66800890-1797246932665.jpeg", "w": 272, "h": 158, "masks": [{"x": 0, "y": 0, "w": 272, "h": 25}]}], "subs": [{"t": "Identify the test, its aim, normal urine sugar, and cause of glucosuria?", "a": "• Test: Benedict's test — detection of reducing sugars (especially glucose) in urine.\n• Normal urine sugar: Absent glucose.\n• Glucosuria: Excretion of glucose in urine; most common cause = untreated diabetes mellitus."}, {"t": "State the procedure, positive result, and negative result of Benedict's test?", "a": "• Procedure: Add 5 ml urine + 5 ml Benedict's reagent → mix & heat 1–2 minutes → allow to cool.\n• Positive: Color changes to green, yellow, or red (by amount of reducing sugar) with red precipitate after cooling.\n• Negative: No color change; solution remains blue."}]}, {"imgs": [{"f": "497581818-1797246932653.jpeg", "w": 159, "h": 113, "masks": [{"x": 24, "y": 99, "w": 119, "h": 13}]}], "subs": [{"t": "State normal urine odor (and cause), appearance, and normal specific gravity?", "a": "• Normal odor: Aromatic (due to aromatic acids).\n• Normal appearance: Clear to very slightly cloudy.\n• Normal specific gravity: 1.015–1.025 (depends on hydration)."}]}, {"imgs": [{"f": "232545109-1797246932941.jpeg", "w": 592, "h": 395, "masks": [{"x": 148, "y": 63, "w": 432, "h": 150}]}], "subs": [{"t": "Compare Urea vs Creatinine and state causes of azotemia vs decreased urea?", "a": "• Increased urea (azotemia): (1) ↓ renal function, (2) Dehydration, (3) ↑ protein catabolism, (4) GI bleeding, (5) High protein intake.\n• Decreased urea: (1) Severe liver dysfunction, (2) Low protein intake, (3) Overhydration."}, {"t": "Define eGFR and state what GFR reflects?", "a": "eGFR measures kidney function & CKD stage, calculated from serum creatinine + age, body size & gender. GFR provides an index of the number of functioning glomeruli and degree of renal impairment."}]}, {"imgs": [{"f": "419846571-1797246932937.jpeg", "w": 400, "h": 324, "masks": [{"x": 0, "y": 123, "w": 344, "h": 81}, {"x": 180, "y": 178, "w": 220, "h": 36}]}], "subs": [{"t": "Identify the crystals, their shape, and normal dietary causes?", "a": "• Identify: Calcium oxalate crystals (Monohydrate)\n• Shape: Spindle, oval, or dumbbell shape.\n• Found normally after: Vitamin C, tomato, spinach, garlic, orange."}]}, {"imgs": [{"f": "133910530-1797246932932.jpeg", "w": 1263, "h": 237, "masks": []}], "subs": [{"t": "Identify the microscopic finding?", "a": "Pus cells (urinary WBCs / pyuria)"}, {"t": "State the normal limit, appearance, and significance?", "a": "• Normal: Up to 5/HPF\n• Appearance: Round, granular cells, 1.5–2.0× the diameter of RBCs.\n• Pyuria: Increased urinary WBCs → indicates infection or inflammation in genitourinary system."}]}, {"imgs": [{"f": "478797838-1797246932654.jpeg", "w": 180, "h": 143, "masks": [{"x": 7, "y": 19, "w": 166, "h": 21}, {"x": 3, "y": 48, "w": 62, "h": 70}, {"x": 122, "y": 48, "w": 56, "h": 70}]}], "subs": [{"t": "Identify the test, its aim, and normal 24h urine protein?", "a": "• Test: Heat coagulation test of proteins\n• Aim: Detection of proteins in urine\n• Normal urine protein: Less than 150 mg/24h"}, {"t": "State the principle and procedure of this test?", "a": "• Principle: Protein coagulates when boiled.\n• Procedure: Put 5–10 ml of urine in a test tube and boil the upper part of the urine."}]}, {"imgs": [{"f": "764176746-1797246932812.jpeg", "w": 503, "h": 174, "masks": [{"x": 226, "y": 3, "w": 202, "h": 21}]}], "subs": [{"t": "Identify the investigation, define urine, and state how it is formed?", "a": "• Identify: Urine analysis\n• Definition: A liquid waste product secreted by the kidneys by process of filtration from blood.\n• Indications: (1) General health evaluation; (2) Screen for urinary tract disease/infection; (3) Drug abuse screening; (4) Monitor treatment (kidney stone, UTI, liver disease); (5) Diagnose metabolic/endocrine disorders (DM)."}, {"t": "State the normal urine color, 24-hour volume, and pH (range + average)?", "a": "• Color: Amber yellow\n• Volume (24h): Normal range 600–2500 ml/24h · Average ~1200 ml/24h\n• pH: Normal range 4.6–8.0 · Average ~6.0 (Acidic)"}, {"t": "State urine collection preferences, contamination sources, and 4 rejected specimen types?", "a": "• Preferred: First voided morning specimen (more concentrated — reflects concentrating ability) & clean-catch midstream (discard first flow, collect middle flow). Analyze within 1 h (or refrigerate within 1 h).\n• 5 contamination sources: Toilet paper, pubic hair, stool, menstrual blood, other foreign matter.\n• 4 rejected specimens: (1) Dirty container; (2) Not reaching lab within 2 hours; (3) Contaminated with menstrual blood; (4) Contaminated with stool."}]}, {"imgs": [{"f": "786489960-1797246932666.jpeg", "w": 359, "h": 229, "masks": [{"x": 251, "y": 27, "w": 79, "h": 37}]}], "subs": [{"t": "Identify the microscopic finding?", "a": "Urine RBCs (smooth biconcave discs / ring-shaped; normal ≤ 5/HPF)."}]}, {"imgs": [{"f": "934764121-1797246932817.jpeg", "w": 305, "h": 138, "masks": [{"x": 15, "y": 0, "w": 275, "h": 33}]}], "subs": [{"t": "Identify, define, state normal count, and name the 2 types?", "a": "• Identify: Urinary casts — cylindrical aggregations of particulate matter formed in kidney tubules, dislodged into urine.\n• Normal: Absent or very few (0–5).\n• Types: (1) Hyaline cast, (2) Granular cast."}, {"t": "What are the 4 main types of urinary crystals (normally absent)?", "a": "• Uric acid crystals\n• Calcium oxalate crystals (Dihydrate)\n• Calcium oxalate crystals (Monohydrate)\n• Triple phosphate crystals"}]}, {"imgs": [{"f": "224510568-1797246932831.jpeg", "w": 127, "h": 163, "masks": []}], "subs": [{"t": "List abnormal urine colors and their causes, plus materials causing turbidity?", "a": "• Turbidity: Bacteria, epithelial cells, RBCs, WBCs, mucus, crystals, amorphous, sperms.\n• Colors: Colorless (dilute); Silver/milky (pus/bacteria/epithelial); Reddish-brown (blood/Hb); Yellow foam (bile/meds); Orange/green/blue/red (meds); Black (Alkaptonuria / ochronosis)."}, {"t": "Compare Hyposthenuria, Hypersthenuria, and Isosthenuria (SG ranges & causes)?", "a": "• Hyposthenuria (1.001–1.010): Central/nephrogenic DI, excess fluids, diuretics, pyelonephritis, GN.\n• Hypersthenuria (1.025–1.035): DM, water loss/dehydration, toxemia of pregnancy, CCF, cystitis.\n• Isosthenuria (1.008–1.012): Constant SG — kidney unable to dilute/concentrate due to severe renal damage."}, {"t": "State abnormal urine odors and causes of acidic (pH <7) vs alkaline (pH >7) urine?", "a": "• Odor: Ammonia (standing/urea breakdown); Fruity (DM/starvation ketones); Fishy (bladder cancer).\n• Acidic (<7): E. coli UTI, concentrated urine, prolonged diarrhea, acidosis, starvation, pyrexia.\n• Alkaline (>7): Proteus / Pseudomonas UTI (persistent alkaline suggests UTI), alkalosis, age of specimen."}]}, {"imgs": [{"f": "910639732-1797246932916.jpeg", "w": 853, "h": 152, "masks": [{"x": 0, "y": 125, "w": 853, "h": 27}, {"x": 185, "y": 108, "w": 72, "h": 16}, {"x": 758, "y": 108, "w": 78, "h": 16}]}], "subs": [{"t": "Identify the crystals, their shape, and clinical significance?", "a": "• Identify: Triple phosphate (struvite) crystals\n• Appearance: Colorless, 3D prism-like crystals (\"coffin lids\").\n• Significance: Indicate chronic cystitis; in large amounts can form stones."}]}, {"imgs": [{"f": "93121100-1797246932938.jpeg", "w": 758, "h": 183, "masks": [{"x": 30, "y": 15, "w": 228, "h": 31}, {"x": 500, "y": 15, "w": 250, "h": 31}]}], "subs": [{"t": "Identify these two amorphous urinary sediments?", "a": "• Left: Amorphous urates · Right: Amorphous phosphates.\n• Appearance: Aggregates of finely granular material; clinically nonspecific."}]}, {"imgs": [{"f": "867300664-1797246932655.jpeg", "w": 146, "h": 143, "masks": []}], "subs": [{"t": "Identify the test and describe it?", "a": "Urine dipstick test — quickest way to test urine (results within 60–120 seconds); uses a special strip of paper dipped into urine; used to detect substances such as acetone/ketones, glucose, protein, etc."}]}, {"imgs": [{"f": "372217929-1797246932665.jpeg", "w": 205, "h": 170, "masks": [{"x": 29, "y": 92, "w": 63, "h": 34}, {"x": 102, "y": 58, "w": 39, "h": 34}]}], "subs": [{"t": "Define ketone bodies, name all 3, and state their normal urine finding & function?", "a": "• Definition: Three water-soluble compounds formed from fatty acid breakdown in liver & kidney: (A) Acetone, (B) Acetoacetic acid, (C) Beta-hydroxybutyric acid.\n• Normal in urine: Normally absent.\n• Function: Energy source for heart & brain (vital for brain during fasting)."}, {"t": "Define bilirubin and state the test, procedure, and positive result for urine bilirubin?", "a": "• Bilirubin: Yellow breakdown product of normal heme catabolism.\n• Test: Iodine test for urine bilirubin.\n• Procedure: Add equal amount of iodine carefully along the tube wall.\n• Positive result: A green ring develops gradually between iodine and urine."}]}, {"imgs": [{"f": "607785147-1797246932804.jpeg", "w": 270, "h": 217, "masks": []}], "subs": [{"t": "Identify the condition and differentiate its two types?", "a": "• Condition: Hematuria\n• 1. Microscopic hematuria: Urine appears normal.\n• 2. Macroscopic (\"frank\"/\"gross\") hematuria: Red or brown urine."}, {"t": "List the causes of hematuria (renal/post-renal and others)?", "a": "• Renal & post-renal: Glomerulonephritis, urinary calculi, renal TB, renal cancer, prostatitis, BPH.\n• Others: Hemophilia, antibiotics (rifampin), aspirin overdose."}]}, {"imgs": [{"f": "171848645-1797246932822.jpeg", "w": 203, "h": 192, "masks": [{"x": 8, "y": 131, "w": 187, "h": 59}]}], "subs": [{"t": "Name the 2 routine RFTs, principles of estimation, and adult normal ranges?", "a": "• 1. Serum Creatinine: Waste from skeletal muscle creatine/phosphocreatine; freely filtered by glomeruli. Principle: Jaffe reaction (creatinine + alkaline picrate → orange-colored complex). Normal: Male 0.7–1.3 mg/dL · Female 0.6–1.1 mg/dL.\n• 2. Serum Urea: Major nitrogen waste from protein metabolism (liver urea cycle). Principle: Urease enzymatic method (Urea + H₂O → NH₃ + CO₂). Normal: 15–45 mg/dL."}, {"t": "State clinical causes of increased and decreased serum creatinine?", "a": "• Increased (↓ GFR): AKI, CKD, severe dehydration.\n• Decreased: Low muscle mass, reduced creatinine production."}]}, {"imgs": [{"f": "444814714-1797246932823.jpeg", "w": 358, "h": 207, "masks": []}], "subs": [{"t": "Identify the microscopic crystals?", "a": "Uric acid crystals (yellow-to-brown rhombic/hexagonal plates, needles, or rosettes)."}]}, {"imgs": [{"f": "737546048-1797246932833.jpeg", "w": 432, "h": 343, "masks": [{"x": 0, "y": 281, "w": 432, "h": 62}]}], "subs": [{"t": "Identify the crystals and describe their characteristic appearance?", "a": "Calcium oxalate crystals (Dihydrate) — colorless squares resembling an envelope (octahedral), varying from large to very small."}]}, {"imgs": [{"f": "710939459-1797246932816.jpeg", "w": 221, "h": 286, "masks": [{"x": 0, "y": 6, "w": 84, "h": 274}]}], "subs": [{"t": "Identify these crystals, their shapes, color, and clinical associations?", "a": "• Identify: Uric acid crystals (tap yellow tape for shapes: barrel, rosette, six-sided, diamond).\n• Appearance: Pure crystals are colorless, but urinary sediment makes them yellow to brown rhombic/hexagonal plates, needles, or rosettes.\n• Found in: Gout, kidney stones, chronic nephritis."}]}, {"imgs": [{"f": "413744187-1797246932813.jpeg", "w": 381, "h": 221, "masks": [{"x": 107, "y": 177, "w": 91, "h": 35}, {"x": 229, "y": 106, "w": 53, "h": 22}]}], "subs": [{"t": "Identify the cells shown (normal count & appearance of RBCs)?", "a": "• Cells: Urinary RBCs and WBCs.\n• Normal RBCs: Up to 5/HPF.\n• Appearance: Smooth biconcave disc or deformed ring-shaped.\n• Hematuria: Increased RBCs in urine above normal level."}]}, {"imgs": [{"f": "185010162-1797246932828.jpeg", "w": 158, "h": 148, "masks": []}], "subs": [{"t": "Classify proteinuria and list causes of pathological proteinuria?", "a": "• Physiological: (1) Transient (functional) — temporary ↑ intraglomerular pressure (exertion); (2) Intermittent (orthostatic) — postural, young adults, <1 g/day.\n• Pathological: HTN, MI, post-streptococcal GN, nephrotic syndrome (>3.5 g/day), pyelonephritis, inflammation/infection, hemorrhage."}, {"t": "Define ketonuria, its screening indications in DM, causes, and causes of glucosuria?", "a": "• Ketonuria: Ketone bodies in urine. Indications in DM: blood glucose ≥300 mg/dL, switching insulin→oral drugs, regularly on oral drugs. Causes: DM, starvation/fasting, high-fat diet, prolonged vomiting/diarrhea, low-carb diet.\n• Glucosuria causes: DM, gestational diabetes, hyperglycemia, renal glucosuria."}]}, {"imgs": [{"f": "808004862-1797246932929.jpeg", "w": 1036, "h": 171, "masks": []}], "subs": [{"t": "Identify this microscopic finding and state its appearance & interpretation?", "a": "• Identify: Mucus fibers (fibrillar and delicate).\n• Interpretation: Mostly benign, but irritating factors like UTI can stimulate mucus secretion."}]}, {"imgs": [{"f": "943530055-1797246932922.jpeg", "w": 339, "h": 112, "masks": [{"x": 68, "y": 13, "w": 264, "h": 92}]}], "subs": [{"t": "Define Polyuria, Oliguria, and Anuria with cutoff volumes?", "a": "• Polyuria: ≥ 2.5 L / 24h in adults (Physiological: pregnancy, high-protein diet, cold climate, polydipsia; Pathological: DM, DI, hypercalcemia, hyperparathyroidism, thiazides, GN, cystitis, Cushing's, hyperthyroidism, hypoaldosteronism).\n• Oliguria: < 400 ml/day (hot climate, cardiac insufficiency, low fluids, renal ischemia, sweating, BPH, dehydration, tumor).\n• Anuria: Non-passage of urine / < 50 ml/day (bilateral complete obstruction [BPH, stones], ARF, ESRD)."}]}, {"imgs": [{"f": "195145629-1797246932921.jpeg", "w": 203, "h": 328, "masks": [{"x": 4, "y": 0, "w": 191, "h": 36}]}], "subs": [{"t": "Define urolithiasis, state incidence, most common type, sites, risk factors & 5 steps of formation?", "a": "• Definition: Hard solid mass from crystallization of urinary substances (1–15% incidence; Calcium stones = 70–80% most common).\n• Sites: Kidney, pelvis, ureter, bladder, urethra. Risk factors: Genetics, obesity, diet, medications, low fluids.\n• 5 steps: (1) Dehydration/High salt → (2) Supersaturation → (3) Crystalline nucleation → (4) Aggregation & growth → (5) Obstructive kidney stone."}, {"t": "Compare the 5 types of urinary stones (composition, urine pH, key associations/diet)?", "a": "• 1. Calcium oxalate: Hypercalciuria/hyperoxaluria; avoid high-oxalate foods (spinach, cabbage, tomatoes, beets, nuts, cocoa).\n• 2. Calcium phosphate: Forms in alkaline urine; avoid high-calcium foods (milk/dairy).\n• 3. Uric acid (8–10%): High uric acid, low urine volume, acidic urine.\n• 4. Struvite (Triple stone): Magnesium ammonium phosphate; \"infection stones\" (urease-producing bacteria → alkaline urine); forms large staghorn stones (renal pelvis + ≥2 calyces).\n• 5. Cystine: Rare genetic cystinuria (defective GI & renal cysteine absorption; recurring lifelong)."}]}, {"imgs": [{"f": "109319457-1797246932920.jpeg", "w": 395, "h": 207, "masks": [{"x": 0, "y": 0, "w": 198, "h": 29}, {"x": 126, "y": 174, "w": 131, "h": 31}]}], "subs": [{"t": "Define sterile pyuria and list its 7 causes?", "a": "• Definition: Elevated WBCs (>5/HPF) in urine with sterile culture.\n• Causes: (1) Interstitial nephritis (analgesic/antibiotic — 71–92% of cases); (2) Recently/inadequately treated UTI; (3) Renal TB; (4) Nonbacterial GN; (5) Stones; (6) Neoplasm; (7) SLE."}, {"t": "What does WBCs >30/HPF indicate?", "a": "Inflammatory process caused by UTI: (1) Acute pyelonephritis, (2) Cystitis, (3) Urethritis."}]}, {"imgs": [{"f": "626136204-1797246932936.jpeg", "w": 342, "h": 342, "masks": [{"x": 7, "y": 0, "w": 328, "h": 79}, {"x": 7, "y": 150, "w": 328, "h": 100}, {"x": 7, "y": 308, "w": 328, "h": 31}]}], "subs": [{"t": "Define isotonic, hypotonic, and hypertonic solutions and their effect on RBCs?", "a": "• Hypotonic (<0.9% NaCl, e.g. 0.45% NaCl): Water enters cells → cell swelling → possible hemolysis.\n• Isotonic (Normal saline = 0.9% NaCl): No net water movement → cell maintains normal volume.\n• Hypertonic (>0.9% NaCl, e.g. 3% NaCl): Water leaves cells → cell shrinkage / crenation."}, {"t": "How do you prepare 1 L of normal saline (0.9% NaCl)?", "a": "Weigh 9 g NaCl → dissolve in distilled water → transfer to 1-L volumetric container → make up volume to 1 L → mix thoroughly."}]}]}, {"key": "Pathology", "ar": "باثولوجي", "group": "subj", "qs": [{"imgs": [{"f": "321768422-1797247230205.jpeg", "w": 912, "h": 1008, "masks": []}], "subs": [{"t": "Identify / Diagnosis?", "a": "Hypoplastic kidney"}, {"t": "What do the arrows indicate?", "a": "• Blue arrow: Normal kidney\n• Red arrow: Small undersized kidney (left kidney)"}]}, {"imgs": [{"f": "390757220-1797247230225.jpeg", "w": 778, "h": 1008, "masks": []}], "subs": [{"t": "Identify / Diagnosis?", "a": "Calcium oxalate stone (Oxalic acid stone)"}, {"t": "Describe the surface and color (with cause)?", "a": "• Surface: Spiny\n• Color: Brown — due to acid hematin (spiny surface → mucosal injury → hemorrhage [heme + globin] → heme + oxalic acid = acid hematin)."}, {"t": "What are the complications?", "a": "• Migration\n• Infection\n• Metaplasia\n• Obstruction"}]}, {"imgs": [{"f": "491434810-1797247230230.jpeg", "w": 743, "h": 1008, "masks": []}], "subs": [{"t": "Identify / Diagnosis?", "a": "Renal agenesis"}, {"t": "What do the arrows indicate?", "a": "• Black arrow: Presence of one kidney\n• Red arrow: Absent other kidney (absent kidney formation)"}]}, {"imgs": [{"f": "818333802-1797247230203.jpeg", "w": 859, "h": 1008, "masks": [{"x": 139, "y": 469, "w": 169, "h": 28}]}], "subs": [{"t": "Identify / Diagnosis?", "a": "Double ureter"}, {"t": "Describe the specimen and state its complication?", "a": "• Description: Left kidney with two ureters (arrows).\n• Complication: Urinary incontinence."}]}, {"imgs": [{"f": "460529014-1797247230263.jpeg", "w": 798, "h": 1008, "masks": []}], "subs": [{"t": "Identify / Diagnosis?", "a": "Oncocytoma"}, {"t": "Describe the mass (shape, size, and cut section indicated by the arrow)?", "a": "• Shape: Well-circumscribed (benign)\n• Size: Large (up to 12 cm)\n• Cut section (arrow): Central stellate scar (grayish-white)"}]}, {"imgs": [{"f": "4600521-1797247230256.jpeg", "w": 984, "h": 924, "masks": []}], "subs": [{"t": "Identify / Diagnosis?", "a": "Renal cell carcinoma (Clear cell type)"}, {"t": "Describe the microscopic features (including both arrows)?", "a": "• Pattern / Arrangement: Nests of malignant cells\n• Black arrow: Large cells with clear cytoplasm\n• Red arrow: Surrounded by delicate fibrovascular septa (supporting stroma)"}]}, {"imgs": [{"f": "661667953-1797247230254.jpeg", "w": 952, "h": 1008, "masks": []}], "subs": [{"t": "Identify / Diagnosis?", "a": "Renal cell carcinoma (Clear cell type / Hypernephroma)"}, {"t": "Describe the gross specimen (including both arrow colors)?", "a": "• Black arrow: Infiltrating, hemorrhagic, necrotic, friable mass\n• Site: Upper pole · Size: Large (up to 30 cm) · Shape: Circumscribed\n• Cut section: Hemorrhage + necrosis\n• Color: Yellowish (due to high lipid/fat and glycogen)\n• Blue arrows: Crescentic kidney"}]}, {"imgs": [{"f": "609178950-1797247230253.jpeg", "w": 984, "h": 975, "masks": []}], "subs": [{"t": "Identify / Diagnosis?", "a": "Double ureter"}, {"t": "Describe the specimen?", "a": "Left kidney with two ureters (arrows)."}]}, {"imgs": [{"f": "487595307-1797247230253.jpeg", "w": 962, "h": 1008, "masks": []}], "subs": [{"t": "Identify / Diagnosis?", "a": "Supernumerary kidney"}, {"t": "Describe the specimen?", "a": "Presence of three kidneys (more than two kidneys)."}]}, {"imgs": [{"f": "968908767-1797247230252.jpeg", "w": 752, "h": 1008, "masks": []}], "subs": [{"t": "Identify / Diagnosis?", "a": "Ectopic kidney"}, {"t": "What do the arrows indicate?", "a": "• Red arrow: One kidney in its normal site\n• Blue arrow: Other kidney in an abnormal site (pelvis)"}]}, {"imgs": [{"f": "377034004-1797247230260.jpeg", "w": 984, "h": 780, "masks": []}], "subs": [{"t": "Identify / Diagnosis?", "a": "Oncocytoma"}, {"t": "What do the arrows indicate?", "a": "• Red arrow: Normal kidney (glomeruli & tubules)\n• Black arrow: Oncocytoma (oncocytes)\n• Blue arrow: Oncocyte"}]}, {"imgs": [{"f": "372124480-1797247230261.jpeg", "w": 968, "h": 1008, "masks": [{"x": 0, "y": 0, "w": 968, "h": 82}]}], "subs": [{"t": "Identify / Diagnosis?", "a": "Wilms tumor (Nephroblastoma)"}, {"t": "What do the arrows indicate?", "a": "• Black arrow: Blastemal cells (small round blue cells)\n• Red arrow: Abortive tubule\n• Blue arrow: Fat cell"}]}, {"imgs": [{"f": "96640195-1797247230256.jpeg", "w": 778, "h": 1008, "masks": []}], "subs": [{"t": "Identify / Diagnosis?", "a": "Stag horn stone"}, {"t": "Describe the surface, color, and shape (with cause)?", "a": "• Surface: Smooth\n• Color: Variable\n• Shape: Stag horn shape — formed in and takes the shape of the renal pelvis and calyces."}, {"t": "What are the complications?", "a": "• Migration\n• Infection\n• Metaplasia\n• Obstruction"}]}, {"imgs": [{"f": "743197867-1797247230259.jpeg", "w": 984, "h": 690, "masks": []}], "subs": [{"t": "Identify / Diagnosis?", "a": "Angiomyolipoma"}, {"t": "What do the arrows indicate?", "a": "• Red arrow: Blood vessels (Angio)\n• Black arrow: Smooth muscles (Myo)\n• Blue arrow: Fat cells (Lipo)"}]}, {"imgs": [{"f": "123406180-1797247230257.jpeg", "w": 820, "h": 1008, "masks": []}], "subs": [{"t": "Identify / Diagnosis?", "a": "Wilms tumor (Nephroblastoma)"}, {"t": "Describe the gross specimen?", "a": "• Mass: Infiltrating, hemorrhagic, necrotic, friable mass\n• Site: Bilateral in 6% of cases\n• Size: Large\n• Shape: Lobules (Encephaloid)\n• Cut section: Hemorrhage + necrosis"}]}]}, {"key": "Parasitology", "ar": "باراسيتولوجي", "group": "subj", "qs": [{"imgs": [{"f": "212887166-1797247564759.jpeg", "w": 363, "h": 224, "masks": []}], "subs": [{"t": "Identify?", "a": "Schistosoma haematobium egg (oval with terminal spine)"}]}, {"imgs": [{"f": "130713896-1797247564848.jpeg", "w": 472, "h": 388, "masks": []}], "subs": [{"t": "Identify?", "a": "Male Schistosoma haematobium (flattened body; circle highlights testes)"}]}, {"imgs": [{"f": "448884754-1797247564855.jpeg", "w": 638, "h": 249, "masks": []}], "subs": [{"t": "Identify?", "a": "Female Schistosoma haematobium (longer, thinner, cylindrical)"}]}, {"imgs": [{"f": "975644306-1797247564853.jpeg", "w": 638, "h": 298, "masks": []}], "subs": [{"t": "Identify?", "a": "Male Schistosoma haematobium (3–5 globular testes arranged in a single row)"}]}, {"imgs": [{"f": "530017385-1797247564864.jpeg", "w": 290, "h": 363, "masks": []}], "subs": [{"t": "Identify the parasite and the characteristic anterior structure shown?", "a": "Enterobius vermicularis Adult (Pinworm / Oxyuris) — Double-bulb esophagus"}]}, {"imgs": [{"f": "86047918-1797247564868.jpeg", "w": 412, "h": 656, "masks": [{"x": 256, "y": 26, "w": 92, "h": 30}, {"x": 288, "y": 152, "w": 62, "h": 48}, {"x": 226, "y": 386, "w": 108, "h": 48}, {"x": 285, "y": 196, "w": 80, "h": 24}, {"x": 248, "y": 430, "w": 84, "h": 20}]}], "subs": [{"t": "Identify?", "a": "Adult male carrying the female (Schistosoma)"}, {"t": "Describe the morphology of Male & Female?", "a": "• Female: Cylindrical\n• Male: Flattened (gynaecophoric canal carries the female)\n• Suckers: Oral & ventral\n• Digestive system: Intestinal caeca"}]}, {"imgs": [{"f": "866639508-1797247564856.jpeg", "w": 981, "h": 552, "masks": [{"x": 310, "y": 12, "w": 92, "h": 34}, {"x": 650, "y": 12, "w": 120, "h": 34}, {"x": 322, "y": 188, "w": 240, "h": 120}, {"x": 484, "y": 392, "w": 132, "h": 98}]}], "subs": [{"t": "Identify?", "a": "Schistosoma haematobium Adult (Male & Female)"}, {"t": "How do you differentiate Male vs Female S. haematobium (and vs S. mansoni)?", "a": "• Male: 3–5 globular testes arranged in a single row behind the ventral sucker.\n• Female: Ovary in the posterior half (Post. ½) (vs S. mansoni: anterior half).\n• Both have oral & ventral suckers and intestinal caeca."}]}, {"imgs": [{"f": "73752384-1797247564855.jpeg", "w": 822, "h": 214, "masks": [{"x": 334, "y": 8, "w": 48, "h": 36}, {"x": 344, "y": 114, "w": 52, "h": 38}]}], "subs": [{"t": "Identify?", "a": "Enterobius vermicularis Adult (Pinworm / Oxyuris)"}, {"t": "Compare Female vs Male <em>Enterobius vermicularis</em>?", "a": "• Both have a double-bulb esophagus (pin-like shape).\n• Female: Longer; straight posterior end.\n• Male: Shorter; coiled posterior end."}]}, {"imgs": [{"f": "901780366-1797247564868.jpeg", "w": 553, "h": 447, "masks": []}], "subs": [{"t": "Identify (and write the full comment)?", "a": "Eggs of Enterobius vermicularis — Plano-convex (D-shaped), thick colourless shell, containing larva."}]}, {"imgs": [{"f": "179205842-1797247564889.jpeg", "w": 475, "h": 477, "masks": []}], "subs": [{"t": "Identify?", "a": "Enterobius vermicularis Egg"}, {"t": "Write the complete comment (egg characters)?", "a": "• Shape: Plano-convex (D-shaped)\n• Shell: Thick\n• Color: Colourless\n• Content: Larva"}]}, {"imgs": [{"f": "840963784-1797247564868.jpeg", "w": 732, "h": 467, "masks": [{"x": 340, "y": 0, "w": 48, "h": 36}]}], "subs": [{"t": "Identify (and what does the arrow indicate)?", "a": "Female S. haematobium — arrow points to the ovary in the posterior half."}]}, {"imgs": [{"f": "29314969-1797247564896.jpeg", "w": 332, "h": 562, "masks": []}], "subs": [{"t": "Identify?", "a": "Schistosoma haematobium egg (oval with terminal spine)"}]}, {"imgs": [{"f": "103633349-1797247564867.jpeg", "w": 731, "h": 467, "masks": []}], "subs": [{"t": "Identify?", "a": "Female S. haematobium (cylindrical; thick dark region at union of intestinal caeca / ovary)."}]}, {"imgs": [{"f": "885749921-1797247564894.jpeg", "w": 732, "h": 482, "masks": []}], "subs": [{"t": "Identify?", "a": "Copula in Schistosoma (adult male carrying female inside gynaecophoric canal; do NOT specify species)"}]}, {"imgs": [{"f": "645794104-1797247564895.jpeg", "w": 914, "h": 363, "masks": []}], "subs": [{"t": "Identify (and write the full comment)?", "a": "Eggs of Enterobius vermicularis — Plano-convex (D-shaped), thick colourless shell, containing larva."}]}, {"imgs": [{"f": "123317126-1797247564892.jpeg", "w": 391, "h": 592, "masks": []}], "subs": [{"t": "Identify?", "a": "Schistosoma haematobium Egg"}, {"t": "Describe the egg characters?", "a": "• Size: 150 × 50 μ\n• Shape: Oval\n• Spine: Terminal spine\n• Color: Colourless\n• Content: Ciliated miracidium (cilia help swimming in water after hatching)"}]}, {"imgs": [{"f": "340635387-1797247564890.jpeg", "w": 731, "h": 413, "masks": []}], "subs": [{"t": "Identify?", "a": "Schistosoma haematobium egg (oval with terminal spine & ciliated miracidium)"}]}, {"imgs": [{"f": "162734842-1797247564864.jpeg", "w": 712, "h": 487, "masks": [{"x": 6, "y": 22, "w": 168, "h": 34}, {"x": 540, "y": 26, "w": 146, "h": 34}, {"x": 402, "y": 200, "w": 178, "h": 38}, {"x": 420, "y": 262, "w": 166, "h": 38}, {"x": 0, "y": 350, "w": 236, "h": 42}]}], "subs": [{"t": "Identify?", "a": "Copula in Schistosoma (do NOT specify haematobium or mansoni)"}]}]}, {"key": "Microbiology", "ar": "ميكروبيولوجي", "group": "subj", "qs": [{"imgs": [{"f": "411677175-1797247743546.jpeg", "w": 203, "h": 191, "masks": []}], "subs": [{"t": "Identify?", "a": "E. coli / Klebsiella on MacConkey agar"}, {"t": "Describe the colonies and routine culture media (Step C)?", "a": "Lactose fermenter: rose-pink colonies.\nRoutine urine culture media: Blood agar, CLED agar, MacConkey's agar."}]}, {"imgs": [{"f": "569934459-1797247743548.jpeg", "w": 267, "h": 191, "masks": []}], "subs": [{"t": "Identify?", "a": "Coagulase test"}, {"t": "Differentiate S. saprophyticus vs S. aureus?", "a": "• S. saprophyticus: -ve (no clot)\n• S. aureus: +ve (clot)"}]}, {"imgs": [{"f": "831162650-1797247743551.jpeg", "w": 288, "h": 191, "masks": []}], "subs": [{"t": "Identify?", "a": "Proteus / Pseudomonas on MacConkey agar"}, {"t": "Describe the colonies?", "a": "Non-lactose fermenter: pale colourless colonies."}]}, {"imgs": [{"f": "34923383-1797247743552.jpeg", "w": 196, "h": 191, "masks": []}], "subs": [{"t": "Identify?", "a": "Pseudomonas on nutrient agar"}, {"t": "Name its characteristic pigments?", "a": "• Blue pigment (pyocyanin)\n• Green pigment (pyoverdin)"}]}, {"imgs": [{"f": "610784507-1797247743553.jpeg", "w": 203, "h": 191, "masks": []}], "subs": [{"t": "Identify?", "a": "Sterile screw-cap container (wide-mouth, sterile container — prevents contamination during transport)"}, {"t": "When is bacteriologic urine exam done and how is a clean-catch midstream sample collected?", "a": "• Indications: (1) Signs/symptoms of UTI; (2) Suspected systemic infection or FUO; (3) Early pregnancy screening (1st trimester — asymptomatic bacteriuria).\n• Collection (Step A): Stop antibiotics 2 days before · sterile wide-mouth screw-cap container · cleanse skin with soap & water · discard first stream · collect midstream (infants: suprapubic puncture)."}, {"t": "State the handling, transport, and microscopic exam (Step B) rules?", "a": "• Handling: Examine & culture within 1 hour; if delayed refrigerate at 4°C (not longer than overnight); if cannot refrigerate use boric acid tubes.\n• Microscopic exam: Fresh uncentrifuged wet drop · Gram-stained smear of uncentrifuged urine · Z.N. stain on centrifuged urine (for TB)."}]}, {"imgs": [{"f": "197301113-1797247743652.jpeg", "w": 251, "h": 191, "masks": [{"x": 0, "y": 0, "w": 251, "h": 76}]}], "subs": [{"t": "Identify?", "a": "Proteus: biochemical tests"}, {"t": "Describe the biochemical reactions and clinical effect?", "a": "• Ferments glucose; Urease +ve\n• Raises urine pH → struvite stones"}]}, {"imgs": [{"f": "776250665-1797247743654.jpeg", "w": 458, "h": 212, "masks": []}], "subs": [{"t": "Identify?", "a": "Klebsiella: biochemical tests"}, {"t": "Describe the biochemical reactions?", "a": "• Ferments all sugars (acid + gas)\n• Indole -ve, MR -ve, Citrate +ve (blue citrate)"}]}, {"imgs": [{"f": "109793240-1797247743655.jpeg", "w": 264, "h": 221, "masks": []}], "subs": [{"t": "Identify?", "a": "Antibiotic sensitivity test (Disc diffusion method)"}, {"t": "How is it interpreted?", "a": "Zone of inhibition = susceptibility."}]}, {"imgs": [{"f": "791174334-1797247743655.jpeg", "w": 461, "h": 187, "masks": []}], "subs": [{"t": "Identify?", "a": "Urine dipstick (in use + colour chart)"}, {"t": "What is its use and positive UTI indicators?", "a": "Rapid screening test — Leukocyte esterase & nitrite +ve = UTI."}, {"t": "Define sterile pyuria and list its 5 causes?", "a": "Sterile pyuria: Pus cells in urine with NO growth on ordinary media.\nCauses: (1) Renal tuberculosis; (2) Prior antibiotic therapy; (3) Anaerobes, Chlamydia, Ureaplasma, Mycoplasma, viruses; (4) Prostatitis; (5) Calculi or tumours."}]}, {"imgs": [{"f": "628650789-1797247743685.jpeg", "w": 217, "h": 191, "masks": []}], "subs": [{"t": "Identify?", "a": "Gram -ve bacilli (Gram stain)"}, {"t": "Comment?", "a": "Not distinguished by microscopy alone."}]}, {"imgs": [{"f": "66765082-1797247743684.jpeg", "w": 457, "h": 173, "masks": []}], "subs": [{"t": "Identify?", "a": "E. coli: biochemical tests"}, {"t": "Describe the biochemical reactions?", "a": "• Ferments all sugars (acid + gas)\n• Indole +ve, MR +ve, Citrate -ve"}]}, {"imgs": [{"f": "917022952-1797247743687.jpeg", "w": 431, "h": 191, "masks": [{"x": 9, "y": 23, "w": 185, "h": 50}]}], "subs": [{"t": "Identify?", "a": "Pseudomonas: oxidase test"}, {"t": "Comment on the result?", "a": "Oxidase +ve (key differentiator)."}]}, {"imgs": [{"f": "432839376-1797247743690.jpeg", "w": 283, "h": 191, "masks": []}], "subs": [{"t": "Identify?", "a": "Lowenstein-Jensen medium"}, {"t": "What grows on it and how fast?", "a": "Culture of M. tuberculosis — slow growth: 2–6 weeks."}]}, {"imgs": [{"f": "69818993-1797247743690.jpeg", "w": 461, "h": 196, "masks": []}], "subs": [{"t": "Identify?", "a": "Catalase test"}, {"t": "Interpret the result and differentiate Staph vs Strept?", "a": "• Right: +ve (bubbles with H₂O₂)\n• Staph +ve, Strept -ve"}]}, {"imgs": [{"f": "75899764-1797247743691.jpeg", "w": 322, "h": 191, "masks": []}], "subs": [{"t": "Identify?", "a": "Ziehl-Neelsen stain (M. tuberculosis)"}, {"t": "Describe the organism and specimen for renal TB?", "a": "• M. tuberculosis: red acid-fast bacilli\n• Renal TB: centrifuged urine"}]}, {"imgs": [{"f": "748636152-1797247743687.jpeg", "w": 242, "h": 221, "masks": []}], "subs": [{"t": "Identify?", "a": "Proteus on nutrient agar"}, {"t": "Describe the characteristic growth?", "a": "Swarming growth (concentric waves)."}]}, {"imgs": [{"f": "268433439-1797247743688.jpeg", "w": 458, "h": 176, "masks": []}], "subs": [{"t": "Identify?", "a": "S. saprophyticus (Gram stain)"}, {"t": "Describe the microscopic morphology?", "a": "Gram +ve cocci in clusters."}]}, {"imgs": [{"f": "949547056-1797247743743.jpeg", "w": 326, "h": 202, "masks": []}], "subs": [{"t": "Identify?", "a": "Germ tube test for C. albicans"}, {"t": "Describe the procedure and positive result?", "a": "• Colony in serum at 37°C → filaments after 2–4 hrs.\n• Positive: pseudohyphae project from the yeast cells (drumstick appearance)."}]}, {"imgs": [{"f": "50521072-1797247743742.jpeg", "w": 251, "h": 223, "masks": []}], "subs": [{"t": "Identify?", "a": "PCR: molecular diagnosis"}, {"t": "What does it detect and show?", "a": "Detection of viral nucleic acid — ethidium bromide-stained agarose gel electrophoresis for PCR products."}]}, {"imgs": [{"f": "40675467-1797247743746.jpeg", "w": 334, "h": 202, "masks": []}], "subs": [{"t": "Identify?", "a": "Direct immunofluorescence — Diagnosis of Leptospira interrogans"}, {"t": "What serologic tests are used in Diagnosis II (from 2nd week)?", "a": "• ELISA: IgM or rising titre of IgG.\n• Agglutination test using killed organism: a rising titre is the most convincing evidence."}]}, {"imgs": [{"f": "61402102-1797247743747.jpeg", "w": 310, "h": 202, "masks": []}], "subs": [{"t": "Identify?", "a": "Normal cell line"}, {"t": "Describe the slide?", "a": "Fixed cell culture slide showing normal cell culture — spindle-shaped cells."}]}, {"imgs": [{"f": "564707249-1797247743748.jpeg", "w": 374, "h": 202, "masks": []}], "subs": [{"t": "Identify?", "a": "Dark-ground microscopy — Leptospira interrogans"}, {"t": "Which specimens and direct tests are used in Diagnosis I?", "a": "• Specimens: blood or CSF (1st week); urine (from 2nd week).\n• Direct tests: dark-ground, silver stain, or direct fluorescent antibody; PCR for Leptospira DNA; culture in serum-containing medium at 30°C (1–2 weeks)."}]}, {"imgs": [{"f": "972130146-1797247743754.jpeg", "w": 483, "h": 171, "masks": []}], "subs": [{"t": "Identify?", "a": "Tissue culture flasks"}, {"t": "What are they used for and list the 3 systems for viral cultivation?", "a": "• Use: Cultivation of viruses in living cells (monolayer forms on the flat side of the flask).\n• 3 systems for viral cultivation: (1) Tissue culture, (2) Embryonated eggs, (3) Laboratory animals."}, {"t": "List the 4 steps of tissue culture preparation (and 5 methods of virus diagnosis)?", "a": "• Tissue culture: (1) Trypsinize animal/human tissue; (2) Grow cells in media with amino acids, vitamins, calf serum & antibiotics; (3) Monolayer forms on flat side within a few days; (4) Inoculate viruses on monolayer.\n• Virus diagnosis: Virus isolation, ELISA (viral antigen), PCR, Electron microscopy, Cytopathic effect (CPE)."}]}, {"imgs": [{"f": "673310890-1797247743750.jpeg", "w": 331, "h": 202, "masks": []}], "subs": [{"t": "Identify?", "a": "Culture of C. albicans (on Sabouraud's dextrose agar)"}, {"t": "Describe the colonies?", "a": "Large cream colonies with yeasty odour (2–3 days at 25–37°C)."}]}, {"imgs": [{"f": "442962051-1797247743753.jpeg", "w": 330, "h": 223, "masks": []}], "subs": [{"t": "Identify?", "a": "ELISA test"}, {"t": "What is its diagnostic use?", "a": "Detection of viral antigen (or antibodies) by ELISA."}]}, {"imgs": [{"f": "252110138-1797247743750.jpeg", "w": 233, "h": 202, "masks": []}], "subs": [{"t": "Identify?", "a": "CPE: adenovirus"}, {"t": "Describe the cytopathic effect?", "a": "Fixed cell culture slide showing CPE — clumping or grape-like clusters of large round cells."}]}, {"imgs": [{"f": "490196546-1797247743754.jpeg", "w": 483, "h": 171, "masks": []}], "subs": [{"t": "Identify?", "a": "Silver-stained film — Leptospira interrogans"}, {"t": "Describe the organism, transmission, and clinical symptoms of Leptospirosis (Weil's disease)?", "a": "• Morphology: Long, thin, finely coiled spirochete.\n• Transmission: Contact with water/materials contaminated with animal excreta (rats, dogs, field mice; sewage/rice/sugar-cane workers, miners, fishermen).\n• Symptoms: IP 1–2 weeks; fever → jaundice, haemorrhages & renal failure; severe cases: meningitis. In blood during fever, excreted in urine from 2nd week."}]}, {"imgs": [{"f": "929529984-1797247743753.jpeg", "w": 283, "h": 223, "masks": []}], "subs": [{"t": "Identify?", "a": "Candida: Gram-stained film"}, {"t": "Describe the microscopic features and lab diagnosis of Candida?", "a": "• Gram film: strongly Gram +ve, large oval budding yeast cells with pseudohyphae.\n• Culture: Sabouraud's dextrose agar + chloramphenicol (large cream colonies, yeasty odour, 2–3 days, 25–37°C).\n• Identification: morphology + fermentation of glucose & maltose (acid + gas).\n• Chlamydospores: subculture on corn meal agar (true mycelia + round terminal chlamydospores)."}]}, {"imgs": [{"f": "142611698-1797247743755.jpeg", "w": 297, "h": 223, "masks": []}], "subs": [{"t": "Identify?", "a": "CPE: herpes virus"}, {"t": "Describe the cytopathic effect?", "a": "Fixed cell culture slide showing CPE — enlarged, ballooned cells and multinucleated giant cells."}]}, {"imgs": [{"f": "513271290-1797247743758.jpeg", "w": 220, "h": 202, "masks": []}], "subs": [{"t": "Identify?", "a": "Electron microscope"}, {"t": "What is its advantage?", "a": "Can visualize the virus morphology in 3D."}]}]}, {"key": "Pharmacology", "ar": "فارما — Antiparasitic", "group": "subj", "qs": [{"stem": "A 7-year-old child is brought by his mother because of intense perianal itching, especially at night. The child cannot sleep well.\nThe mother reports seeing small white thread-like worms around the anus at night. Scotch tape test is positive.", "subs": [{"t": "1. What is the drug of choice?", "a": "Mebendazole OR Albendazole (single dose, repeated after 2 weeks)."}, {"t": "2. Why is the dose repeated after 2 weeks?", "a": "Because the drugs do not kill eggs, so the second dose is needed to kill newly hatched worms and prevent reinfection."}, {"t": "3. What additional management is required for the family?", "a": "Treat all household members. Plus strict hygiene: wash hands, trim nails, wash bedding in hot water."}]}, {"stem": "A 45-year-old man with a history of steroid use develops chronic diarrhea, epigastric pain, and weight loss.\nStool examination reveals rhabditiform larvae of Strongyloides stercoralis.", "subs": [{"t": "1. What is the drug of choice?", "a": "Ivermectin (most effective). Alternative: Albendazole."}, {"t": "2. Why is ivermectin preferred over albendazole?", "a": "Ivermectin is more effective because it paralyzes the parasite by increasing GABA-mediated neurotransmission, leading to rapid clearance of larvae."}, {"t": "3. What complication can occur in immunosuppressed patients?", "a": "Hyperinfection syndrome, which may cause: severe diarrhea, respiratory failure (lung larvae), sepsis. This makes early treatment essential."}]}, {"stem": "A 10-year-old boy presents with: recurrent abdominal pain, diarrhea, poor appetite, visible worms in stool.\nStool examination shows: Giardia lamblia cysts, Ascaris lumbricoides eggs.\nThe physician mistakenly prescribes Metronidazole + Mebendazole together.\nAfter 5 days the child develops: high fever, widespread erythematous rash, skin peeling, oral and eye ulcers, severe skin tenderness.", "subs": [{"t": "1. What was the major mistake in the treatment plan?", "a": "Giving metronidazole and mebendazole together. Explanation: both drugs significantly increase the risk of Stevens-Johnson syndrome (SJS) when combined, because metronidazole inhibits hepatic metabolism of mebendazole → raises its serum level → triggers severe hypersensitivity."}, {"t": "2. What is the correct protocol for mixed Giardia + Ascaris infection?", "a": "Do NOT give both drugs together. Treat them sequentially, not simultaneously. Correct approach: week 1 treat Giardia → metronidazole; after 1-2 weeks treat Ascaris → mebendazole. Explanation: spacing the treatments prevents the dangerous interaction that can cause SJS."}]}, {"stem": "A 14-year-old boy presents with painless terminal hematuria for 3 months. He lives in a rural area and frequently swims in canals.\nUrine sample shows terminal-spined ova under the microscope.", "subs": [{"t": "1. What is the drug of choice for this patient?", "a": "Praziquantel (single-day therapy)."}, {"t": "2. What is the mechanism of action of praziquantel?", "a": "Causes increased calcium permeability in the parasite → spastic paralysis → death of the schistosome."}, {"t": "3. When is the best time to give praziquantel?", "a": "When the worms are mature, usually 6-8 weeks after exposure, because immature schistosomes are less sensitive to the drug."}, {"t": "4. What precaution should be taken before administering praziquantel?", "a": "Avoid giving corticosteroids concurrently, because steroids reduce the immune response needed for optimal praziquantel activity."}]}, {"stem": "A 56-year-old man from South America is found to be parasitized by both schistosomes and Taenia solium - the pork tapeworm.", "subs": [{"t": "1. Which of anthelmintic drugs would be effective for both infestations?", "a": "Praziquantel - it is the 1st choice in all Schistosoma species and it covers cestodes as well (single 5-10 mg/kg)."}, {"t": "2. Describe Mechanism of action of previously selected drug is?", "a": "Increases membrane permeability to Ca²⁺ → marked contraction → spastic paralysis; vacuolization → parasite death."}, {"t": "3. What are adverse effects of this drug?", "a": "Headache, dizziness; abdominal pain; arthralgia, rash, pruritus.\nNot in pregnancy / lactation, or children under 4 y."}]}, {"stem": "A 6-year-old child presents with foul-smelling, greasy diarrhea, abdominal cramping, and weight loss for 2 weeks. No fever.\nStool examination shows trophozoites with pear-shaped flagellated protozoa.", "subs": [{"t": "1. What is the most appropriate treatment?", "a": "Metronidazole (first-line) for 5-7 days."}, {"t": "2. What is the mechanism of action of this drug?", "a": "Metronidazole enters the parasite and forms toxic free radicals → DNA damage → parasite death."}, {"t": "3. What advice should be given during treatment?", "a": "Avoid alcohol (causes disulfiram-like reaction). Also advise hygiene and safe drinking water to prevent reinfection."}]}, {"stem": "A 28-year-old woman presents with frothy yellow-green vaginal discharge, itching, dysuria, and a fishy smell.\nOn pelvic exam, the cervix shows punctate hemorrhages (“strawberry cervix”). Wet mount microscopy shows motile flagellated protozoa.", "subs": [{"t": "1. What is the drug of choice for this patient?", "a": "Metronidazole 2 g single oral dose (alternative: 500 mg twice daily for 7 days)."}, {"t": "2. What advice must be given during treatment?", "a": "Avoid alcohol → due to disulfiram-like reaction."}, {"t": "3. Should her sexual partner be treated? Why?", "a": "Yes, treat the partner (even if asymptomatic) → prevents reinfection and stops community spread."}]}]}, {"key": "Renal 2026 Cards", "ar": "كروت Renal Practical 2026", "group": "exam", "qs": [{"subs": [{"t": "1- Identify the structure pointed by red arrow:", "a": "Ureter."}, {"t": "2- Enumerate the parts of this structure:", "a": "Abdominal part, pelvic part, and intramural (intravesical) part."}, {"t": "3- Peritoneal relation of this structure:", "a": "Retroperitoneal (lies behind the peritoneum)."}], "imgs": [{"f": "c-000.jpg", "w": 382, "h": 204, "masks": []}], "marks": "2.5 marks"}, {"subs": [{"t": "1- Identify the structure pointed by red arrow:", "a": "Urinary bladder."}, {"t": "2- Name of pouch pointed by yellow arrow:", "a": "Uterovesical pouch (vesicouterine pouch)."}], "imgs": [{"f": "c-001.jpg", "w": 478, "h": 235, "masks": []}], "marks": "2.5 marks"}, {"subs": [{"t": "1- Calculate reabsorption rate of this substance:", "a": "250 mg/min\n\nSolution:\nExcretion rate = US × V = 50 × 1 = 50 mg/min\nReabsorption rate = Filtered load − Excretion rate = 300 − 50 = 250 mg/min"}], "imgs": [{"f": "c-002.jpg", "w": 505, "h": 301, "masks": []}], "stem": "A substance S has urine concentration about 50 mg/ml, and its filtered load is 300 mg/min.\nUrine flow rate is about 1 ml/min.", "marks": "2 marks"}, {"subs": [{"t": "1- Sample A (Cloudy urine) — mention two causes for this abnormal urine?", "a": "1. Bacteria (UTI)\n2. Leukocytes / pus cells (also crystals, epithelial cells, mucus)."}, {"t": "2- Sample B (Red urine) — mention two causes for this abnormal urine?", "a": "1. Blood / hematuria (RBCs or hemoglobin)\n2. Medications (e.g., rifampin)."}], "imgs": [{"f": "c-003.jpg", "w": 279, "h": 115, "masks": []}], "marks": "2 marks"}, {"subs": [{"t": "1- Identify this picture:", "a": "Urine dipstick test."}, {"t": "2- Mention causes of renal proteinuria:", "a": "Glomerulonephritis (e.g., post-streptococcal GN), nephrotic syndrome (> 3.5 g/day), and pyelonephritis."}], "imgs": [{"f": "c-004.jpg", "w": 212, "h": 156, "masks": []}], "marks": "2 marks"}, {"subs": [{"t": "1- Hematuria is:", "a": "Increased RBCs in urine above normal level (> 5/HPF)."}, {"t": "2- Pyuria is:", "a": "Increased WBCs (pus cells) in urine (> 5/HPF)."}], "stem": "Complete:", "marks": "2 marks"}, {"subs": [{"t": "1- Identify A:", "a": "Pus cells (WBCs)."}, {"t": "2- Identify B:", "a": "RBCs (Red blood cells)."}], "imgs": [{"f": "c-005.jpg", "w": 495, "h": 323, "masks": [], "cap": "A"}, {"f": "c-006.jpg", "w": 321, "h": 93, "masks": [], "cap": "B"}], "marks": "2 marks"}, {"subs": [{"t": "1- Identify A:", "a": "Uric acid crystals."}, {"t": "2- Identify B:", "a": "Calcium oxalate crystals (monohydrate)."}], "imgs": [{"f": "c-007.jpg", "w": 488, "h": 268, "masks": [], "cap": "A"}, {"f": "c-008.jpg", "w": 330, "h": 114, "masks": [], "cap": "B"}], "marks": "2 marks"}, {"subs": [{"t": "1- Identify the following organ:", "a": "Urinary bladder."}, {"t": "2- The lining epithelium is:", "a": "Transitional epithelium (urothelium)."}], "imgs": [{"f": "c-009.jpg", "w": 759, "h": 570, "masks": []}], "marks": "2.5 marks"}, {"subs": [{"t": "1- Identify the following organ:", "a": "Kidney."}, {"t": "2- The stain is: … To show: …", "a": "Gelatin carmine — to show blood vessels."}], "imgs": [{"f": "c-010.jpg", "w": 708, "h": 529, "masks": []}], "marks": "2.5 marks"}, {"subs": [{"t": "1- Red arrow points to:", "a": "Normal kidney."}, {"t": "2- Black arrow points to:", "a": "Oncocytoma."}], "imgs": [{"f": "c-011.jpg", "w": 250, "h": 82, "masks": []}], "marks": "2 marks"}, {"subs": [{"t": "1- What is your Diagnosis?", "a": "Ectopic kidney."}], "imgs": [{"f": "c-012.jpg", "w": 182, "h": 92, "masks": []}], "marks": "2 marks"}, {"subs": [{"t": "1- What is your Diagnosis?", "a": "Renal cell carcinoma (clear cell type)."}, {"t": "2- Describe:", "a": "Nests of malignant large cells with clear cytoplasm, surrounded by delicate fibrovascular septa."}], "imgs": [{"f": "c-013.jpg", "w": 187, "h": 82, "masks": []}], "marks": "2 marks"}], "note": "ملحوظة من ملف الكروت: ناقص فارما وميكرو وبارا (والفسيو من ملف الفسيو)"}, {"key": "CVS 2025", "ar": "امتحان CVS Practical 2025", "group": "exam", "qs": [{"imgs": [{"f": "798690525-1761384177812.jpeg", "w": 300, "h": 296, "masks": []}], "subs": [{"t": "Identify this structure", "a": "Coronary sinus"}, {"t": "Termination of this structure", "a": "Right atrium"}, {"t": "Tributaries", "a": "• Great cardiac vein\n• Middle cardiac vein\n• Small cardiac vein\n• Oblique vein of left atrium\n• Posterior vein of left ventricle"}]}, {"imgs": [{"f": "287519061-1761384219513.jpeg", "w": 378, "h": 280, "masks": []}], "subs": [{"t": "Identify this structure", "a": "Right coronary artery"}, {"t": "Origin of this structure", "a": "Anterior aortic sinus"}, {"t": "3 branches", "a": "• Posterior interventricular\n• Right circumflex\n• Right marginal\n• Vascular twigs\n• Right conus artery\n• Artery of SA node"}]}, {"imgs": [{"f": "696838445-1761384959729.jpeg", "w": 402, "h": 402, "masks": []}], "subs": [{"t": "Identify structure of (A)", "a": "Thoracic aorta"}, {"t": "Beginning and termination of this structure", "a": "Beginning: end of aortic arch at the T4 (or sternal angle)\nTermination: aortic opening at T12 (median arcuate ligament)"}, {"t": "3 visceral branches", "a": "• Esophageal branches\n• Left bronchial \n• Mediastinal\n• Posterior intercostal and subcosal\n• Superior phrenic\n• Pericardial"}]}, {"imgs": [{"f": "288250781-1761385003240.jpeg", "w": 402, "h": 356, "masks": []}], "subs": [{"t": "Identify structure of (A)", "a": "External jugular vein"}, {"t": "Termination of this vessel", "a": "Subclavian vein"}]}, {"imgs": [{"f": "148526669-1761385308830.jpeg", "w": 362, "h": 430, "masks": []}], "subs": [{"t": "Name of this congenital anomally", "a": "Eisenmenger syndrome"}, {"t": "What are the general features of this anomalies?", "a": "• Aortic overriding\n• Right ventricular hypertrophy\n• Ventricular septal defect (VSD)\nDr Hassan Eisenmenger syndrome = Trialogy of Fallot (= Tetralogy - pulmonary stenosis)"}]}, {"imgs": [{"f": "895006174-1761385396440.jpeg", "w": 760, "h": 438, "masks": []}], "subs": [{"t": "Identify", "a": "Anti-streptolysin test (ASO)"}, {"t": "Principle of the test", "a": "In vetro toxin anti-toxin neutrilization"}, {"t": "A positive result is indicated by ___ & the unit of measurement is ___", "a": "No hemolysis\nTodd (more than 200 is diagnostic)"}]}, {"imgs": [{"f": "799094908-1761385516028.jpeg", "w": 772, "h": 424, "masks": []}], "subs": [{"t": "Identify", "a": "Spectrophotometer"}, {"t": "If the absorbance of standard cholesterol is 0.4 OD and the absorbance of the sample is 0.3 OD.; Calculate sample concentration if the concentration of standard is 200.0 mg/dl and mention the equation and normal level of cholesterol", "a": "", "aimg": "658756595-1761409119356.png"}]}, {"imgs": [{"f": "646694461-1761396226826.jpeg", "w": 440, "h": 486, "masks": []}], "subs": [{"t": "Diagnosis", "a": "Atherosclerosis"}, {"t": "Arrow points to", "a": "Atheroma = atheromatous plaque"}, {"t": "Media is", "a": "Atrophied"}]}, {"imgs": [{"f": "298599300-1761396363393.jpeg", "w": 470, "h": 376, "masks": []}], "subs": [{"t": "White arrow points to", "a": "Rupture of myocardia infarct"}, {"t": "Blue arrow points to", "a": "Hemopericardium"}]}, {"imgs": [{"f": "752957748-1761396481827.jpeg", "w": 376, "h": 396, "masks": []}], "subs": [{"t": "Diagnosis of this specimen is rheumatic vegetations on mitral valve. Dear student; describe rheumatic vegetations", "a": "• Small 1-2mm\n• Grayish\n• Numerous\n• Adherent"}]}, {"imgs": [{"f": "275227826-1761396598756.jpeg", "w": 478, "h": 420, "masks": []}], "subs": [{"t": "Identify", "a": "LM showing cut section of myocardium (modulator band)"}, {"t": "The arrow refers to", "a": "Purkinje fibers"}]}, {"imgs": [{"f": "418690215-1761396672834.jpeg", "w": 498, "h": 406, "masks": []}], "subs": [{"t": "Identify", "a": "EM showing sinusoidal capillaries"}, {"t": "The blue arrows refer to", "a": "Gaps or pores with incomplete basal lamina"}]}, {"subs": [{"t": "Ramy is 60-year-old man, he is complaining of dyspnea on effect. On examination, he has distended neck veins and ankle edema. He was diagnosed with congestive heart failure (CHF).\nWhen you must add digoxin in patients suffering heart failure?", "a": "With atrial fibrillation or stage 4 NYHA classification"}, {"t": "Explain your answer in the above question", "a": "• Digoxin is a positive inotropic drug and decrease AV conduction.\n• Limited use is due to its narrow therapeutic window."}]}, {"subs": [{"t": "Khaled is a 55-year-old patient with stable angina, he is receiving both nitrates and beta blockers\nIs combination of both nitrates and B-blockers is good combination", "a": "Yes"}, {"t": "Explain your answer in the above question", "a": "• Nitrate-free interval is necessary to prevent nitrate tolerance\n• Nitrates cause reflex tachycardia while BB ↓ HR so the combination makes HR stable.\n• Nitrates can ↑ contractility while BB ↓ it so it becomes stable.\n• Nitrates ↓ diastolic filling time while BB ↑ it so it becomes stable."}]}, {"imgs": [{"f": "791114976-1761404296993.jpeg", "w": 850, "h": 374, "masks": []}], "subs": [{"t": "Identify this given abnormality indicated by in the above figure", "a": "2nd degree heart block"}, {"t": "Lead II measures potential difference between ___ and ___", "a": "Right arm (-ve electrode) and left foot (+ve electrode)."}]}, {"imgs": [{"f": "692686062-1761404414965.jpeg", "w": 710, "h": 268, "masks": []}], "subs": [{"t": "Arrow (1) refers to ___ when is shortened is ___", "a": "PR interval, Wolff–Parkinson–White (WPW) syndrome"}, {"t": "Arrow (2) refers to ___ which is caused by ___", "a": "QRS complex, ventricular depolarization"}]}, {"imgs": [{"f": "386093481-1761404609489.jpeg", "w": 672, "h": 384, "masks": []}], "subs": [{"t": "The used instrument is called ___ other use for it is ___", "a": "Stethoscope, measurement of arterial blood pressure (auscultatory method)"}, {"t": "Area No (2) refers to ___ which is used for auscultation ___", "a": "Pulmonary area, 2nd heart sound"}, {"t": "Area No (4) refers to ___ which is used for auscultation of ___", "a": "Mitral area, 1st heart sound"}]}, {"imgs": [{"f": "12674577-1761404706436.jpeg", "w": 322, "h": 220, "masks": []}], "subs": [{"t": "The given maneuver is called ___ and palpated artery is ___", "a": "Arterial pulse examination, common carotid artery"}]}, {"imgs": [{"f": "919689196-1761404920393.jpeg", "w": 660, "h": 398, "masks": []}], "subs": [{"t": "The given method is called ___ which is used to assess ___", "a": "Measurement of arterial blood pressure (auscultatory method), systolic and diastolic blood pressure"}, {"t": "Mention 2 uses for used instrument", "a": "• Cold stress test\n• Auscultation of lung, heart, and abdominal sounds\n• Auscultation for fetal movement"}, {"t": "Disadvantage of this method are", "a": "Silent gap"}]}, {"imgs": [{"f": "993507785-1761404993056.jpeg", "w": 656, "h": 276, "masks": []}], "subs": [{"t": "The given test is called ___ which is used to assess ___", "a": "Hiss test, capillary fragility"}]}, {"imgs": [{"f": "713347060-1761405123422.jpeg", "w": 832, "h": 322, "masks": [{"x": 95, "y": 163, "w": 155, "h": 38}, {"x": 52, "y": 212, "w": 175, "h": 58}, {"x": 502, "y": 163, "w": 115, "h": 38}, {"x": 462, "y": 212, "w": 180, "h": 58}]}], "subs": [{"t": "Identify the given chart", "a": "Effect of cold saline on frog's heart"}, {"t": "Application of cold saline causes", "a": "Sinus venosus: decrease heart rate but increase stroke volume according to Frank-Starling Law.\nVentricle: decrease stroke volume and doesn't change heart rate."}]}, {"imgs": [{"f": "71011904-1761627441568.jpeg", "w": 1054, "h": 938, "masks": []}], "subs": [{"t": "Identify and surface anatomy of structure (A)", "a": "Tricuspid valve, mid-line at the level of 4th intercostal space"}, {"t": "Identify and surface anatomy of structure (B)", "a": "Mitral valve, left border of sternum at the level of 4th rib"}]}]}, {"key": "CVS 2023", "ar": "امتحان CVS Practical 2023", "group": "exam", "qs": [{"imgs": [{"f": "613830732-1761405393559.jpeg", "w": 508, "h": 252, "masks": []}], "subs": [{"t": "Identify the given picture", "a": "Triple response"}, {"t": "Number 2 is called ___ and caused by ___", "a": "Flare, arteriolar dilation by substance B release by antidromic nerve fibers"}, {"t": "Number 3 is called ___ and caused by ___", "a": "Wheal (edema), increase capillary permeability by histamine and substance B"}]}, {"subs": [{"t": "If the absorbance of standard cholesterol is 0.4 OD and the\nabsorbance of the sample is 0.3 OD.; Calculate sample\nconcentration if the concentration of standard is 200.0 mg/dl and\nmention the equation and normal level of cholesterol", "a": "", "aimg": "812381113-1761405991746.png"}, {"t": "According to the previous question calculate LDL concentration\nif triglycerides concentration is 120 mg/dl and HDL concentration is\n50 mg/dl and mention the equation.", "a": "Total cholesterol = 150 mg/dL\nVLDL = triglycerides / 5 = 120 / 5 = 24 mg/dL (because triglycerides are less than 400 mg/dL)\nLDL = total cholesterol - HDL - VLDL = 150 - 24 - 50 = 76 mg/dL"}]}, {"imgs": [{"f": "570972496-1761409342846.jpeg", "w": 698, "h": 308, "masks": []}], "subs": [{"t": "a-b represents ___ which is prolonged in ___", "a": "PR interval, 1st degree heart block"}, {"t": "c-d represents ___ which is depressed or elevated in cases of ___", "a": "ST segment, depressed in case of digitalis toxicity and elevated in myocardial infarction and acute pericarditis"}, {"t": "Z represents ___ its duration from the figure is ___ and its amplitude from the figure is ___", "a": "QRS complex (R wave in particular), 80ms, 1.5mV (large block = 0.5mV)"}]}, {"imgs": [{"f": "65176413-1761409732890.jpeg", "w": 738, "h": 804, "masks": []}], "subs": [{"t": "The abnormality in the above figure is called", "a": "Ventricular extrasystole"}, {"t": "The changes in ECG in the above figure are", "a": "• No P wave before extrasystole\n• Bizarre QRS complex\n• Proceeding TQ interval is normal\n• Following TQ interval is prolonged due to compensatory pause"}, {"t": "The abnormality in the lower figure is called", "a": "3rd degree heart block"}]}, {"subs": [{"t": "A 55 years old man presented with acute chest pain\nprecipitated by lifting heavy objects. He described\nseveral episodes of chest pain which was precipitated\nby exertion and did not occur at rest. He was diagnosed\nwith typical angina pectoris\nThe drug of choice during acute attack is ___ and it\nis given by ___", "a": "Nitroglycerine, sublingual"}, {"t": "Select 4 antianginal drug used safely with diabetes", "a": "All antianginal drugs EXCEPT BB:\n• CCBs: amlodipine\n• Nitrates\n• Trimetazidine\n• Ranolazine\n• Lipid lowering drugs: statins"}]}, {"imgs": [{"f": "39221981-1761410334049.jpeg", "w": 696, "h": 708, "masks": []}], "subs": [{"t": "The method used in the above figure (A) is called ___ and its disadvantages are ___", "a": "Palpatory method for measurement of arterial blood pressure, less accurate and measures systole only"}, {"t": "The method used in the lower figure (B) is called ___ and its advantages are ___", "a": "Auscultatory method, more accurate and calculates both systole and diastole"}, {"t": "Palpated artery in the above method is ___ while in the lower figure stethoscope is put on ___ artery", "a": "Radial, brachial"}]}, {"subs": [{"t": "A 63-year-old woman, had been suffering from stage C\nheart failure, had been receiving captopril, furosemide,\nACC and digoxin for 2 months, and the disease was well\ncontrolled. The woman was found to have a thirddegree atrioventricular block. Which of the following\nwould be an appropriate therapeutic adjustment for\nthis patient?\nA. Discontinue digoxin and start milrinone\nB. Add physostigmine and decrease the digoxin dose\nC. Add atropine and decrease the digoxin dose\nD. Discontinue digoxin and start metoprolol\nE. Add dobutamine and decrease the digoxin dose\nF. Discontinue digoxin and start losartan", "a": "A"}, {"t": "Explain", "a": "إجابة د علاء\nالدكتور قال برده لو كان فيه atropine + stop digoxin اختاره\n• Stop digitalis due to digitalis toxicity\n• Heart block is an absolute contraindication for digitalis, so It should be replaced with another +ve inotropic drug"}]}, {"imgs": [{"f": "513062740-1761412726214.jpeg", "w": 654, "h": 308, "masks": []}], "subs": [{"t": "A 12 years old child suffered from repeated tonsillitis. After 2 weeks from last attack he developed a fever, cardiac manifestation. He return to the lab to do the following test\nWhat is this test", "a": "Anti-streptolysin O (ASO) test"}, {"t": "What is the principle of the test", "a": "In-vitro toxin anti-toxin neutralization test"}, {"t": "What is your diagnosis", "a": "Acute rheumatic fever"}]}, {"imgs": [{"f": "611911629-1761412814066.jpeg", "w": 732, "h": 580, "masks": []}], "subs": [{"t": "Identify", "a": "LM showing longitudinal section of cardiac muscle"}, {"t": "The arrow refers to", "a": "Intercalated disk"}]}, {"imgs": [{"f": "394674542-1761412974513.jpeg", "w": 800, "h": 650, "masks": []}], "subs": [{"t": "The used instrument is", "a": "Stethoscope"}, {"t": "No. 1 points to ___ area which is a site for auscultation of ___ heart sound which is caused by ___", "a": "Aortic, 2nd, closure of semilunar valves (aortic and pulmonary)"}, {"t": "No. 4 points to ___ area which is a site for auscultation of ___ heart sound which is caused by ___", "a": "Mitral, 1st\nCause:\n• Valvular: closure of atrioventricular valves (mitral and tricuspid)\n• Ventricular: vibrations caused by ventricular contraction\n• Vascular: vibrations in the wall of the aorta and pulmonary arteries caused by ejection of blood"}]}, {"imgs": [{"f": "722323591-1761413318804.jpeg", "w": 694, "h": 530, "masks": []}], "subs": [{"t": "Identify the given maneuver", "a": "Assessment of radial pulse"}, {"t": "Normal heart rate in adults equals ___ beats/minute", "a": "Range: 60-100\nValue: 75"}, {"t": "The palpated artery is called", "a": "Radial artery"}]}, {"imgs": [{"f": "375469577-1761413365478.jpeg", "w": 616, "h": 692, "masks": []}], "subs": [{"t": "White arrow points to", "a": "Rupture of myocardial infarct"}, {"t": "Blue arrow points to", "a": "Hemopericardium"}]}, {"imgs": [{"f": "164232143-1761413943962.jpeg", "w": 660, "h": 848, "masks": []}], "subs": [{"t": "Diagnosis", "a": "Myocardial Aschoff's body"}, {"t": "Description", "a": "• Fibrinoid necrosis\n• Lymphocytes\n• Macrophage\n• Plasma cels\n• Aschoff's giant cells\n• Antiscschkow cells"}]}, {"imgs": [{"f": "620754615-1761413995502.jpeg", "w": 648, "h": 834, "masks": []}], "subs": [{"t": "Identify A", "a": "Ulnar artery"}, {"t": "Identify B", "a": "Radial artery"}, {"t": "Identify C", "a": "Superficial palmar arch"}]}, {"imgs": [{"f": "281075135-1761414380519.jpeg", "w": 362, "h": 326, "masks": []}], "subs": [{"t": "Name of this anomaly", "a": "Ebstein’s anomaly\nمتشرحتش السنة دي"}, {"t": "Feature appear in this anomaly", "a": "• Tricuspid valve leaflets are displaced downward\n• Enlarged right side"}, {"t": "Another anomaly showing in this case", "a": "Opening between right and left atria (patent foramena ovale)"}]}, {"imgs": [{"f": "783336415-1761415134923.jpeg", "w": 330, "h": 402, "masks": []}], "subs": [{"t": "Identify the structure marked within the circle", "a": "Left subclavian artery"}, {"t": "Embryological origin of this structure", "a": "Left 7th intersegmental artery"}, {"t": "Enumerate the parts of this structure", "a": "• Medial to scalenes anterior and its branches are internal mammary, vertebral, and thyrocervical trunk.\n• Behind scalenes anterior and its branches are costocervical trunk (gives deep cervical and superior intercostal).\n• Lateral to scalenes anterior and its branch is dorsal scapular artery."}]}, {"imgs": [{"f": "693146603-1761415216299.jpeg", "w": 626, "h": 520, "masks": []}], "subs": [{"t": "Diagnosis", "a": "Atherosclerosis"}, {"t": "Arrow points to", "a": "Atheroma = atheromatous plaque"}, {"t": "Media is", "a": "Atrophied"}]}, {"imgs": [{"f": "787514461-1761415480740.jpeg", "w": 438, "h": 338, "masks": []}], "subs": [{"t": "Identify the name and origin of the artery within the circle", "a": "Internal carotid artery as a continuation for common carotid at upper border of thyroid cartilage (the disk between C3 and C4)"}, {"t": "Parts of this artery", "a": "• Cervical\n• Intra petrous part\n• Intra cavernous part\n• Intra cranial part"}, {"t": "Termination of this artery", "a": "Inside the skull as anterior and medial cerebral arteries"}]}, {"imgs": [{"f": "931248709-1761415630217.jpeg", "w": 620, "h": 448, "masks": []}], "subs": [{"t": "Identify", "a": "LM showing cut section of aorta"}, {"t": "The arrow refers to", "a": "Tunica intima"}]}]}];
+function $(id){return document.getElementById(id)}
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){
+  return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+function shuffleArr(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));
+  var t=a[i];a[i]=a[j];a[j]=t}return a}
+function show(id){["home","quiz","results"].forEach(function(s){$(s).classList.toggle("hidden",s!==id)});
+  window.scrollTo(0,0)}
+var state={order:"seq",queue:[],idx:0,grades:{},revealed:{},maskOpen:{},subOpen:{},key:null,label:""};
+var ICON='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>';
+var ICONS={
+ Anatomy:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 3c-3 0-6 3-6 8 0 4 2 6 2 10"/><path d="M12 3c3 0 6 3 6 8 0 4-2 6-2 10"/><path d="M12 3v18"/></svg>',
+ Histology:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="10" cy="10" r="6"/><circle cx="10" cy="10" r="2"/><path d="M15 15l5 5"/></svg>',
+ Biochemistry:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6M10 3v6L5 19a2 2 0 0 0 2 3h10a2 2 0 0 0 2-3L14 9V3"/><path d="M7 15h10"/></svg>',
+ Pathology:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 21s-7-4.5-9-9a5.5 5.5 0 0 1 9-5 5.5 5.5 0 0 1 9 5c-2 4.5-9 9-9 9z"/><path d="M3 12h4l2-3 3 6 2-3h7"/></svg>',
+ Parasitology:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 15c4-8 8 2 12-4 2.5-3.7 6-3 6-3"/><circle cx="5" cy="18" r="1.6"/></svg>',
+ Microbiology:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="5"/><path d="M12 7V3M12 21v-4M7 12H3M21 12h-4M8.5 8.5 5.5 5.5M18.5 18.5l-3-3M15.5 8.5l3-3M5.5 18.5l3-3"/></svg>',
+ Pharmacology:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m10.5 20.5-7-7a4.95 4.95 0 1 1 7-7l7 7a4.95 4.95 0 1 1-7 7z"/><path d="m8.5 8.5 7 7"/></svg>'};
+var COLORS={Anatomy:["#fdeae5","#e4573d"],Histology:["#fdf3dc","#b97e0a"],Biochemistry:["#e4ecfd","#3b62c4"],
+ Pathology:["#fde5f0","#c23b7d"],Parasitology:["#e2f3e8","#1d8a4e"],Microbiology:["#ece5fd","#6a3bc4"],
+ Pharmacology:["#e0f2f0","#0b7d78"]};
+function subsCount(qs){return qs.reduce(function(a,q){return a+q.subs.length},0)}
+function cardHtml(s){
+  var c=COLORS[s.key]||["#e0f2f0","#0b7d78"];
+  return '<button class="card" data-start="'+esc(s.key)+'">'
+   +'<span class="icon" style="background:'+c[0]+';color:'+c[1]+'">'+(ICONS[s.key]||ICON)+'</span>'
+   +'<h3 class="en">'+esc(s.key)+'</h3><div class="ar">'+esc(s.ar)+'</div>'
+   +'<div class="meta"><span class="pill"><b>'+s.qs.length+'</b> سؤال</span>'
+   +'<span class="pill"><b>'+subsCount(s.qs)+'</b> سؤال فرعي</span></div></button>';
+}
+function allCard(key,title,ar,secs){
+  var n=secs.reduce(function(a,s){return a+s.qs.length},0);
+  var m=secs.reduce(function(a,s){return a+subsCount(s.qs)},0);
+  return '<button class="card all" data-start="'+key+'">'
+   +'<span class="icon">'+ICON+'</span><h3>'+title+'</h3><div class="ar">'+ar+'</div>'
+   +'<div class="meta"><span class="pill"><b>'+n+'</b> سؤال</span>'
+   +'<span class="pill"><b>'+m+'</b> سؤال فرعي</span></div></button>';
+}
+function buildHome(){
+  var subj=DATA.filter(function(s){return s.group==="subj"});
+  var exam=DATA.filter(function(s){return s.group==="exam"});
+  $("subjectGrid").innerHTML=subj.map(cardHtml).join("")
+    +allCard("__allsubj","كل المواد مخلوطة","السبع مواد مع بعض في اختبار واحد",subj);
+  $("examGrid").innerHTML=exam.map(function(s){
+      var note=s.note?'<div class="ar" style="margin-top:4px;font-size:.82rem">'+esc(s.note)+'</div>':"";
+      return '<button class="card" data-start="'+esc(s.key)+'">'
+       +'<div class="year en">'+esc(s.key)+'</div><div class="ar">'+esc(s.ar)+'</div>'+note
+       +'<div class="meta"><span class="pill"><b>'+s.qs.length+'</b> محطة وسؤال</span>'
+       +'<span class="pill"><b>'+subsCount(s.qs)+'</b> سؤال فرعي</span></div></button>';}).join("")
+    +allCard("__allexam","كل الامتحانات والكروت مخلوطة","Renal 2026 وCVS 2025 و2023 مع بعض",exam);
+  $("hs-total").textContent=DATA.reduce(function(a,s){return a+s.qs.length},0);
+  $("hs-subs").textContent=DATA.reduce(function(a,s){return a+subsCount(s.qs)},0);
+  Array.prototype.forEach.call(document.querySelectorAll("[data-start]"),function(b){
+    b.addEventListener("click",function(){startQuiz(b.getAttribute("data-start"))})});
+}
+function collect(key){
+  var out=[];
+  var secs=key==="__allsubj"?DATA.filter(function(s){return s.group==="subj"})
+        :key==="__allexam"?DATA.filter(function(s){return s.group==="exam"})
+        :DATA.filter(function(s){return s.key===key});
+  secs.forEach(function(s){s.qs.forEach(function(q,i){out.push({q:q,subj:s.key,n:i+1})})});
+  return out;
+}
+function startQuiz(key,onlyItems,label){
+  state.key=key;
+  var items=onlyItems||collect(key);
+  if(!onlyItems&&(state.order==="shuf"||key.indexOf("__all")===0))items=shuffleArr(items);
+  state.queue=items;state.idx=0;state.grades={};state.revealed={};state.maskOpen={};state.subOpen={};
+  state.label=label||(key==="__allsubj"?"كل المواد مخلوطة":key==="__allexam"?"كل الامتحانات والكروت مخلوطة":key);
+  $("qTitle").textContent=state.label;
+  show("quiz");renderQ();
+}
+function counts(){var ok=0,rev=0;
+  state.queue.forEach(function(it,i){if(state.grades[i]==="ok")ok++;else if(state.grades[i]==="rev")rev++});
+  return {ok:ok,rev:rev,done:ok+rev}}
+var EYE_ON='<svg class="eyeon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg>';
+var EYE_OFF='<svg class="eyeoff" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.6 5.1A9.8 9.8 0 0 1 12 5c6.5 0 10 7 10 7a17.6 17.6 0 0 1-2.9 3.7"/><path d="M6.6 6.9C3.6 8.8 2 12 2 12s3.5 7 10 7c1.5 0 2.9-.4 4.1-1"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/><path d="M3 3l18 18"/></svg>';
+function eyeSpots(masks,qw,qh){
+  /* Eye sits beside the mask (just past its end, level with its middle) so
+     it never covers the label once revealed; in dense label clusters nudge
+     eyes apart (at a phone-width scale) so every eye stays tappable. */
+  var W=340,H=340*qh/qw;
+  var pts=masks.map(function(m){
+    var right=(m.x+m.w)/qw*100<=94;
+    var cx=right?(m.x+m.w)/qw*W+21:m.x/qw*W-21;
+    var cy=(m.y+m.h/2)/qh*H;
+    return {x:Math.min(Math.max(cx,20),W-20),
+            y:Math.min(Math.max(cy,20),H-20)};
+  });
+  for(var it=0;it<80;it++){
+    var moved=false;
+    for(var a=0;a<pts.length;a++)for(var b=a+1;b<pts.length;b++){
+      var dx=pts[b].x-pts[a].x,dy=pts[b].y-pts[a].y;
+      var d=Math.sqrt(dx*dx+dy*dy);
+      var minD=masks.length>12?31:37;
+      if(d<minD){
+        if(d<0.01){dx=1;dy=0;d=1}
+        var push=(minD-d)/2,ux=dx/d,uy=dy/d;
+        pts[a].x-=ux*push;pts[a].y-=uy*push;
+        pts[b].x+=ux*push;pts[b].y+=uy*push;
+        moved=true;
+      }
+    }
+    pts.forEach(function(p){
+      p.x=Math.min(Math.max(p.x,20),W-20);
+      p.y=Math.min(Math.max(p.y,20),H-20);
+    });
+    if(!moved)break;
+  }
+  return pts.map(function(p){return {x:p.x/W*100,y:p.y/H*100}});
+}
+function masksHtmlList(masks,qw,qh,open,base){
+  if(!masks||!masks.length)return "";
+  var spots=eyeSpots(masks,qw,qh);
+  var sm=masks.length>12?" sm":"";
+  return masks.map(function(m,i){
+    var mi=base+i, isOpen=!!(open&&open[mi]);
+    return '<span class="mask'+(isOpen?" open":"")+'" data-mi="'+mi+'" style="left:'+(m.x/qw*100)+'%;top:'+(m.y/qh*100)
+      +'%;width:'+(m.w/qw*100)+'%;height:'+(m.h/qh*100)+'%"></span>'
+      +'<button type="button" class="maskeye'+sm+(isOpen?" open":"")+'" data-mi="'+mi+'" aria-pressed="'+isOpen+'"'
+      +' aria-label="'+(isOpen?"غطي الحتة دي تاني":"اظهر الحتة دي بس")+'"'
+      +' style="left:clamp(20px,'+spots[i].x+'%,calc(100% - 20px));top:clamp(20px,'+spots[i].y+'%,calc(100% - 20px))">'
+      +EYE_ON+EYE_OFF+'</button>'}).join("");
+}
+function toggleMask(i){
+  var open=state.maskOpen[state.idx]||(state.maskOpen[state.idx]={});
+  open[i]=!open[i];
+  Array.prototype.forEach.call(document.querySelectorAll('[data-mi="'+i+'"]'),function(el){
+    el.classList.toggle("open",!!open[i]);
+    if(el.classList.contains("maskeye")){
+      el.setAttribute("aria-pressed",!!open[i]);
+      el.setAttribute("aria-label",open[i]?"غطي الحتة دي تاني":"اظهر الحتة دي بس");
+    }
+  });
+}
+function wireEyes(container){
+  if(!container)return;
+  Array.prototype.forEach.call(container.querySelectorAll(".maskeye"),function(b){
+    b.addEventListener("click",function(e){
+      e.stopPropagation();
+      toggleMask(parseInt(b.getAttribute("data-mi"),10));
+    });
+  });
+}
+function toggleSub(i){
+  /* Per-sub-question eye: explicit open/closed wins; untouched subs follow
+     the global reveal. Toggling only touches this sub's eye + answer. */
+  var open=state.subOpen[state.idx]||(state.subOpen[state.idx]={});
+  var cur=open[i]!==undefined?open[i]:!!state.revealed[state.idx];
+  open[i]=!cur;
+  var btn=document.querySelector('.subeye[data-si="'+i+'"]');
+  var ans=document.querySelector('.subans[data-sans="'+i+'"]');
+  if(btn){btn.classList.toggle("open",open[i]);
+    btn.setAttribute("aria-pressed",open[i]);
+    btn.setAttribute("aria-label",open[i]?"غطي إجابة السؤال ده تاني":"اظهر إجابة السؤال ده بس");}
+  if(ans)ans.classList.toggle("open",open[i]);
+}
+
+function imgHtml(im,ii,open,revealed){
+  return '<div class="imgbox'+(revealed?" revealed":"")+'" data-img="'+ii+'" role="button" tabindex="0" aria-label="كبّر الصورة">'
+    +'<img src="'+(window.IMGS[im.f]||'')+'" alt="صورة السؤال">'
+    +masksHtmlList(im.masks||[],im.w,im.h,open,ii*100)+'</div>'
+    +(im.cap?'<div class="zoomhint" style="font-weight:800;font-size:1rem;color:var(--ink)">'+esc(im.cap)+'</div>':"");
+}
+function renderQ(){
+  var it=state.queue[state.idx],q=it.q,c=counts();
+  var revealed=!!state.revealed[state.idx];
+  $("chipOk").textContent=c.ok;$("chipRev").textContent=c.rev;
+  $("progBar").style.width=(state.queue.length?c.done/state.queue.length*100:0)+"%";
+  $("qCounter").textContent="سؤال "+(state.idx+1)+" من "+state.queue.length;
+  $("qLeft").textContent="اتقيّم "+c.done+" · فاضل "+(state.queue.length-c.done);
+  $("btnPrev").disabled=state.idx===0;
+  $("btnSkip").disabled=state.idx>=state.queue.length-1;
+  var h='<div class="qcard"><span class="subjbadge en">'+esc(it.subj)+' · Q'+it.n
+        +(q.marks?' · '+esc(q.marks):"")+'</span>';
+  if(q.stem)h+='<p class="stem en">'+esc(q.stem)+'</p>';
+  if(q.imgs&&q.imgs.length){
+    h+='<div class="imggrid'+(q.imgs.length>1?" two":"")+'">'
+      +q.imgs.map(function(im,ii){return imgHtml(im,ii,state.maskOpen[state.idx],revealed)}).join("")+'</div>';
+    var hasMasks=q.imgs.some(function(im){return im.masks&&im.masks.length});
+    h+='<p class="zoomhint">دوس على الصورة عشان تكبّرها'
+      +(hasMasks?' · الخانات الصفرا مخبية الكتابة اللي عليها، ودوس العين جنب أي خانة تظهرها هي بس':"")+'</p>';
+  }
+  q.subs.forEach(function(s,i){
+    var open=state.subOpen[state.idx]||{};
+    var isOpen=open[i]!==undefined?open[i]:revealed;
+    h+='<div class="subq"><div class="subqrow">'
+      +'<button type="button" class="subeye'+(isOpen?" open":"")+'" data-si="'+i+'" aria-pressed="'+isOpen+'"'
+      +' aria-label="'+(isOpen?"غطي إجابة السؤال ده تاني":"اظهر إجابة السؤال ده بس")+'">'+EYE_ON+EYE_OFF+'</button>'
+      +'<div class="qt en">'+esc(s.t)+'</div></div>'
+      +'<div class="subans'+(isOpen?" open":"")+'" data-sans="'+i+'">'
+      +'<div class="ans en"><b class="lbl">ANSWER · الإجابة</b>'+esc(s.a)
+      +(s.aimg?'<img src="'+(window.IMGS[s.aimg]||'')+'" alt="حل السؤال" style="display:block;max-width:100%;height:auto;margin-top:8px;border-radius:10px;background:#fff">':"")
+      +'</div></div></div>';
+  });
+  if(!revealed){
+    h+='<div class="actions"><button class="btn primary" id="btnReveal">إظهار الإجابة</button></div>'
+      +'<p class="grade-note">جاوب في دماغك الأول، وبعدين اظهر الإجابة وقيّم نفسك</p>';
+  }else{
+    var g=state.grades[state.idx];
+    h+='<div class="actions"><button class="btn know" id="btnKnow">✓ عرفتها'+(g==="ok"?" (اختيارك)":"")+'</button>'
+      +'<button class="btn review" id="btnReview">↺ محتاج مراجعة'+(g==="rev"?" (اختيارك)":"")+'</button></div>';
+  }
+  h+='</div>';
+  $("qHost").innerHTML=h;
+  wireEyes($("qHost"));
+  Array.prototype.forEach.call($("qHost").querySelectorAll(".subeye"),function(b){
+    b.addEventListener("click",function(){toggleSub(parseInt(b.getAttribute("data-si"),10))})});
+  Array.prototype.forEach.call($("qHost").querySelectorAll(".imgbox"),function(b){
+    function go(){openZoom(it,parseInt(b.getAttribute("data-img"),10))}
+    b.addEventListener("click",go);
+    b.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();go()}})});
+  var r=$("btnReveal");
+  if(r)r.addEventListener("click",function(){
+    state.revealed[state.idx]=true;delete state.subOpen[state.idx];renderQ();
+    var a=$("qHost").querySelector(".subq");if(a)a.scrollIntoView({behavior:"smooth",block:"start"})});
+  var k=$("btnKnow"),v=$("btnReview");
+  if(k)k.addEventListener("click",function(){grade("ok")});
+  if(v)v.addEventListener("click",function(){grade("rev")});
+}
+function advance(){
+  var c=counts();
+  if(c.done>=state.queue.length){finish();return}
+  var next=state.idx+1;
+  while(next<state.queue.length&&state.grades[next])next++;
+  if(next>=state.queue.length){next=0;while(next<state.queue.length&&state.grades[next])next++}
+  state.idx=next;renderQ();window.scrollTo(0,0);
+}
+function grade(g){state.grades[state.idx]=g;advance()}
+$("btnPrev").addEventListener("click",function(){if(state.idx>0){state.idx--;renderQ();window.scrollTo(0,0)}});
+$("btnSkip").addEventListener("click",function(){
+  if(state.idx<state.queue.length-1){state.idx++;renderQ();window.scrollTo(0,0)}});
+$("btnHome").addEventListener("click",function(){show("home")});
+$("btnResHome").addEventListener("click",function(){show("home")});
+function openZoom(it,ii){
+  var im=it.q.imgs[ii],revealed=!!state.revealed[state.idx];
+  $("zbox").innerHTML='<img src="'+(window.IMGS[im.f]||'')+'" alt="صورة السؤال مكبرة">'
+    +masksHtmlList(im.masks||[],im.w,im.h,state.maskOpen[state.idx],ii*100);
+  $("zoom").classList.toggle("revealed",revealed);
+  $("zoom").classList.remove("hidden");
+  wireEyes($("zbox"));
+}
+$("zoom").addEventListener("click",function(){$("zoom").classList.add("hidden")});
+document.addEventListener("keydown",function(e){if(e.key==="Escape")$("zoom").classList.add("hidden")});
+function finish(){
+  var c=counts(),total=state.queue.length;
+  var pct=total?Math.round(c.ok/total*100):0;
+  $("resPct").textContent=pct+"%";
+  $("ringArc").style.strokeDashoffset=402-(402*pct/100);
+  $("resTitle").textContent=pct>=90?"ممتاز، انت جاهز 💪":pct>=75?"كويس جدًا، قربت":pct>=50?"بداية كويسة، كمّل مراجعة":"لسه محتاج شغل، بس الطريق واضح";
+  $("resSub").textContent=state.label+" — عرفت "+c.ok+" من "+total;
+  $("resOk").textContent=c.ok;$("resRev").textContent=c.rev;$("resTotal").textContent=total;
+  var revItems=state.queue.map(function(it,i){return {it:it,i:i}}).filter(function(x){return state.grades[x.i]==="rev"});
+  $("btnRetryReview").disabled=!revItems.length;
+  $("btnRetryReview").style.opacity=revItems.length?"1":".45";
+  $("reviewBox").classList.toggle("hidden",!revItems.length);
+  $("reviewItems").innerHTML=revItems.map(function(x){
+    var t=(x.it.q.subs[0]&&x.it.q.subs[0].t)||x.it.q.stem||"";
+    return '<button class="rvitem" data-go="'+x.i+'"><span class="pill en">'+esc(x.it.subj)+' Q'+x.it.n+'</span>'
+      +'<span class="en" style="flex:1">'+esc(t.slice(0,110))+'</span></button>'}).join("");
+  Array.prototype.forEach.call($("reviewItems").querySelectorAll("[data-go]"),function(b){
+    b.addEventListener("click",function(){
+      state.idx=parseInt(b.getAttribute("data-go"),10);show("quiz");renderQ()})});
+  $("btnRetryReview").onclick=function(){
+    if(revItems.length)startQuiz(state.key,shuffleArr(revItems.map(function(x){return x.it})),
+      state.label+" — مراجعة بس")};
+  $("btnRetryAll").onclick=function(){startQuiz(state.key)};
+  show("results");
+}
+$("ord-seq").addEventListener("click",function(){state.order="seq";
+  $("ord-seq").classList.add("on");$("ord-shuf").classList.remove("on")});
+$("ord-shuf").addEventListener("click",function(){state.order="shuf";
+  $("ord-shuf").classList.add("on");$("ord-seq").classList.remove("on")});
+buildHome();
+
+</script>
+</body>
+</html>
